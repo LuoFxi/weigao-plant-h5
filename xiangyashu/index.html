@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#E2E9E8">
+<meta name="description" content="象牙树 Diospyros ferrea：柿科柿属常绿小乔木，树皮灰褐至黑褐，叶厚革质，果小如珠；心材黑色坚重，用途同乌木。">
+<title>象牙树 · 黑檀 | 墨干凝苍，素果如玉</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="preconnect" href="https://luofxi.github.io" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --bg:#E2E9E8;
+    --ink:#202728;
+    --ink-soft:#53615E;
+    --teal:#33423F;
+    --teal-deep:#1D2726;
+    --bronze:#9A7A4E;
+    --bronze-deep:#7A5C36;
+    --bronze-light:#C7A878;
+    --ivory:#F7F2E7;
+    --paper:rgba(247,242,231,.62);
+    --line:rgba(32,39,40,.16);
+    --serif:'Noto Serif SC','Songti SC','STSong','SimSun',serif;
+    --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{background:var(--bg);scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);color:var(--ink);line-height:1.8;letter-spacing:.02em;
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(860px 640px at 92% 5%, rgba(247,242,231,.78), transparent 62%),
+      radial-gradient(820px 620px at 4% 38%, rgba(47,59,58,.12), transparent 66%),
+      radial-gradient(860px 680px at 88% 88%, rgba(154,122,78,.14), transparent 65%);
+    background-attachment:fixed;
+    overflow-x:hidden;min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  a{color:inherit}
+  img{max-width:100%}
+  #progress{position:fixed;left:0;top:0;width:100%;height:2px;z-index:20;background:rgba(32,39,40,.07)}
+  #progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--bronze-light),var(--teal),var(--teal-deep));transition:width .12s linear}
+  main{position:relative;z-index:2}
+  .wrap{width:90%;max-width:660px;margin:0 auto}
+  .sec{padding:76px 0;position:relative}
+  .hair{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+  .kicker{font-family:var(--sans);font-size:9px;letter-spacing:.24em;color:var(--bronze-deep);text-transform:uppercase;display:flex;align-items:center;gap:9px}
+  .kicker::before{content:"";width:16px;height:1px;background:var(--bronze);flex:0 0 auto}
+  h2{font-family:var(--serif);font-weight:600;font-size:clamp(25px,7.2vw,31px);line-height:1.58;letter-spacing:.06em;color:var(--ink);margin-top:14px}
+  h2 em{font-style:normal;color:var(--bronze-deep)}
+  .lead{font-size:13px;line-height:2.05;letter-spacing:.035em;color:var(--ink-soft);margin-top:14px}
+  .center{text-align:center}
+  .center .kicker{justify-content:center}
+  .center .lead{max-width:440px;margin-left:auto;margin-right:auto}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .swap{animation:swapIn .45s ease}
+  @keyframes swapIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes pulse{0%,100%{transform:scale(.7);opacity:.45}50%{transform:scale(1.15);opacity:1}}
+
+  /* ===== HERO：竖排题签 + 可翻转象牙扣 ===== */
+  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:86px 0 42px;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;right:-120px;top:16%;width:390px;height:390px;border-radius:50%;
+    border:1px solid rgba(32,39,40,.065);pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;left:-110px;bottom:8%;width:260px;height:260px;border-radius:50%;
+    border:1px solid rgba(154,122,78,.14);pointer-events:none;
+  }
+  .hero .wrap{display:flex;flex-direction:column;min-height:calc(100svh - 128px);justify-content:space-between}
+  .hero-top{display:flex;justify-content:space-between;align-items:center;gap:12px;opacity:0;animation:rise 1s .15s forwards}
+  .hero-top .kicker{white-space:nowrap}
+  .hero-top .en{font-family:var(--sans);font-size:8.5px;letter-spacing:.22em;color:var(--ink-soft);opacity:.62;white-space:nowrap}
+  .hero-stage{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:24px 0 18px}
+  .hero-copy{flex:1 1 0;min-width:0;opacity:0;animation:rise 1.1s .35s forwards}
+  .ivory-disc{
+    position:relative;display:block;width:clamp(136px,36vw,170px);aspect-ratio:1;border-radius:50%;
+    perspective:900px;flex:0 0 auto;padding:0;
+  }
+  .disc-inner{position:absolute;inset:9px;display:block;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.75,.2,1)}
+  .ivory-disc.flipped .disc-inner{transform:rotateY(180deg)}
+  .disc-face{
+    position:absolute;inset:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
+    box-shadow:inset -8px -10px 18px rgba(0,0,0,.10),0 12px 24px rgba(28,40,38,.16);
+  }
+  .disc-front{background:radial-gradient(circle at 34% 28%,#FFFDF7 0%,#F3EBD9 48%,#D8C9AE 100%);color:var(--ink)}
+  .disc-front::after{content:"";position:absolute;inset:8px;border-radius:50%;border:1px solid rgba(122,92,54,.24)}
+  .disc-back{background:radial-gradient(circle at 34% 28%,#43504D 0%,#2A3433 50%,#131918 100%);color:var(--ivory);transform:rotateY(180deg)}
+  .disc-back::after{content:"";position:absolute;inset:8px;border-radius:50%;border:1px solid rgba(247,242,231,.2)}
+  .disc-face b{font-family:var(--serif);font-weight:700;font-size:clamp(46px,12vw,64px);line-height:1;letter-spacing:0}
+  .disc-face i{font-style:normal;font-family:var(--sans);font-size:8px;letter-spacing:.16em;margin-top:8px;opacity:.68}
+  .disc-ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(32,39,40,.25);pointer-events:none}
+  .disc-ring::before{content:"";position:absolute;left:50%;top:-3px;width:5px;height:5px;border-radius:50%;background:var(--bronze);transform:translateX(-50%)}
+  .ivory-disc:active{transform:scale(.975)}
+  .disc-cap{
+    margin-top:14px;font-family:var(--serif);font-size:12px;line-height:1.82;letter-spacing:.055em;
+    color:var(--ink);min-height:2.3em;max-width:205px;
+  }
+  .hero-lead{margin-top:11px;font-size:11.5px;line-height:2;letter-spacing:.04em;color:var(--ink-soft);max-width:196px}
+  .hero-title{
+    font-family:var(--serif);font-weight:900;font-size:clamp(68px,19.5vw,96px);line-height:.98;letter-spacing:0;
+    display:flex;flex-direction:column;align-items:center;flex:0 0 auto;color:var(--ink);
+    opacity:0;animation:rise 1.15s .25s forwards;padding-top:4px;
+  }
+  .hero-title span{display:block;text-align:center;width:1em}
+  .hero-title span:nth-child(2){color:transparent;-webkit-text-stroke:1.2px var(--ink);text-stroke:1.2px var(--ink)}
+  .hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;opacity:0;animation:rise 1.1s .72s forwards}
+  .hero-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-family:var(--sans);font-size:9.5px;letter-spacing:.13em;color:var(--ink-soft)}
+  .hero-meta i{width:4px;height:4px;border-radius:50%;background:var(--bronze);display:block;opacity:.8}
+  .hero-hint{display:flex;align-items:center;gap:8px;font-family:var(--sans);font-size:9px;letter-spacing:.17em;color:var(--bronze-deep);white-space:nowrap}
+  .hero-hint::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--bronze);animation:pulse 2.4s ease-in-out infinite}
+
+  /* ===== 一、档案：标本手账页 ===== */
+  .ledger{margin-top:28px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+  .ledger-row{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);align-items:start}
+  .ledger-row:last-child{border-bottom:0}
+  .ledger-key{font-family:var(--serif);font-size:14px;font-weight:600;color:var(--bronze-deep);letter-spacing:.08em;line-height:1.9}
+  .ledger-val{font-family:var(--serif);font-size:13px;line-height:1.86;letter-spacing:.02em;color:var(--ink)}
+  .ledger-val i{font-style:italic;letter-spacing:.01em}
+  .ledger-val span{display:block;font-family:var(--sans);font-size:10.5px;line-height:1.86;color:var(--ink-soft);letter-spacing:.02em;margin-top:2px}
+  .profile-note{
+    margin-top:18px;padding-left:14px;border-left:2px solid var(--bronze);
+    font-family:var(--serif);font-size:12.5px;line-height:2;color:var(--ink-soft);letter-spacing:.03em;
+  }
+  .profile-note i{font-style:italic}
+
+  /* ===== 二、形态：横向三折页 ===== */
+  .deck-sec{padding-bottom:64px}
+  .deck-wrap{margin-top:20px;position:relative}
+  .deck{
+    display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding:8px 9% 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .deck::-webkit-scrollbar{display:none}
+  .leaf-card{
+    flex:0 0 82%;scroll-snap-align:center;background:var(--paper);
+    border:1px solid rgba(32,39,40,.12);border-radius:2px;
+    box-shadow:0 16px 30px rgba(28,42,40,.10);overflow:hidden;
+  }
+  .leaf-card figure{aspect-ratio:4/3;overflow:hidden;background:#cfd8d5;margin:0}
+  .leaf-card img{width:100%;height:100%;object-fit:cover;display:block}
+  .leaf-card:nth-child(1) img{object-position:50% 46%}
+  .leaf-card:nth-child(2) img{object-position:50% 48%}
+  .leaf-card:nth-child(3) img{object-position:50% 55%}
+  .leaf-card:nth-child(4) img{object-position:50% 48%}
+  .leaf-copy{padding:13px 16px 16px;min-height:134px}
+  .leaf-tag{font-family:var(--sans);font-size:8px;letter-spacing:.2em;color:var(--bronze-deep)}
+  .leaf-copy h3{font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:.1em;line-height:1.5;margin-top:3px;color:var(--ink)}
+  .leaf-copy p{font-size:11.5px;line-height:1.92;letter-spacing:.015em;color:var(--ink-soft);margin-top:5px}
+  .deck-dots{display:flex;justify-content:center;gap:7px;align-items:center;margin-top:2px}
+  .deck-dots button{width:6px;height:6px;border-radius:50%;background:rgba(32,39,40,.22);transition:width .3s,background .3s,border-radius .3s;padding:0}
+  .deck-dots button.on{width:20px;border-radius:4px;background:var(--teal)}
+
+  /* ===== 三、名字：三张翻面卡 ===== */
+  .myths{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:26px}
+  .myth{height:196px;perspective:900px;display:block;width:100%;padding:0}
+  .myth-inner{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.2,.75,.2,1)}
+  .myth.flipped .myth-inner{transform:rotateY(180deg)}
+  .myth-face{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+    padding:14px 11px 12px;border-radius:3px;text-align:left;
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  }
+  .myth-front{background:rgba(247,242,231,.66);border:1px solid rgba(32,39,40,.16);color:var(--ink)}
+  .myth-front::before{content:"";position:absolute;left:11px;right:11px;top:38px;height:1px;background:rgba(32,39,40,.1)}
+  .myth-front em,.myth-back em{font-style:normal;font-family:var(--sans);font-size:8px;letter-spacing:.2em;color:var(--bronze-deep);line-height:1}
+  .myth-front b{font-family:var(--serif);font-size:clamp(15px,4.2vw,18px);font-weight:600;line-height:1.58;letter-spacing:.02em;margin-top:17px}
+  .myth-front i,.myth-back i{font-style:normal;font-family:var(--sans);font-size:8px;letter-spacing:.12em;opacity:.55;margin-top:auto}
+  .myth-back{background:linear-gradient(155deg,#33423F,#1D2726 76%);border:1px solid rgba(29,39,38,.9);color:var(--ivory);transform:rotateY(180deg)}
+  .myth-back em{color:var(--bronze-light)}
+  .myth-back p{font-family:var(--sans);font-size:10.8px;line-height:1.82;letter-spacing:.015em;margin-top:10px;color:rgba(247,242,231,.92)}
+  .myth-back i{color:rgba(247,242,231,.55)}
+  .myth-note{margin-top:18px;text-align:center;font-family:var(--serif);font-size:11.5px;line-height:1.9;letter-spacing:.06em;color:var(--ink-soft)}
+
+  /* ===== 四、养护：双栏错落手记 ===== */
+  .care-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin-top:28px;align-items:start}
+  .care-card{border-top:1.5px solid var(--ink);padding:12px 0 22px}
+  .care-glyph{display:block;font-family:var(--serif);font-size:34px;font-weight:600;line-height:1;color:var(--bronze-deep);letter-spacing:0}
+  .care-card h3{font-family:var(--serif);font-size:14px;font-weight:600;line-height:1.65;letter-spacing:.05em;color:var(--ink);margin-top:10px}
+  .care-card p{font-size:11.3px;line-height:1.96;letter-spacing:.015em;color:var(--ink-soft);margin-top:6px}
+  .care-col-b{padding-top:30px}
+  .care-quote{margin-top:12px;padding-top:16px;border-top:1px dashed rgba(32,39,40,.22);font-family:var(--serif);font-size:13px;line-height:2.05;letter-spacing:.08em;color:var(--teal)}
+  .care-quote span{display:block;font-family:var(--sans);font-size:8.5px;letter-spacing:.18em;color:var(--bronze-deep);margin-bottom:6px}
+
+  /* ===== 五、文化：立轴 + 竖排题画诗 ===== */
+  .culture{padding:78px 0 70px;position:relative}
+  .culture .kicker{justify-content:center}
+  .cul-h2{text-align:center}
+  .scroll-stage{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:32px}
+  .scroll-couplet{
+    writing-mode:vertical-rl;text-orientation:upright;font-family:var(--serif);
+    font-size:9.5px;letter-spacing:.24em;color:var(--ink-soft);line-height:1;padding:8px 0;
+  }
+  .scroll{width:clamp(174px,54vw,224px);position:relative;filter:drop-shadow(0 20px 26px rgba(26,38,37,.18));flex:0 0 auto}
+  .scroll-rod{height:7px;border-radius:5px;background:linear-gradient(180deg,#3A4442,#1B2322);position:relative;margin:0 -12px}
+  .scroll-rod::before,.scroll-rod::after{
+    content:"";position:absolute;top:50%;width:9px;height:13px;border-radius:3px;
+    background:linear-gradient(180deg,#B99663,#7B5D37);transform:translateY(-50%);
+  }
+  .scroll-rod::before{left:-4px}
+  .scroll-rod::after{right:-4px}
+  .scroll-paper{background:linear-gradient(180deg,#F8F4EA,#EDE5D4);padding:10px 10px 14px;border-left:1px solid rgba(32,39,40,.12);border-right:1px solid rgba(32,39,40,.12)}
+  .scroll-paper img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;object-position:50% 46%}
+  .scroll-caption{display:block;font-family:var(--serif);font-size:9.5px;letter-spacing:.26em;color:var(--ink-soft);text-align:center;margin-top:9px;padding-left:.26em}
+  .poem{display:flex;flex-direction:row-reverse;justify-content:center;gap:18px;margin:30px auto 0;height:168px}
+  .poem span{
+    writing-mode:vertical-rl;text-orientation:upright;font-family:var(--serif);
+    font-size:16px;font-weight:600;letter-spacing:.2em;line-height:1.25;color:var(--ink);display:block;
+  }
+  .poem span:nth-child(1){padding-top:10px}
+  .poem span:nth-child(2){padding-top:34px}
+  .poem span:nth-child(3){padding-top:2px;color:var(--bronze-deep)}
+  .cul-prose{max-width:408px;margin:24px auto 0;text-align:left}
+  .cul-prose p{font-size:12.5px;line-height:2.08;letter-spacing:.03em;color:var(--ink-soft);margin-top:14px}
+  .cul-prose p:first-child{margin-top:0}
+  .cul-prose p:first-child::first-letter{
+    font-family:var(--serif);font-size:34px;font-weight:600;float:left;line-height:.92;
+    padding:4px 7px 0 0;color:var(--teal);
+  }
+  .cul-closing{
+    margin-top:20px !important;padding-top:14px;border-top:1px solid var(--line);
+    text-align:right;font-family:var(--serif) !important;font-size:14px !important;line-height:1.95 !important;
+    letter-spacing:.12em !important;color:var(--ink) !important;
+  }
+
+  footer{padding:22px 0 44px}
+  .dots{display:flex;justify-content:center;gap:7px;margin-bottom:16px}
+  .dots i{width:4px;height:4px;border-radius:50%;background:rgba(32,39,40,.25);display:block}
+  .dots i:nth-child(3){background:var(--bronze)}
+  .fl{font-family:var(--sans);font-size:8.8px;line-height:1.95;letter-spacing:.03em;color:rgba(83,97,94,.86);text-align:center}
+  .fl a{text-decoration:none;border-bottom:1px solid rgba(83,97,94,.25)}
+  #toast{
+    position:fixed;left:50%;bottom:34px;transform:translate(-50%,14px);
+    background:rgba(29,39,38,.92);color:#F7F2E7;font-family:var(--serif);font-size:11.5px;letter-spacing:.08em;
+    padding:9px 18px;border-radius:30px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;
+    z-index:30;white-space:nowrap;max-width:88vw;overflow:hidden;text-overflow:ellipsis;
+  }
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+  body.reduce-motion *{animation:none !important;transition:none !important}
+</style>
+</head>
+<body>
+<div id="progress"><i></i></div>
+<main>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-top">
+        <div class="kicker">Ebenaceae · Diospyros ferrea</div>
+        <span class="en">BLACK EBONY</span>
+      </div>
+
+      <div class="hero-stage">
+        <div class="hero-copy">
+          <button class="ivory-disc" id="ivoryDisc" type="button" aria-pressed="false" aria-label="轻触象牙扣，看看名字里的墨与牙">
+            <span class="disc-inner">
+              <span class="disc-face disc-front"><b>牙</b><i>心材如象牙</i></span>
+              <span class="disc-face disc-back"><b>墨</b><i>树皮如墨染</i></span>
+            </span>
+            <span class="disc-ring"></span>
+          </button>
+          <p class="disc-cap" id="discCap">树皮黑褐，心材却坚重如象牙</p>
+          <p class="hero-lead">名里说的是骨，不是色；<br>一棵把岁月，慢慢长成硬木的树。</p>
+        </div>
+        <h1 class="hero-title" aria-label="象牙树"><span>象</span><span>牙</span><span>树</span></h1>
+      </div>
+
+      <div class="hero-foot">
+        <div class="hero-meta"><span>柿科 · 柿属</span><i></i><span>常绿小乔木</span><i></i><span>黑檀 · 乌皮石柃</span></div>
+        <div class="hero-hint">轻触象牙扣 · 看名与实</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 一、档案 ===== -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">The Tree · 名与实</div>
+        <h2>一半是<em>墨</em>，<br>一半是<em>象牙</em></h2>
+        <p class="lead">象牙树是柿科柿属的常绿小乔木。树皮灰褐至黑褐，叶厚而亮，果小如珠；最珍贵的，却是藏在树干里的那一段黑——心材黑色，坚重致密，磨之有光泽，用途同乌木。</p>
+      </div>
+
+      <div class="ledger reveal">
+        <div class="ledger-row">
+          <div class="ledger-key">学名</div>
+          <div class="ledger-val"><i>Diospyros ferrea</i> (Willd.) Bakh.<span>柿科 Ebenaceae · 柿属 Diospyros</span></div>
+        </div>
+        <div class="ledger-row">
+          <div class="ledger-key">别名</div>
+          <div class="ledger-val">象牙柿、象牙木、乌皮石柃、琉球黑檀<span>园艺与木材市场常以“黑檀”“乌木”相称</span></div>
+        </div>
+        <div class="ledger-row">
+          <div class="ledger-key">叶</div>
+          <div class="ledger-val">倒卵形，厚革质，长 2–4 厘米<span>先端钝圆常微凹，全缘略背卷，深绿有光泽</span></div>
+        </div>
+        <div class="ledger-row">
+          <div class="ledger-key">花</div>
+          <div class="ledger-val">小，白色至淡黄色，花冠 3 裂<span>雌雄异株，腋生；雄蕊 6–12 枚</span></div>
+        </div>
+        <div class="ledger-row">
+          <div class="ledger-key">果</div>
+          <div class="ledger-val">椭圆形，长 8–13 毫米<span>熟时由黄橙转红，最后呈紫黑色，内有 1 颗黑色种子</span></div>
+        </div>
+        <div class="ledger-row">
+          <div class="ledger-key">材</div>
+          <div class="ledger-val">心材黑色，坚重致密<span>用途同乌木，可作手杖、小用具；埋地日久成阴沉木</span></div>
+        </div>
+      </div>
+
+      <p class="profile-note reveal">种加词 <i>ferrea</i> 意为“铁的”。树皮看着黑，木头比许多树都硬；“象牙”二字，赞的是这份硬骨。</p>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 二、形态：横向三折页 ===== -->
+  <section class="sec deck-sec">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">In Detail · 三折</div>
+        <h2>厚叶，小果，<br>一身<em>墨骨</em></h2>
+        <p class="lead">向左滑一滑，翻看它的干、叶、果与树姿。</p>
+      </div>
+    </div>
+
+    <div class="deck-wrap reveal">
+      <div class="deck" id="deck">
+        <article class="leaf-card">
+          <figure><img src="assets/bark.jpg" alt="象牙树灰褐色树干与虬曲枝条，树皮质感粗糙" width="760" height="570" loading="lazy" decoding="async"></figure>
+          <div class="leaf-copy">
+            <span class="leaf-tag">BARK · 干</span>
+            <h3>墨干凝苍</h3>
+            <p>树皮灰褐至黑褐，小枝纤细、散生皮孔；干不高，骨架却挺拔。</p>
+          </div>
+        </article>
+        <article class="leaf-card">
+          <figure><img src="assets/leaves.jpg" alt="象牙树倒卵形厚革质叶片，深绿有光泽" width="448" height="336" loading="lazy" decoding="async"></figure>
+          <div class="leaf-copy">
+            <span class="leaf-tag">LEAF · 叶</span>
+            <h3>倒卵厚革</h3>
+            <p>叶倒卵形，厚革质，长 2–4 厘米；先端钝圆常微凹，深绿有光泽，侧脉细弱不显。</p>
+          </div>
+        </article>
+        <article class="leaf-card">
+          <figure><img src="assets/fruit.jpg" alt="象牙树浓绿叶片间一颗黄色椭圆形小果" width="760" height="570" loading="lazy" decoding="async"></figure>
+          <div class="leaf-copy">
+            <span class="leaf-tag">FRUIT · 果</span>
+            <h3>黄橙转紫</h3>
+            <p>果椭圆形，长 8–13 毫米，顶端有短尖头；熟时由黄橙转红，最后紫黑。</p>
+          </div>
+        </article>
+        <article class="leaf-card">
+          <figure><img src="assets/tree.jpg" alt="象牙树浓密树冠间挂满橙黄色小果" width="760" height="570" loading="lazy" decoding="async"></figure>
+          <div class="leaf-copy">
+            <span class="leaf-tag">TREE · 株</span>
+            <h3>海岸浓荫</h3>
+            <p>常绿小乔木或灌木，常见株高 2–6 米；产台湾南部恒春半岛、兰屿海岸林，台北有栽培。</p>
+          </div>
+        </article>
+      </div>
+      <div class="deck-dots" id="deckDots" aria-label="形态图册分页">
+        <button type="button" class="on" aria-label="看树干"></button>
+        <button type="button" aria-label="看叶片"></button>
+        <button type="button" aria-label="看果实"></button>
+        <button type="button" aria-label="看树姿"></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 三、名字：三张翻面卡 ===== -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="reveal center">
+        <div class="kicker">Three Misreadings · 三问</div>
+        <h2>叫“象牙”的树，<br>偏偏<em>一身黑</em></h2>
+        <p class="lead">关于它，最容易误会三件事。轻触卡片，翻到背面。</p>
+      </div>
+
+      <div class="myths reveal">
+        <button class="myth" type="button" aria-pressed="false" aria-label="翻开关于果实颜色的卡片">
+          <span class="myth-inner">
+            <span class="myth-face myth-front"><em>问</em><b>果子是<br>象牙白？</b><i>轻触翻面</i></span>
+            <span class="myth-face myth-back"><em>答</em><p>不。名字夸的是心材坚硬如象牙；果子反由黄橙转红，最后紫黑。</p><i>再触翻回</i></span>
+          </span>
+        </button>
+        <button class="myth" type="button" aria-pressed="false" aria-label="翻开关于亲缘的卡片">
+          <span class="myth-inner">
+            <span class="myth-face myth-front"><em>问</em><b>它和柿子<br>是亲戚？</b><i>轻触翻面</i></span>
+            <span class="myth-face myth-back"><em>答</em><p>是。同属柿科柿属，花小、雌雄异株；果实是小浆果，约 1 厘米长。</p><i>再触翻回</i></span>
+          </span>
+        </button>
+        <button class="myth" type="button" aria-pressed="false" aria-label="翻开关于木材的卡片">
+          <span class="myth-inner">
+            <span class="myth-face myth-front"><em>问</em><b>树皮黑，<br>木头也黑？</b><i>轻触翻面</i></span>
+            <span class="myth-face myth-back"><em>答</em><p>心材黑色，坚重致密，磨之有光泽，用途同乌木，是黑檀类用材。</p><i>再触翻回</i></span>
+          </span>
+        </button>
+      </div>
+
+      <p class="myth-note reveal">名字里的“象牙”，说的是木质，不是果色。</p>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 四、养护 ===== -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">How to Grow · 性子</div>
+        <h2>慢生，耐风；<br>最懂<em>海边的光</em></h2>
+        <p class="lead">它不争快，也不择土。光、风、旱、土、剪——五条手记，读懂象牙树的脾气。</p>
+      </div>
+
+      <div class="care-grid reveal">
+        <div class="care-col">
+          <article class="care-card">
+            <span class="care-glyph">光</span>
+            <h3>全日照，半日照亦可</h3>
+            <p>喜温暖、阳光充足的环境，全日照或半日照均能生长；光照足，枝叶更紧密，果色也更好看。</p>
+          </article>
+          <article class="care-card">
+            <span class="care-glyph">旱</span>
+            <h3>耐旱，也耐贫瘠</h3>
+            <p>生性强健，抗旱、耐贫瘠，短期干爽无妨；长期干旱时仍应适当补水，以免影响开花结果。</p>
+          </article>
+          <article class="care-card">
+            <span class="care-glyph">剪</span>
+            <h3>慢生，宜轻剪</h3>
+            <p>萌芽力强、耐修剪，但因生长缓慢，通常只剪徒长枝、枯枝与树冠内不良枝，保留挺拔骨架。</p>
+          </article>
+        </div>
+        <div class="care-col care-col-b">
+          <article class="care-card">
+            <span class="care-glyph">风</span>
+            <h3>滨海也站得稳</h3>
+            <p>枝叶坚硬、根系发达，耐强风、耐盐雾，是海岸防风林与滨海绿化的好树种。</p>
+          </article>
+          <article class="care-card">
+            <span class="care-glyph">土</span>
+            <h3>疏松，排水要好</h3>
+            <p>不择土壤介质，耐盐雾；盆栽或地栽都以疏松、排水良好的土壤为佳，避免根区长期积水。</p>
+          </article>
+          <div class="care-quote">
+            <span>SLOW NOTES · 小记</span>
+            它长得慢，<br>却把每一圈年轮，<br>都长成硬的。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 五、文化结尾：立轴 ===== -->
+  <section class="culture reveal">
+    <div class="wrap">
+      <div class="kicker">In Culture · 立轴</div>
+      <h2 class="cul-h2">岁月，把它<em>琢成象牙</em></h2>
+
+      <div class="scroll-stage">
+        <div class="scroll-couplet">黑檀 · 乌木用材</div>
+        <div class="scroll">
+          <div class="scroll-rod"></div>
+          <div class="scroll-paper">
+            <img src="assets/scroll.jpg" alt="象牙树枝头成串橙黄色小果，叶片浓绿厚实" width="332" height="500" loading="lazy" decoding="async">
+            <span class="scroll-caption">果熟 · 橙黄转紫</span>
+          </div>
+          <div class="scroll-rod"></div>
+        </div>
+        <div class="scroll-couplet">柿科 · 柿属常绿</div>
+      </div>
+
+      <div class="poem" aria-label="墨干凝苍，素果如玉，岁月琢成象牙">
+        <span>墨干凝苍</span>
+        <span>素果如玉</span>
+        <span>岁月琢成象牙</span>
+      </div>
+
+      <div class="cul-prose">
+        <p>在海风里，象牙树把个子长得很慢：树皮先染成灰黑，叶肉慢慢变厚，心材一寸一寸收紧。等到夏天，橙黄的小果挂满枝头，从橙黄走到红，再走到紫黑，像替一棵树把时间点亮。</p>
+        <p>它也把“硬”留给了人：心材黑色、坚重致密，可作手杖与小用具；台湾的盆景园里，有人爱它墨干苍枝，有人爱它小叶细果。黑檀之名，由此而来。</p>
+        <p class="cul-closing">墨干凝苍，素果如玉，岁月琢成象牙。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <footer>
+    <div class="wrap">
+      <div class="dots"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="fl">
+        资料出处 · <a href="https://www.iplant.cn/z/frps/7377" target="_blank" rel="noopener">植物智《中国植物志》象牙树</a> / <a href="https://www.iplant.cn/bk/2A874DDE87737275" target="_blank" rel="noopener">植物智 象牙树</a><br>
+        <a href="https://www.nmns.edu.tw/ch/exhibitions/galleries/botanical-garden/flowers/Theme-F00236/" target="_blank" rel="noopener">国立自然科学博物馆《象牙树》</a> / <a href="https://www.future.url.tw/plant/view/126" target="_blank" rel="noopener">台北典藏植物园《象牙木》</a><br>
+        <a href="https://tai2.ntu.edu.tw/species/508%20001%2004%200/089150" target="_blank" rel="noopener">台湾植物资讯整合查询系统《Diospyros ferrea》</a> / <a href="https://taieol.tw/pages/41198/articles" target="_blank" rel="noopener">台湾生命大百科《Diospyros ferrea》</a><br>
+        图片 · 公开植物图库与实拍 · 仅作科普示意
+      </div>
+    </div>
+  </footer>
+
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) document.body.classList.add('reduce-motion');
+
+  /* ===== 阅读进度 ===== */
+  var prog = document.querySelector('#progress i');
+  function updateProgress(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? window.scrollY / h : 0;
+    prog.style.width = Math.min(100, Math.max(0, p * 100)) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+  updateProgress();
+
+  /* ===== toast ===== */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(txt){
+    toast.textContent = txt;
+    toast.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('on'); }, 1800);
+  }
+
+  /* ===== HERO 象牙扣翻面 ===== */
+  var disc = document.getElementById('ivoryDisc');
+  var discCap = document.getElementById('discCap');
+  var flipped = false;
+  var capA = '树皮黑褐，心材却坚重如象牙';
+  var capB = '树皮如墨，心材如牙；名字夸的是硬骨';
+  var heroLines = ['叫象牙树，说的不是象牙白', '树皮是墨，心材如牙', '它长得慢，心材却一寸寸变硬', '果小如珠，熟时由黄橙走到紫黑'];
+  var lineIdx = 0;
+  disc.addEventListener('click', function(){
+    flipped = !flipped;
+    disc.classList.toggle('flipped', flipped);
+    disc.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+    discCap.textContent = flipped ? capB : capA;
+    discCap.classList.remove('swap'); void discCap.offsetWidth; discCap.classList.add('swap');
+    lineIdx = (lineIdx + 1) % heroLines.length;
+    showToast(heroLines[lineIdx]);
+  });
+
+  /* ===== 滚动渐显 ===== */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold:.1, rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el, i){
+    el.style.transitionDelay = (i % 4) * 55 + 'ms';
+    io.observe(el);
+  });
+
+  /* ===== 横向三折页 ===== */
+  var deck = document.getElementById('deck');
+  var cards = Array.prototype.slice.call(deck.querySelectorAll('.leaf-card'));
+  var dots = Array.prototype.slice.call(document.querySelectorAll('#deckDots button'));
+  var deckRaf;
+  function syncDots(){
+    var rect = deck.getBoundingClientRect();
+    var center = rect.left + deck.clientWidth / 2;
+    var best = 0, bestDist = 1e9;
+    cards.forEach(function(c, i){
+      var r = c.getBoundingClientRect();
+      var d = Math.abs(r.left + r.width / 2 - center);
+      if (d < bestDist){ bestDist = d; best = i; }
+    });
+    dots.forEach(function(dot, i){ dot.classList.toggle('on', i === best); });
+  }
+  deck.addEventListener('scroll', function(){
+    if (deckRaf) cancelAnimationFrame(deckRaf);
+    deckRaf = requestAnimationFrame(syncDots);
+  }, {passive:true});
+  dots.forEach(function(dot, i){
+    dot.addEventListener('click', function(){
+      var c = cards[i], dr = deck.getBoundingClientRect(), cr = c.getBoundingClientRect();
+      var target = deck.scrollLeft + (cr.left - dr.left) - (deck.clientWidth - c.offsetWidth) / 2;
+      deck.scrollTo({left: target, behavior: reduce ? 'auto' : 'smooth'});
+    });
+  });
+  syncDots();
+  window.addEventListener('resize', syncDots);
+
+  /* ===== 三张翻面卡 ===== */
+  document.querySelectorAll('.myth').forEach(function(card){
+    card.addEventListener('click', function(){
+      var on = card.classList.toggle('flipped');
+      card.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>
