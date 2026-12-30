@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#D9E4DC">
+<meta name="description" content="四季桂 Osmanthus fragrans 'Semperflorens'：桂花的一个品种群，常绿灌木或小乔木；叶对生，革质有光泽；花小如粟，簇生叶腋，淡黄或乳白，香气清幽，一年多次开花。四时孕蕊，清香常绕枝头。">
+<title>四季桂 · 四时花信 | 四时孕蕊，清香常绕枝头</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="preconnect" href="https://luofxi.github.io" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --bg:#D9E4DC;
+    --ink:#1D3027;
+    --ink-soft:#52665B;
+    --pine:#254535;
+    --pine-deep:#13261D;
+    --moss:#708A7A;
+    --gold:#B3873E;
+    --gold-deep:#8C6529;
+    --cream:#F6F1E0;
+    --paper:rgba(246,241,224,.42);
+    --line:rgba(29,48,39,.16);
+    --line-soft:rgba(29,48,39,.09);
+    --serif:'Noto Serif SC','Songti SC','STSong','SimSun',serif;
+    --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{background:var(--bg);scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);color:var(--ink);line-height:1.8;letter-spacing:.02em;
+    background-color:var(--bg);overflow-x:hidden;min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  #progress{position:fixed;left:0;top:0;width:100%;height:2px;z-index:30;background:rgba(29,48,39,.07)}
+  #progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--moss),var(--pine-deep));transition:width .12s linear}
+  main{position:relative;z-index:2}
+  .wrap{width:88%;max-width:640px;margin:0 auto}
+  .sec{padding:72px 0;position:relative}
+  .kicker{font-family:var(--sans);font-size:9px;letter-spacing:.24em;color:var(--gold-deep);text-transform:uppercase;display:flex;align-items:center;gap:9px}
+  .kicker::before{content:"";width:16px;height:1px;background:var(--gold);opacity:.7;flex:0 0 auto}
+  h2{font-family:var(--serif);font-weight:600;font-size:clamp(25px,7.2vw,32px);line-height:1.55;letter-spacing:.055em;color:var(--ink);margin-top:13px}
+  h2 em{font-style:normal;color:var(--gold-deep)}
+  .lead{font-size:13px;line-height:2.05;letter-spacing:.035em;color:var(--ink-soft);margin-top:14px;text-align:justify}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .swap{animation:swapIn .45s ease}
+  @keyframes swapIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  @keyframes dotPulse{0%{box-shadow:0 0 0 0 rgba(179,135,62,.36)}70%{box-shadow:0 0 0 8px rgba(179,135,62,0)}100%{box-shadow:0 0 0 0 rgba(179,135,62,0)}}
+  @keyframes ringOut{0%{opacity:.78;transform:translate(-50%,-50%) scale(.88)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.9)}}
+
+  /* ===== HERO：四时花信 + 左对齐纯排版 ===== */
+  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;padding:76px 0 28px;overflow:hidden}
+  .hero-watermark{
+    position:absolute;right:-18px;bottom:14%;font-family:var(--serif);font-weight:900;
+    font-size:clamp(180px,48vw,250px);line-height:1;color:rgba(37,69,53,.055);
+    pointer-events:none;user-select:none;z-index:0;
+  }
+  .hero::before{
+    content:"";position:absolute;right:18px;top:88px;width:1px;height:74px;
+    background:linear-gradient(rgba(140,101,41,.45),rgba(140,101,41,0));pointer-events:none;
+  }
+  .hero-wrap{display:flex;flex-direction:column;min-height:calc(100svh - 104px);position:relative;z-index:1}
+  .hero-top{display:flex;justify-content:space-between;align-items:center;gap:12px;opacity:0;animation:rise .8s .06s forwards}
+  .hero-top .kicker{white-space:nowrap;font-size:8.5px;letter-spacing:.15em}
+  .hero-top .en{font-family:var(--sans);font-size:7.2px;letter-spacing:.09em;color:var(--ink-soft);opacity:.72;white-space:nowrap}
+  .hero-main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:36px 0 28px;position:relative}
+  .season-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(100%,292px);margin-bottom:30px;opacity:0;animation:rise .8s .16s forwards}
+  .season-btn{
+    position:relative;text-align:left;padding:9px 2px 9px 0;border-top:1px solid rgba(29,48,39,.22);
+    display:flex;flex-direction:column;gap:2px;color:var(--ink-soft);
+    transition:color .3s,border-color .3s;
+  }
+  .season-btn b{font-family:var(--serif);font-weight:600;font-size:15px;line-height:1.25;display:flex;align-items:center;gap:6px}
+  .season-btn b::before{content:"";width:5px;height:5px;border-radius:50%;background:rgba(29,48,39,.22);transition:background .3s,box-shadow .3s;flex:0 0 auto}
+  .season-btn i{font-style:normal;font-size:8px;letter-spacing:.17em;opacity:.7;padding-left:11px}
+  .season-btn.on{color:var(--pine-deep);border-top-color:var(--gold)}
+  .season-btn.on b::before{background:var(--gold);box-shadow:0 0 0 4px rgba(179,135,62,.14)}
+  .season-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .hero-title-row{position:relative;display:flex;align-items:flex-start;opacity:0;animation:rise .85s .24s forwards}
+  .hero-title{
+    font-family:var(--serif);font-weight:900;font-size:clamp(66px,19.5vw,92px);line-height:1.02;
+    letter-spacing:.015em;color:var(--pine-deep);
+  }
+  .title-bloom{position:relative;width:27px;height:27px;margin:7px 0 0 9px;flex:0 0 auto}
+  .title-bloom i{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--gold);opacity:.9}
+  .title-bloom i:nth-child(1){left:8px;top:0}
+  .title-bloom i:nth-child(2){right:0;top:8px}
+  .title-bloom i:nth-child(3){left:8px;bottom:0}
+  .title-bloom i:nth-child(4){left:0;top:8px}
+  .title-bloom::after{content:"";position:absolute;left:11px;top:11px;width:5px;height:5px;border-radius:50%;background:var(--cream)}
+  .hero-sub{
+    font-family:var(--serif);font-size:clamp(12px,3.4vw,14px);letter-spacing:.31em;color:var(--pine);
+    margin-top:20px;opacity:0;animation:rise .85s .34s forwards;
+  }
+  .hero-sub i{font-style:normal;color:var(--gold);margin:0 .2em}
+  .hero-line{
+    font-family:var(--serif);font-size:13px;line-height:2;letter-spacing:.07em;color:var(--ink-soft);
+    margin-top:15px;max-width:330px;min-height:4em;opacity:0;animation:rise .85s .42s forwards;
+  }
+  .hero-foot{display:flex;flex-direction:column;gap:9px;align-items:flex-start;padding-top:4px;opacity:0;animation:rise .8s .56s forwards}
+  .hero-hint{
+    display:inline-flex;align-items:center;gap:9px;font-size:9.5px;letter-spacing:.15em;color:var(--pine);
+    border:1px solid rgba(37,69,53,.25);border-radius:999px;padding:6px 14px;background:rgba(246,241,224,.35);
+    transition:background .25s,border-color .25s;
+  }
+  .hero-hint:hover{background:rgba(246,241,224,.62);border-color:rgba(140,101,41,.45)}
+  .hero-hint:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .pulse-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(179,135,62,.36);animation:dotPulse 2.4s ease-out infinite;flex:0 0 auto}
+  .hero-meta{font-size:8.5px;letter-spacing:.13em;color:var(--ink-soft);opacity:.78}
+
+  /* ===== 品种小笺 ===== */
+  .intro{padding-top:76px;padding-bottom:54px}
+  .note-grid{display:grid;grid-template-columns:56px 1fr;gap:15px;align-items:start}
+  .note-side{position:relative;display:flex;flex-direction:column;align-items:center;gap:11px;padding-top:18px}
+  .note-side::before{content:"";position:absolute;left:50%;top:0;width:1px;height:18px;background:var(--gold)}
+  .side-dots{width:24px;height:24px;position:relative;display:block;flex:0 0 auto}
+  .side-dots i{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--gold);opacity:.86}
+  .side-dots i:nth-child(1){left:7px;top:0}
+  .side-dots i:nth-child(2){right:0;top:7px}
+  .side-dots i:nth-child(3){left:7px;bottom:0}
+  .side-dots i:nth-child(4){left:0;top:7px}
+  .side-dots::after{content:"";position:absolute;left:10px;top:10px;width:4px;height:4px;border-radius:50%;background:var(--cream)}
+  .note-side b{font-family:var(--serif);font-weight:600;font-size:12px;line-height:1.65;letter-spacing:.12em;color:var(--pine);text-align:center}
+  .note-side .side-en{writing-mode:vertical-rl;font-family:Georgia,serif;font-style:italic;font-size:8.5px;letter-spacing:.2em;color:var(--ink-soft);opacity:.55}
+  .note-main h2{margin-top:12px}
+  .latin{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:11px;color:var(--ink-soft);margin-top:13px;line-height:1.7}
+  .latin span{font-style:normal;font-family:var(--sans);font-size:9px;letter-spacing:.08em;opacity:.74}
+  .tags{display:flex;flex-wrap:wrap;gap:7px 8px;margin-top:15px}
+  .tags span{font-size:9.3px;letter-spacing:.06em;color:var(--pine);padding:4px 9px;border:1px solid rgba(37,69,53,.18);border-radius:999px;background:rgba(246,241,224,.26)}
+  .group-note{display:grid;grid-template-columns:56px 1fr;gap:13px;margin-top:30px;padding:16px 0 2px;border-top:1px solid var(--line)}
+  .gn-label{font-family:var(--serif);font-weight:600;font-size:11px;letter-spacing:.16em;color:var(--gold-deep);line-height:1.9}
+  .group-note p{font-size:11.5px;line-height:2;color:var(--ink-soft);text-align:justify}
+  .group-note b{font-weight:500;color:var(--pine-deep)}
+
+  /* ===== 花小如粟 ===== */
+  .bloom{padding-top:60px;padding-bottom:62px}
+  .bloom-head h2{max-width:360px}
+  .bloom-fig{
+    width:min(92%,440px);margin:24px auto 0;padding:8px;background:rgba(246,241,224,.42);
+    border:1px solid rgba(37,69,53,.12);border-radius:4px;box-shadow:0 18px 40px rgba(19,38,29,.12);
+  }
+  .bloom-fig img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+  .bloom-fig figcaption{font-size:8.7px;letter-spacing:.1em;color:var(--ink-soft);text-align:right;padding:8px 3px 1px}
+  .bloom-copy{margin-top:19px}
+  .bloom-facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .bloom-facts div{padding:14px 8px 13px;border-left:1px solid var(--line);text-align:center}
+  .bloom-facts div:first-child{border-left:0}
+  .bloom-facts b{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.1;color:var(--pine-deep);display:block}
+  .bloom-facts b small{font-family:var(--sans);font-size:9px;font-weight:400;letter-spacing:.04em;color:var(--gold-deep);margin-left:2px}
+  .bloom-facts span{display:block;font-size:8.8px;letter-spacing:.08em;color:var(--ink-soft);margin-top:6px}
+
+  /* ===== 叶与枝 ===== */
+  .leaves{padding-top:58px}
+  .leaves-head h2{max-width:320px}
+  .leaves-fig{position:relative;margin-top:24px}
+  .leaves-fig::before{content:"";position:absolute;left:-7px;top:-7px;width:40px;height:40px;border-left:1px solid rgba(140,101,41,.52);border-top:1px solid rgba(140,101,41,.52);pointer-events:none;z-index:1}
+  .leaves-fig img{width:100%;height:auto;aspect-ratio:5/3;object-fit:cover;border-radius:3px;box-shadow:0 16px 36px rgba(19,38,29,.13)}
+  .leaves-fig figcaption{font-size:8.7px;letter-spacing:.1em;color:var(--ink-soft);margin-top:9px;text-align:right}
+  .leaf-rows{margin-top:18px;border-top:1px solid var(--line)}
+  .leaf-row{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
+  .leaf-row b{font-family:var(--serif);font-weight:900;font-size:29px;line-height:1.1;color:rgba(37,69,53,.26);text-align:center}
+  .leaf-row p{font-size:11.5px;line-height:1.95;color:var(--ink-soft);text-align:justify}
+  .leaf-row strong{display:block;font-family:var(--serif);font-weight:600;font-size:13px;letter-spacing:.04em;color:var(--pine-deep);margin-bottom:3px}
+
+  /* ===== 闻香互动 ===== */
+  .scent{padding-top:64px}
+  .scent-head .lead{max-width:520px}
+  .scent-body{display:grid;grid-template-columns:1.04fr .88fr;gap:18px;align-items:center;margin-top:24px}
+  .scent-play{position:relative;padding:6px 0 4px}
+  .scent-btn{position:relative;width:118px;height:118px;display:block;margin:0 0 0 2px;border-radius:50%;isolation:isolate}
+  .scent-btn:focus-visible{outline:2px solid var(--gold);outline-offset:8px}
+  .scent-ring{position:absolute;left:50%;top:50%;width:100%;height:100%;border-radius:50%;border:1px solid rgba(179,135,62,.52);transform:translate(-50%,-50%) scale(.9);opacity:0;pointer-events:none;z-index:0}
+  .scent-btn.inhale .scent-ring{animation:ringOut 1.5s cubic-bezier(.2,.6,.2,1) forwards}
+  .scent-btn.inhale .r2{animation-delay:.16s}
+  .scent-btn.inhale .r3{animation-delay:.32s}
+  .petal{
+    --x:0px;--y:0px;--r:0deg;
+    position:absolute;left:50%;top:50%;width:41px;height:47px;margin:-23.5px 0 0 -20.5px;
+    border-radius:50% 50% 50% 50% / 58% 58% 42% 42%;
+    background:linear-gradient(160deg,#FBF4DF 0%,#EFE1B9 62%,#DCC28B 100%);
+    box-shadow:inset 0 0 0 1px rgba(140,101,41,.18),0 6px 14px rgba(19,38,29,.08);
+    transform:translate(var(--x),var(--y)) rotate(var(--r));
+    transition:transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .4s;
+    z-index:1;pointer-events:none;
+  }
+  .p1{--y:-22px;--r:0deg}
+  .p2{--x:22px;--r:90deg}
+  .p3{--y:22px;--r:180deg}
+  .p4{--x:-22px;--r:270deg}
+  .scent-btn.inhale .p1{--y:-27px}
+  .scent-btn.inhale .p2{--x:27px}
+  .scent-btn.inhale .p3{--y:27px}
+  .scent-btn.inhale .p4{--x:-27px}
+  .scent-btn.inhale .petal{box-shadow:inset 0 0 0 1px rgba(140,101,41,.25),0 8px 18px rgba(19,38,29,.11)}
+  .scent-heart{
+    position:absolute;left:50%;top:50%;width:15px;height:15px;margin:-7.5px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#D9B469,#AA7A2F);z-index:2;
+    box-shadow:0 0 0 4px rgba(246,241,224,.72),0 0 0 5px rgba(140,101,41,.24);pointer-events:none;
+  }
+  .scent-tap{font-family:var(--serif);font-size:10px;letter-spacing:.16em;color:var(--gold-deep);margin-top:15px;padding-left:2px}
+  .scent-read{border-left:2px solid var(--gold);padding-left:11px;margin-top:14px;min-height:78px}
+  .scent-idx{display:block;font-family:var(--serif);font-size:9px;letter-spacing:.16em;color:var(--gold-deep);margin-bottom:4px}
+  .scent-text{font-family:var(--serif);font-size:11.8px;line-height:1.9;letter-spacing:.035em;color:var(--pine-deep);min-height:3.8em}
+  .scent-fig{margin:0}
+  .scent-fig img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:68px 8px 8px 8px;box-shadow:0 16px 36px rgba(19,38,29,.15)}
+  .scent-fig figcaption{font-size:8.3px;letter-spacing:.08em;color:var(--ink-soft);margin-top:8px;text-align:center}
+
+  /* ===== 养护五则 ===== */
+  .care{padding-top:64px}
+  .care-head .lead{max-width:500px}
+  .care-list{margin-top:25px;border-top:1px solid var(--line)}
+  .care-row{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:start;padding:19px 0 18px;border-bottom:1px dashed rgba(29,48,39,.24)}
+  .care-glyph{font-family:var(--serif);font-weight:900;font-size:42px;line-height:1;color:rgba(37,69,53,.24);text-align:center;margin-top:2px}
+  .care-row h3{font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:.06em;color:var(--pine-deep);line-height:1.5;display:flex;align-items:center;gap:8px}
+  .care-row h3::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--gold);flex:0 0 auto}
+  .care-row p{font-size:11.5px;line-height:1.95;color:var(--ink-soft);margin-top:5px;text-align:justify}
+  .care-footnote{margin-top:18px;padding:11px 13px;border-left:2px solid var(--gold);background:rgba(246,241,224,.32);font-size:10.8px;line-height:1.9;color:var(--ink-soft)}
+  .care-footnote b{font-family:var(--serif);color:var(--gold-deep);letter-spacing:.1em;font-weight:600}
+
+  /* ===== 结尾：四时花笺 ===== */
+  .coda{padding-top:66px;padding-bottom:78px;overflow:hidden}
+  .coda::before{
+    content:"四时";position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);
+    font-family:var(--serif);font-weight:900;font-size:clamp(150px,41vw,220px);line-height:1;
+    color:rgba(37,69,53,.042);white-space:nowrap;pointer-events:none;z-index:0;
+  }
+  .coda .wrap{position:relative;z-index:1}
+  .coda-head{display:flex;flex-direction:column;gap:12px}
+  .coda-seasons{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:10px;letter-spacing:.14em;color:var(--gold-deep);padding-left:2px}
+  .coda-seasons i{width:17px;height:1px;background:rgba(140,101,41,.4)}
+  .coda-fig{
+    position:relative;margin-top:20px;padding:7px;border:1px solid rgba(140,101,41,.38);
+    border-radius:2px;background:rgba(246,241,224,.3);box-shadow:0 18px 42px rgba(19,38,29,.12);
+  }
+  .coda-fig img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:1px}
+  .coda-fig::after{content:"";position:absolute;inset:13px;border:1px solid rgba(246,241,224,.5);pointer-events:none;border-radius:1px}
+  .coda-copy{text-align:center;margin-top:27px}
+  .coda-poem{
+    font-family:var(--serif);font-weight:600;font-size:clamp(18px,5.3vw,23px);line-height:1.8;
+    letter-spacing:.12em;color:var(--pine-deep);margin-bottom:24px;
+  }
+  .coda-copy h2{margin-top:0}
+  .coda-copy p{font-size:12.3px;line-height:2.1;letter-spacing:.035em;color:var(--ink-soft);max-width:480px;margin:15px auto 0}
+  .coda-copy .coda-end{
+    font-family:var(--serif);font-size:14px;line-height:2.1;letter-spacing:.11em;
+    color:var(--gold-deep);margin-top:24px;
+  }
+
+  /* ===== FOOTER ===== */
+  footer{position:relative;z-index:2;padding:32px 0 46px;border-top:1px solid var(--line);margin-top:8px}
+  .dots{display:flex;gap:7px;margin-bottom:14px}
+  .dots i{width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.65}
+  .fl{font-size:9.2px;line-height:2.05;letter-spacing:.05em;color:var(--ink-soft)}
+  .fl a{text-decoration:none;border-bottom:1px dotted rgba(29,48,39,.28);color:var(--ink-soft);transition:color .25s,border-color .25s}
+  .fl a:hover{color:var(--gold-deep);border-color:var(--gold)}
+
+  /* ===== toast ===== */
+  #toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,12px);max-width:82vw;
+    padding:9px 16px;border-radius:999px;background:rgba(19,38,29,.88);color:var(--cream);
+    font-size:10.5px;letter-spacing:.1em;line-height:1.5;text-align:center;
+    opacity:0;pointer-events:none;transition:opacity .28s,transform .28s;z-index:50;
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  }
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:360px){
+    .note-grid{grid-template-columns:48px 1fr;gap:11px}
+    .group-note{grid-template-columns:48px 1fr;gap:10px}
+    .hero-title{font-size:64px}
+    .scent-btn{width:104px;height:104px}
+    .petal{width:36px;height:42px;margin:-21px 0 0 -18px}
+    .p1{--y:-19px}.p2{--x:19px}.p3{--y:19px}.p4{--x:-19px}
+    .scent-btn.inhale .p1{--y:-23px}.scent-btn.inhale .p2{--x:23px}.scent-btn.inhale .p3{--y:23px}.scent-btn.inhale .p4{--x:-23px}
+  }
+  @media (min-width:720px){
+    .sec{padding:94px 0}
+    .hero{padding-top:92px}
+    .hero-main{padding:50px 0 40px}
+    .season-tabs{width:330px;margin-bottom:38px}
+    .hero-title{font-size:108px}
+    .title-bloom{width:32px;height:32px;margin:10px 0 0 12px}
+    .title-bloom i{width:13px;height:13px}
+    .title-bloom i:nth-child(1){left:9px;top:0}
+    .title-bloom i:nth-child(2){right:0;top:9px}
+    .title-bloom i:nth-child(3){left:9px;bottom:0}
+    .title-bloom i:nth-child(4){left:0;top:9px}
+    .title-bloom::after{left:13px;top:13px;width:6px;height:6px}
+    .bloom-fig{width:min(78%,440px)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .hero-top,.season-tabs,.hero-title-row,.hero-sub,.hero-line,.hero-foot{animation:none;opacity:1}
+    .pulse-dot,.scent-btn.inhale .scent-ring{animation:none}
+    .petal{transition:none}
+  }
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"><i></i></div>
+
+<main>
+  <!-- ===== HERO：纯排版首屏 ===== -->
+  <header class="hero">
+    <span class="hero-watermark" aria-hidden="true">香</span>
+    <div class="wrap hero-wrap">
+      <div class="hero-top">
+        <span class="kicker">桂花 · 四季桂品种群</span>
+        <span class="en">OSMANTHUS FRAGRANS 'SEMPERFLORENS'</span>
+      </div>
+
+      <div class="hero-main">
+        <div class="season-tabs" role="tablist" aria-label="四季桂花信">
+          <button class="season-btn on" type="button" role="tab" aria-selected="true" data-season="0"><b>春</b><i>花信</i></button>
+          <button class="season-btn" type="button" role="tab" aria-selected="false" data-season="1"><b>夏</b><i>花信</i></button>
+          <button class="season-btn" type="button" role="tab" aria-selected="false" data-season="2"><b>秋</b><i>花信</i></button>
+          <button class="season-btn" type="button" role="tab" aria-selected="false" data-season="3"><b>冬</b><i>花信</i></button>
+        </div>
+
+        <div class="hero-title-row">
+          <h1 class="hero-title">四季桂</h1>
+          <span class="title-bloom" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </div>
+
+        <p class="hero-sub">四时孕蕊 <i>·</i> 清香常绕枝头</p>
+        <p class="hero-line" id="seasonLine">春梢初展，叶腋里悄悄藏起一簇淡黄的香。</p>
+      </div>
+
+      <div class="hero-foot">
+        <button class="hero-hint" id="heroHint" type="button"><span class="pulse-dot" aria-hidden="true"></span>轻触节气 · 看四季花信</button>
+        <p class="hero-meta">常绿灌木或小乔木 · 一年多次开花 · 花香清幽</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== 品种小笺 ===== -->
+  <section class="sec intro" id="note">
+    <div class="wrap">
+      <div class="note-grid reveal">
+        <aside class="note-side" aria-hidden="true">
+          <span class="side-dots"><i></i><i></i><i></i><i></i></span>
+          <b>品种<br>小笺</b>
+          <span class="side-en">Siji Gui</span>
+        </aside>
+        <div class="note-main">
+          <p class="kicker">A NOTE ON THE CULTIVAR</p>
+          <h2>不是一季的桂，<br><em>是四时的香</em></h2>
+          <p class="lead">四季桂是桂花的一个品种群，常绿灌木或小乔木。树冠圆整，分枝繁密；叶对生，椭圆形，革质有光泽；花小，簇生叶腋，淡黄或乳白，香气清幽。它一年能开多次花，温暖处四季见花。</p>
+          <p class="latin">Osmanthus fragrans 'Semperflorens' <span>· 木犀科 木犀属</span></p>
+          <div class="tags">
+            <span>常绿灌木 / 小乔木</span>
+            <span>一年多次开花</span>
+            <span>花小如粟</span>
+            <span>香清而远</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="group-note reveal">
+        <span class="gn-label">桂之辨</span>
+        <p>按花色与开花习性，桂花常分<b>金桂、银桂、丹桂、四季桂</b>四个品种群。四季桂植株较低矮，常呈丛生灌木状；花色乳白至淡黄，香气清幽，一年可开数次，以春、秋为盛花期。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 花小如粟 ===== -->
+  <section class="sec bloom" id="bloom">
+    <div class="wrap bloom-head reveal">
+      <p class="kicker">TINY FLOWERS, QUIET SCENT</p>
+      <h2>花小如粟，<br><em>要凑近才看见</em></h2>
+    </div>
+
+    <figure class="bloom-fig reveal">
+      <img src="assets/flowers.jpg" alt="四季桂淡黄白色的小花簇生在叶腋" width="720" height="900" loading="eager" decoding="async">
+      <figcaption>四瓣微张，簇生叶腋 · 花冠长约3–4毫米</figcaption>
+    </figure>
+
+    <div class="wrap bloom-copy reveal">
+      <p class="lead">四季桂的花不大，淡黄或乳白，几朵、十几朵挨成一簇，藏在叶腋里。不争颜色，也不抢风头；风一过，才知道它已经开了。</p>
+      <div class="bloom-facts" aria-label="四季桂花朵特征">
+        <div><b>4<small>裂</small></b><span>花冠常4裂</span></div>
+        <div><b>3–4<small>mm</small></b><span>花冠长约</span></div>
+        <div><b>叶腋</b><span>簇生位置</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 叶与枝 ===== -->
+  <section class="sec leaves" id="leaves">
+    <div class="wrap">
+      <div class="leaves-head reveal">
+        <p class="kicker">LEAVES &amp; FORM</p>
+        <h2>叶对生，<br><em>四季常青</em></h2>
+      </div>
+
+      <figure class="leaves-fig reveal">
+        <img src="assets/leaf.jpg" alt="四季桂革质叶片对生，叶脉清晰，叶腋间开白色小花" width="800" height="480" loading="eager" decoding="async">
+        <figcaption>革质叶片对生，椭圆形，叶面有光泽</figcaption>
+      </figure>
+
+      <div class="leaf-rows">
+        <div class="leaf-row reveal">
+          <b aria-hidden="true">叶</b>
+          <p><strong>对生，革质有光泽。</strong>叶片椭圆形至长椭圆形，边缘有细锯齿或全缘，侧脉清晰；一年四季，都替枝头留着一层深绿。</p>
+        </div>
+        <div class="leaf-row reveal">
+          <b aria-hidden="true">冠</b>
+          <p><strong>树冠圆整，分枝繁密。</strong>常绿灌木或小乔木，植株不高，却把枝条铺得满满当当，像一把撑开的伞。</p>
+        </div>
+        <div class="leaf-row reveal">
+          <b aria-hidden="true">花</b>
+          <p><strong>花簇生叶腋，不显眼。</strong>淡黄或乳白，花冠4裂；开在叶与枝相交的地方，要走近，才看得清那一点点颜色。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 闻香互动 ===== -->
+  <section class="sec scent" id="scent">
+    <div class="wrap">
+      <div class="scent-head reveal">
+        <p class="kicker">A QUIET FRAGRANCE</p>
+        <h2>它的香，<br><em>不浓，却绕得久</em></h2>
+        <p class="lead">四季桂花香清幽，不如金桂、丹桂浓郁；开得勤，养分分得散，香气也就淡一些。要凑近，或者等风来，才闻得真切。</p>
+      </div>
+
+      <div class="scent-body">
+        <div class="scent-play reveal">
+          <button class="scent-btn" id="scentBtn" type="button" aria-label="轻触闻一缕四季桂香">
+            <span class="scent-ring r1"></span>
+            <span class="scent-ring r2"></span>
+            <span class="scent-ring r3"></span>
+            <span class="petal p1"></span>
+            <span class="petal p2"></span>
+            <span class="petal p3"></span>
+            <span class="petal p4"></span>
+            <span class="scent-heart"></span>
+          </button>
+          <p class="scent-tap">轻触花心 · 闻一缕香</p>
+          <div class="scent-read" aria-live="polite">
+            <span class="scent-idx" id="scentIndex">一缕 / 四缕</span>
+            <p class="scent-text" id="scentText">清幽 —— 像风从叶腋里漏出来的一缕凉香。</p>
+          </div>
+        </div>
+
+        <figure class="scent-fig reveal">
+          <img src="assets/scent.jpg" alt="四季桂乳白色小花簇，背景为深绿叶片" width="560" height="700" loading="eager" decoding="async">
+          <figcaption>一簇花，能香一条小径。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 养护五则 ===== -->
+  <section class="sec care" id="care">
+    <div class="wrap">
+      <div class="care-head reveal">
+        <p class="kicker">A FEW NOTES ON GROWING</p>
+        <h2>好养，<br><em>也要懂它的脾气</em></h2>
+        <p class="lead">它四季常青、花信不断，却也有自己的偏爱：光要足，水要透，土要松，花后轻剪。</p>
+      </div>
+
+      <div class="care-list">
+        <div class="care-row reveal">
+          <span class="care-glyph" aria-hidden="true">光</span>
+          <div>
+            <h3>喜阳光，也耐半阴</h3>
+            <p>放在阳光充足、通风的地方，枝叶才会茂盛、花芽才肯长；长期荫蔽，枝叶稀疏，花也少。</p>
+          </div>
+        </div>
+        <div class="care-row reveal">
+          <span class="care-glyph" aria-hidden="true">水</span>
+          <div>
+            <h3>喜湿润，最怕积水</h3>
+            <p>不干不浇，浇则浇透；雨季及时排水，根不泡水，叶才站得住。</p>
+          </div>
+        </div>
+        <div class="care-row reveal">
+          <span class="care-glyph" aria-hidden="true">土</span>
+          <div>
+            <h3>喜疏松，微酸为佳</h3>
+            <p>疏松肥沃、排水良好的微酸性土最合心意；黏重、盐碱或低洼积水处不宜。</p>
+          </div>
+        </div>
+        <div class="care-row reveal">
+          <span class="care-glyph" aria-hidden="true">剪</span>
+          <div>
+            <h3>花后轻剪，疏密有度</h3>
+            <p>花后剪去徒长枝、枯枝、病虫枝和过密弱枝，让风能穿过树冠，也把养分留给下一茬花。</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="care-footnote reveal"><b>温度</b> · 开花适温约18–25℃；气温持续低于15℃，花量会减少。</p>
+    </div>
+  </section>
+
+  <!-- ===== 结尾：四时花笺 ===== -->
+  <section class="sec coda" id="coda">
+    <div class="wrap">
+      <div class="coda-head reveal">
+        <p class="kicker">CODA · 四时花笺</p>
+        <div class="coda-seasons" aria-hidden="true"><span>春</span><i></i><span>夏</span><i></i><span>秋</span><i></i><span>冬</span></div>
+      </div>
+
+      <figure class="coda-fig reveal">
+        <img src="assets/coda.jpg" alt="四季桂淡黄色花簇在蓝天下盛开" width="900" height="506" loading="eager" decoding="async">
+      </figure>
+
+      <div class="coda-copy reveal">
+        <p class="coda-poem">四时孕蕊，花小如粟，<br>清香常绕枝头。</p>
+        <h2>它不争一季的热闹，<br><em>只把香，开在四时</em></h2>
+        <p>四季桂的花很小，小到要凑近才看得清；香也不浓，像从叶腋里漏出来的一缕风。可它开了一茬又一茬，把“长久”两个字，开成了最轻的样子。</p>
+        <p>它不催人，也不等谁。春光里有它，秋深里有它；风来的时候，暗香就绕过肩头。</p>
+        <p class="coda-end">愿日子不必浓烈，<br>也有暗香，常绕身旁。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="fl">
+      资料出处 · <a href="https://www.iplant.cn/z/frps/37179" target="_blank" rel="noopener">植物智《中国植物志》木犀</a> / <a href="https://www.iplant.cn/z/frps/27357" target="_blank" rel="noopener">植物智《中国植物志》木犀属</a><br>
+      <a href="https://www.shbg.org/sites/zhiwuyuan/InfoContent.aspx?CtgId=3c25f682-3f21-4cb3-994b-ab79489bacae&amp;InfoId=10bcd1bb-ae73-4644-b8ca-c1f379756f2d" target="_blank" rel="noopener">上海植物园《四月桂香暗浮动 怡情悦目见端庄》</a> / <a href="http://env.people.com.cn/n1/2024/1008/c1010-40333936.html" target="_blank" rel="noopener">人民网《桂花有多少品种?》</a><br>
+      <a href="https://lyj.hunan.gov.cn/lyj/tslm_71206/lykp/syjs/202109/t20210922_20628316.html" target="_blank" rel="noopener">湖南省林业局《带您认四季桂、金桂、银桂、丹桂、彩叶桂》</a> / <a href="http://lyj.hunan.gov.cn/tslm_71206/lykp/syjs/201706/t20170629_4292566.html" target="_blank" rel="noopener">湖南省林业局《桂花的养殖方法和注意事项》</a><br>
+      <a href="http://lyhylj.liuzhou.gov.cn/xwzx/ylwh/ylkp/202008/t20200818_1932344.shtml" target="_blank" rel="noopener">柳州市林业和园林局《四季桂满园飘香》</a> / <a href="https://yllhj.beijing.gov.cn/ztxx/bjhx/bzhz/201609/t20160921_758355.shtml" target="_blank" rel="noopener">北京市园林绿化局《桂花》</a><br>
+      <a href="https://www.anqing.gov.cn/xwxx/zwyw/2007284222.html" target="_blank" rel="noopener">安庆市人民政府《四季桂被暖冬“唤醒”》</a><br>
+      图片 · 大众网《冬日里绽出点点黄花 四季桂悄然吐露清香》 / 今日头条公开图 / 百科公开图
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) document.body.classList.add('reduce-motion');
+
+  /* ===== 阅读进度 ===== */
+  var prog = document.querySelector('#progress i');
+  function updateProgress(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? window.scrollY / h : 0;
+    prog.style.width = Math.min(100, Math.max(0, p * 100)) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+  updateProgress();
+
+  /* ===== toast ===== */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(txt){
+    toast.textContent = txt;
+    toast.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('on'); }, 1800);
+  }
+
+  /* ===== HERO 四时花信 ===== */
+  var seasonBtns = document.querySelectorAll('.season-btn');
+  var seasonLine = document.getElementById('seasonLine');
+  var heroHint = document.getElementById('heroHint');
+  var seasonLines = [
+    '春梢初展，叶腋里悄悄藏起一簇淡黄的香。',
+    '夏叶浓绿，花事转疏；偶尔一两簇，藏在蝉声里。',
+    '秋意一起，花信最盛；细碎的花，一茬接一茬。',
+    '冬阳微暖，别的花都歇了，它还在枝头续着香。'
+  ];
+  var seasonToasts = ['春 · 叶腋藏香','夏 · 花事转疏','秋 · 花信最盛','冬 · 暖阳续香'];
+  var seasonIdx = 0;
+  function selectSeason(i, withToast){
+    seasonIdx = (i + seasonLines.length) % seasonLines.length;
+    seasonBtns.forEach(function(btn){
+      var on = Number(btn.getAttribute('data-season')) === seasonIdx;
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    seasonLine.textContent = seasonLines[seasonIdx];
+    seasonLine.classList.remove('swap'); void seasonLine.offsetWidth; seasonLine.classList.add('swap');
+    if (withToast) showToast(seasonToasts[seasonIdx]);
+  }
+  seasonBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      selectSeason(Number(btn.getAttribute('data-season')), true);
+    });
+  });
+  heroHint.addEventListener('click', function(){
+    selectSeason(seasonIdx + 1, true);
+  });
+
+  /* ===== 闻香互动 ===== */
+  var scentBtn = document.getElementById('scentBtn');
+  var scentIndex = document.getElementById('scentIndex');
+  var scentText = document.getElementById('scentText');
+  var scentIdxText = ['一缕 / 四缕','二缕 / 四缕','三缕 / 四缕','四缕 / 四缕'];
+  var scentData = [
+    {short:'清幽', text:'清幽 —— 像风从叶腋里漏出来的一缕凉香。'},
+    {short:'甜润', text:'甜润 —— 不腻，像刚剥开的蜜枣边上一丝甜。'},
+    {short:'带青', text:'带青 —— 混着叶子的青气，闻久了也不闷。'},
+    {short:'悠长', text:'悠长 —— 走过几步，衣袖上还留着一点香。'}
+  ];
+  var scentIdx = 0;
+  scentBtn.addEventListener('click', function(){
+    scentIdx = (scentIdx + 1) % scentData.length;
+    scentIndex.textContent = scentIdxText[scentIdx];
+    scentText.textContent = scentData[scentIdx].text;
+    scentText.classList.remove('swap'); void scentText.offsetWidth; scentText.classList.add('swap');
+    scentBtn.classList.remove('inhale'); void scentBtn.offsetWidth; scentBtn.classList.add('inhale');
+    showToast('闻香 · ' + scentData[scentIdx].short);
+  });
+
+  /* ===== 滚动渐显 ===== */
+  if ('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:.08, rootMargin:'0px 0px -5% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el, i){
+      el.style.transitionDelay = (i % 4) * 55 + 'ms';
+      io.observe(el);
+    });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
