@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#E9EFE3">
+<title>米兰 · 米仔兰 | 碎金点点，暗送清芬</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --bg:#E9EFE3;
+    --ink:#1F2A20;
+    --ink-soft:#56614E;
+    --gold:#B98B2E;
+    --gold-deep:#8A651E;
+    --gold-light:#D8B863;
+    --moss:#6E8763;
+    --line:rgba(31,42,32,.16);
+    --paper:#F6F4E8;
+    --serif:'Noto Serif SC','Songti SC','STSong','SimSun',serif;
+    --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{background:var(--bg);scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);color:var(--ink);line-height:1.8;letter-spacing:.02em;
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(900px 620px at 88% 4%, rgba(216,184,99,.22), transparent 62%),
+      radial-gradient(760px 560px at 4% 42%, rgba(110,135,99,.16), transparent 66%),
+      radial-gradient(900px 700px at 95% 92%, rgba(185,139,46,.12), transparent 65%);
+    background-attachment:fixed;
+    overflow-x:hidden;min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  a{color:inherit}
+  img{max-width:100%}
+  #progress{position:fixed;left:0;top:0;width:100%;height:2px;z-index:20;background:rgba(31,42,32,.06)}
+  #progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-light),var(--gold),var(--moss));transition:width .12s linear}
+  #dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+  main{position:relative;z-index:2}
+  .wrap{width:90%;max-width:660px;margin:0 auto}
+  .sec{padding:82px 0;position:relative}
+  .hair{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+  .kicker{
+    font-family:var(--sans);font-size:9px;letter-spacing:.28em;color:var(--gold-deep);
+    text-transform:uppercase;display:flex;align-items:center;gap:9px;
+  }
+  .kicker::before{content:"";width:16px;height:1px;background:var(--gold);flex:0 0 auto}
+  h2{
+    font-family:var(--serif);font-weight:600;font-size:clamp(25px,7.2vw,31px);
+    line-height:1.58;letter-spacing:.06em;color:var(--ink);margin-top:14px;
+  }
+  h2 em{font-style:normal;color:var(--gold-deep)}
+  .lead{font-size:13px;line-height:2.04;letter-spacing:.035em;color:var(--ink-soft);margin-top:14px}
+  .center{text-align:center}
+  .center .kicker{justify-content:center}
+  .center .lead{max-width:440px;margin-left:auto;margin-right:auto}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .swap{animation:swapIn .5s ease}
+  @keyframes swapIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ===== HERO：居中香标排版 ===== */
+  .hero{
+    position:relative;min-height:100svh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:118px 0 96px;overflow:hidden;
+  }
+  .hero .kicker{position:absolute;top:72px;left:50%;transform:translateX(-50%);letter-spacing:.24em;white-space:nowrap;opacity:0;animation:fadeUp 1s .2s forwards}
+  .hero .top-line{width:1px;height:46px;background:linear-gradient(180deg,transparent,var(--gold));margin-bottom:22px;opacity:0;animation:fadeIn 1.2s .25s forwards}
+  .hero h1{
+    font-family:var(--serif);font-weight:700;font-size:clamp(76px,22vw,106px);
+    line-height:1.08;letter-spacing:.22em;padding-left:.22em;white-space:nowrap;
+    background:linear-gradient(180deg,#6A501C 0%,#BE9640 52%,#4C6846 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    opacity:0;animation:fadeUp 1.2s .35s forwards;
+  }
+  .hero .hero-sub{
+    font-family:var(--serif);font-size:15.5px;letter-spacing:.26em;padding-left:.26em;color:var(--ink-soft);
+    margin-top:16px;opacity:0;animation:fadeUp 1.2s .65s forwards;
+  }
+  .hero .hero-sub span{color:var(--gold-deep)}
+  .hero .rule-dot{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:22px;opacity:0;animation:fadeIn 1.4s .95s forwards}
+  .rule-dot i{width:30px;height:1px;background:rgba(185,139,46,.55);display:block}
+  .rule-dot b{width:5px;height:5px;border-radius:50%;background:var(--gold);display:block}
+  .hero .side{
+    position:absolute;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;
+    font-family:var(--sans);font-size:8.5px;letter-spacing:.24em;color:var(--ink-soft);opacity:.6;
+    white-space:nowrap;pointer-events:none;
+  }
+  .hero .side.left{left:2.5%}
+  .hero .side.right{right:2.5%;font-family:var(--serif);font-size:10px;letter-spacing:.28em;opacity:.68}
+  .hero .hint{
+    position:absolute;left:50%;bottom:92px;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    font-size:10.5px;letter-spacing:.22em;color:var(--gold-deep);white-space:nowrap;
+    opacity:0;animation:fadeIn 1.4s 1.3s forwards;
+  }
+  .hint-bar{width:1px;height:34px;background:linear-gradient(180deg,var(--gold),transparent);animation:breathe 2.6s ease-in-out infinite}
+  .scroll-cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);width:1px;height:40px;background:linear-gradient(180deg,transparent,var(--gold));opacity:.5;animation:breathe 2.3s ease-in-out infinite}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes breathe{0%,100%{opacity:.32;transform:scaleY(.8)}50%{opacity:1;transform:scaleY(1)}}
+
+  /* ===== 一、档案 ===== */
+  .profile-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:22px;margin-top:24px;align-items:start}
+  .profile-copy .lead{margin-top:0}
+  .mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin-top:20px;border-top:1px solid var(--line)}
+  .ms{padding:12px 0 11px;border-bottom:1px solid var(--line)}
+  .ms b{display:block;font-family:var(--serif);font-size:22px;font-weight:600;color:var(--gold-deep);line-height:1.3;letter-spacing:.01em}
+  .ms b small{font-size:10px;font-weight:400;color:var(--ink-soft);margin-left:2px;letter-spacing:.02em}
+  .ms span{display:block;font-size:10px;color:var(--ink-soft);letter-spacing:.04em;line-height:1.62;margin-top:3px}
+  .passport{
+    position:relative;background:rgba(246,244,232,.58);border:1px solid rgba(31,42,32,.2);
+    border-radius:2px;padding:16px 15px 12px;
+    box-shadow:7px 8px 0 rgba(185,139,46,.14);
+  }
+  .passport::before{content:"";position:absolute;left:9px;right:9px;top:5px;height:1px;background:rgba(185,139,46,.42)}
+  .passport-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line);margin-top:4px}
+  .passport-head b{font-family:var(--sans);font-size:8px;letter-spacing:.18em;color:var(--gold-deep);font-weight:500}
+  .passport-head i{width:7px;height:7px;border-radius:50%;background:var(--gold);display:block;box-shadow:0 0 0 3px rgba(185,139,46,.16)}
+  .p-row{padding:9px 0 8px;border-bottom:1px dashed rgba(31,42,32,.18)}
+  .p-row:last-child{border-bottom:0;padding-bottom:3px}
+  .p-row .pk{display:block;font-family:var(--sans);font-size:8px;letter-spacing:.16em;color:var(--ink-soft);margin-bottom:2px}
+  .p-row .pv{display:block;font-family:var(--serif);font-size:11.5px;line-height:1.68;color:var(--ink);letter-spacing:.015em}
+  .p-row .pv i{font-style:italic}
+
+  /* ===== 二、形态观察窗 ===== */
+  .anatomy-card{
+    position:relative;margin-top:24px;aspect-ratio:1/1.08;overflow:hidden;
+    border-radius:4px 30px 4px 30px;background:#D7E0D1;
+    box-shadow:0 18px 36px rgba(31,42,32,.17);
+  }
+  .anatomy-card>img{
+    display:block;width:100%;height:100%;object-fit:cover;object-position:50% 47%;
+    filter:contrast(1.03) saturate(1.03);
+  }
+  .anatomy-card::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 60px rgba(20,32,20,.2);pointer-events:none;z-index:1}
+  .pin{
+    position:absolute;width:36px;height:36px;padding:0;border:0;background:none;
+    transform:translate(-50%,-50%);z-index:3;cursor:pointer;
+  }
+  .pin span{
+    display:flex;width:30px;height:30px;align-items:center;justify-content:center;
+    border-radius:50% 50% 50% 2px;transform:rotate(-45deg);
+    background:var(--gold);color:#172116;border:2px solid var(--paper);
+    box-shadow:0 4px 12px rgba(10,18,10,.36);
+    transition:transform .32s cubic-bezier(.2,.7,.2,1),background .32s,color .32s,box-shadow .32s;
+  }
+  .pin span b{display:block;transform:rotate(45deg);font-family:var(--serif);font-weight:700;font-size:13px;line-height:1}
+  .pin.active span{
+    background:var(--paper);color:var(--gold-deep);
+    transform:rotate(-45deg) scale(1.14);
+    box-shadow:0 0 0 5px rgba(246,244,232,.3),0 6px 14px rgba(10,18,10,.34);
+  }
+  .anatomy-sheet{
+    position:absolute;left:12px;right:12px;bottom:12px;z-index:4;
+    background:rgba(246,244,232,.94);backdrop-filter:blur(8px);
+    border-radius:2px 16px 2px 16px;padding:14px 16px 15px;
+    border-top:2px solid var(--gold);min-height:102px;
+    box-shadow:0 8px 20px rgba(20,32,20,.16);
+  }
+  .an-title{font-family:var(--serif);font-size:15.5px;letter-spacing:.055em;color:var(--ink);display:flex;align-items:baseline;gap:9px}
+  .an-title::before{content:"观察";font-family:var(--sans);font-size:8px;letter-spacing:.16em;color:var(--gold-deep);flex:0 0 auto}
+  .an-desc{font-size:12px;line-height:1.94;color:var(--ink-soft);margin-top:6px}
+
+  /* ===== 三、闻香距离滑杆 ===== */
+  .scent-stage{
+    position:relative;height:344px;margin-top:26px;display:flex;align-items:center;justify-content:center;
+    --p:.45;
+  }
+  .scent-rings{position:absolute;left:50%;top:50%;width:212px;height:212px;transform:translate(-50%,-50%);pointer-events:none}
+  .scent-rings i{
+    position:absolute;inset:0;border-radius:50%;border:1px solid rgba(185,139,46,.55);display:block;
+    transform:scale(calc(.82 + var(--p) * .72));
+    opacity:calc(.12 + var(--p) * .52);
+    transition:transform .16s linear,opacity .16s linear;
+  }
+  .scent-rings i:nth-child(2){
+    inset:-30px;border-color:rgba(185,139,46,.42);
+    transform:scale(calc(.76 + var(--p) * .66));
+    opacity:calc(.07 + var(--p) * .4);
+  }
+  .scent-rings i:nth-child(3){
+    inset:-58px;border-color:rgba(110,135,99,.42);
+    transform:scale(calc(.72 + var(--p) * .58));
+    opacity:calc(.05 + var(--p) * .3);
+  }
+  .scent-photo{
+    position:relative;width:212px;height:212px;border-radius:50%;padding:6px;z-index:1;
+    border:1px solid rgba(185,139,46,.58);background:rgba(246,244,232,.4);
+    box-shadow:0 14px 30px rgba(31,42,32,.17);
+    transform:scale(calc(1 + var(--p) * .045));transition:transform .16s linear;
+  }
+  .scent-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;border-radius:50%;filter:contrast(1.03) saturate(1.05)}
+  .scent-badge{
+    position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:2;
+    background:var(--bg);border:1px solid rgba(185,139,46,.45);border-radius:30px;
+    padding:6px 15px;font-family:var(--serif);font-size:11.5px;letter-spacing:.1em;color:var(--gold-deep);
+    white-space:nowrap;box-shadow:0 6px 16px rgba(31,42,32,.1);
+  }
+  .scent-control{margin-top:0}
+  #scentRange{
+    -webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;cursor:pointer;display:block;
+  }
+  #scentRange::-webkit-slider-runnable-track{
+    height:2px;border-radius:2px;
+    background:linear-gradient(90deg,var(--gold) 0%,var(--gold) var(--fill,45%),rgba(31,42,32,.18) var(--fill,45%),rgba(31,42,32,.18) 100%);
+  }
+  #scentRange::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:24px;height:24px;margin-top:-11px;border-radius:50%;
+    background:var(--paper);border:2px solid var(--gold);
+    box-shadow:0 3px 10px rgba(31,42,32,.22),0 0 0 5px rgba(185,139,46,.12);
+  }
+  #scentRange::-moz-range-track{height:2px;background:rgba(31,42,32,.18);border-radius:2px}
+  #scentRange::-moz-range-progress{height:2px;background:var(--gold);border-radius:2px}
+  #scentRange::-moz-range-thumb{
+    width:22px;height:22px;border-radius:50%;background:var(--paper);border:2px solid var(--gold);
+    box-shadow:0 3px 10px rgba(31,42,32,.22),0 0 0 5px rgba(185,139,46,.12);
+  }
+  .scent-ticks{display:flex;justify-content:space-between;margin-top:0;padding:0 2px}
+  .scent-ticks button{font-family:var(--serif);font-size:11px;letter-spacing:.12em;color:var(--ink-soft);padding:4px 2px;transition:color .3s}
+  .scent-ticks button.on{color:var(--gold-deep);font-weight:600}
+  .scent-text{
+    font-family:var(--serif);font-size:14.5px;line-height:1.96;letter-spacing:.04em;color:var(--ink);
+    margin:12px auto 0;max-width:400px;min-height:58px;
+  }
+  .scent-small{font-size:10px;line-height:1.82;letter-spacing:.035em;color:rgba(86,97,78,.78);margin-top:8px;max-width:410px;margin-left:auto;margin-right:auto}
+
+  /* ===== 四、名字书签 ===== */
+  .name-tags{display:flex;justify-content:center;align-items:flex-start;gap:14px;margin-top:26px}
+  .name-tag{
+    position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+    width:82px;min-height:188px;padding:30px 8px 13px;
+    border:1px solid var(--line);border-radius:42px 42px 3px 3px;background:rgba(246,244,232,.32);
+    transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,background .35s,box-shadow .35s;
+  }
+  .name-tag::before{
+    content:"";position:absolute;top:12px;left:50%;width:8px;height:8px;margin-left:-4px;
+    border-radius:50%;border:1px solid rgba(31,42,32,.3);background:var(--bg);transition:background .35s,border-color .35s;
+  }
+  .name-tag .nt-char{
+    writing-mode:vertical-rl;text-orientation:upright;font-family:var(--serif);
+    font-size:21px;font-weight:600;letter-spacing:.16em;color:var(--ink);line-height:1.2;
+  }
+  .name-tag small{font-family:var(--sans);font-size:8px;letter-spacing:.1em;color:var(--ink-soft);margin-top:10px;opacity:.72;white-space:nowrap}
+  .name-tag:nth-child(2){min-height:170px}
+  .name-tag:nth-child(3){min-height:198px}
+  .name-tag.on{transform:translateY(-8px);border-color:var(--gold);background:rgba(185,139,46,.13);box-shadow:0 10px 22px rgba(31,42,32,.1)}
+  .name-tag.on .nt-char{color:var(--gold-deep)}
+  .name-tag.on::before{background:var(--gold);border-color:var(--gold)}
+  .name-note{margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0 16px;min-height:120px}
+  .name-note-head{display:flex;align-items:center;gap:10px;font-family:var(--sans);font-size:8px;letter-spacing:.17em;color:var(--gold-deep)}
+  .name-note-head .rule{flex:1;height:1px;background:var(--line)}
+  .name-note p{font-size:12.5px;line-height:2.04;color:var(--ink-soft);margin-top:8px}
+
+  /* ===== 五、养护格子 ===== */
+  .care-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+  .care-tile{
+    display:flex;flex-direction:column;align-items:flex-start;text-align:left;
+    min-height:96px;padding:14px 14px 12px;border:1px solid var(--line);border-radius:2px;
+    background:rgba(246,244,232,.28);
+    transition:border-color .3s,background .3s,transform .25s;
+  }
+  .care-tile:active{transform:scale(.985)}
+  .care-tile .ct-char{font-family:var(--serif);font-size:25px;font-weight:600;line-height:1;color:var(--ink-soft);transition:color .3s}
+  .care-tile .ct-name{font-family:var(--serif);font-size:12px;letter-spacing:.1em;color:var(--ink);margin-top:8px}
+  .care-tile .ct-en{font-family:var(--sans);font-size:8px;letter-spacing:.14em;color:var(--ink-soft);opacity:.55;margin-top:2px}
+  .care-tile.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;min-height:70px;padding:12px 14px}
+  .care-tile.wide .ct-name{margin-top:0}
+  .care-tile.on{border-color:var(--gold);background:rgba(185,139,46,.13)}
+  .care-tile.on .ct-char{color:var(--gold-deep)}
+  .care-detail{margin-top:12px;padding:16px 18px 17px;border-left:3px solid var(--gold);background:rgba(246,244,232,.52);min-height:114px}
+  .care-detail h4{font-family:var(--serif);font-size:17px;letter-spacing:.07em;color:var(--gold-deep);display:flex;align-items:baseline;gap:9px}
+  .care-detail h4 em{font-style:normal;font-family:var(--sans);font-size:8px;letter-spacing:.16em;opacity:.6}
+  .care-detail p{font-size:12.5px;line-height:2.04;color:var(--ink-soft);margin-top:6px}
+
+  /* ===== 六、文化香屏 ===== */
+  .culture{padding:92px 0 100px;text-align:center}
+  .culture .kicker{justify-content:center}
+  .screen{display:flex;align-items:flex-start;justify-content:center;gap:12px;margin-top:28px;padding:0 2px}
+  .panel{flex:1;min-width:0;margin:0}
+  .panel:nth-child(1){margin-top:0}
+  .panel:nth-child(2){margin-top:32px}
+  .panel:nth-child(3){margin-top:12px}
+  .panel-img{
+    position:relative;overflow:hidden;border-radius:2px 2px 22px 2px;background:var(--paper);
+    border:4px solid rgba(246,244,232,.78);box-shadow:0 12px 26px rgba(31,42,32,.15);
+  }
+  .panel-img img{
+    display:block;width:100%;height:auto;aspect-ratio:.62;object-fit:cover;
+    transform:scale(1.06);transition:transform 1.4s cubic-bezier(.2,.7,.2,1);
+    filter:contrast(1.02) saturate(1.02);
+  }
+  .culture.in .panel-img img{transform:scale(1)}
+  .panel:nth-child(1) .panel-img img{object-position:50% 52%}
+  .panel:nth-child(2) .panel-img img{object-position:50% 42%}
+  .panel:nth-child(3) .panel-img img{object-position:50% 40%}
+  .panel figcaption{display:flex;align-items:baseline;justify-content:center;gap:6px;margin-top:9px}
+  .panel figcaption b{font-family:var(--serif);font-size:25px;font-weight:600;color:var(--gold-deep);line-height:1}
+  .panel figcaption span{font-family:var(--serif);font-size:10.5px;letter-spacing:.08em;color:var(--ink-soft);white-space:nowrap}
+  .cul-poem{font-family:var(--serif);font-size:18px;line-height:2.1;letter-spacing:.07em;color:var(--ink);margin-top:28px}
+  .cul-poem span{color:var(--gold-deep)}
+  .cul-desc{font-size:12.5px;line-height:2.1;letter-spacing:.045em;color:var(--ink-soft);max-width:420px;margin:14px auto 0}
+  .cul-closing{
+    font-family:var(--serif);font-size:16px;letter-spacing:.09em;color:var(--ink);
+    margin-top:26px;display:flex;align-items:center;justify-content:center;gap:12px;
+  }
+  .cul-closing::before,.cul-closing::after{content:"";width:26px;height:1px;background:var(--gold);flex:0 0 auto}
+
+  /* ===== 页脚 ===== */
+  footer{padding:0 0 56px;text-align:center}
+  footer .dots{display:flex;justify-content:center;gap:6px;margin:26px auto 14px}
+  footer .dots i{width:4px;height:4px;border-radius:50%;background:var(--gold);display:block;opacity:.72}
+  footer .dots i:nth-child(2){background:var(--moss);opacity:.65}
+  footer .fl{font-size:9.5px;color:rgba(31,42,32,.56);letter-spacing:.04em;line-height:2.1;padding:0 4px}
+  footer a{text-decoration:none;border-bottom:1px solid rgba(31,42,32,.16)}
+
+  /* ===== toast ===== */
+  .toast{
+    position:fixed;left:50%;bottom:56px;transform:translate(-50%,20px);
+    background:rgba(31,42,32,.93);color:#F4EFD9;font-family:var(--serif);
+    font-size:12.5px;letter-spacing:.1em;padding:11px 20px;border-radius:40px;
+    opacity:0;pointer-events:none;transition:opacity .5s,transform .5s;z-index:9;white-space:nowrap;max-width:86vw;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:430px){
+    .profile-grid{grid-template-columns:1fr;gap:20px}
+    .passport{box-shadow:5px 6px 0 rgba(185,139,46,.14)}
+    .hero h1{font-size:clamp(72px,24vw,92px)}
+    .hero .side.left{left:1.5%}
+    .hero .side.right{right:1.5%}
+    .scent-stage{height:318px}
+    .scent-rings{width:190px;height:190px}
+    .scent-rings i:nth-child(3){inset:-46px}
+    .scent-photo{width:190px;height:190px}
+    .screen{gap:8px;padding:0}
+    .panel figcaption b{font-size:22px}
+    .panel figcaption span{font-size:9.5px}
+  }
+  @media (min-width:700px){
+    .sec{padding:102px 0}
+    .culture{padding:110px 0}
+    h2{font-size:29px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div id="progress"><i></i></div>
+<canvas id="dust"></canvas>
+<div class="toast" id="toast">花小如米，其香如兰</div>
+
+<main>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="kicker">MELIACEAE · AGLAIA ODORATA</div>
+    <div class="top-line"></div>
+    <h1>米兰</h1>
+    <div class="hero-sub">碎金点点，暗送清<span>芬</span></div>
+    <div class="rule-dot"><i></i><b></b><i></i></div>
+    <div class="side left">AGLAIA ODORATA</div>
+    <div class="side right">夏秋几度香浓</div>
+    <div class="hint"><span class="hint-bar"></span><span>轻触屏幕 · 闻见细香</span></div>
+    <div class="scroll-cue"></div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 一、档案 ===== -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">Profile · 档案</div>
+        <h2>花小如米，<br>香却<em>藏不住</em></h2>
+      </div>
+
+      <div class="profile-grid">
+        <div class="profile-copy reveal">
+          <p class="lead">米兰是楝科米仔兰属常绿灌木或小乔木，全株四季常青，分枝繁密。叶为奇数羽状复叶，小叶 3–5 枚、对生，深绿而有光泽；花小如米，黄色球形，直径约 2 毫米，成串生于叶腋，香气清甜。花期 5–12 月，以夏秋最盛；浆果小球形，成熟时红色。</p>
+          <div class="mini-stats">
+            <div class="ms"><b>2<small>毫米</small></b><span>单朵小花直径 · 约 2–2.5 毫米</span></div>
+            <div class="ms"><b>3–5<small>枚</small></b><span>每复叶小叶 · 对生，顶生一枚最大</span></div>
+            <div class="ms"><b>5–12<small>月</small></b><span>花期 · 夏秋两季最盛</span></div>
+            <div class="ms"><b>5<small>瓣</small></b><span>花瓣肉质 · 花药藏于雄蕊管</span></div>
+          </div>
+        </div>
+
+        <aside class="passport reveal">
+          <div class="passport-head"><b>SPECIMEN TAG</b><i></i></div>
+          <div class="p-row"><span class="pk">中文正名</span><span class="pv">米仔兰（常简称“米兰”）</span></div>
+          <div class="p-row"><span class="pk">学名</span><span class="pv"><i>Aglaia odorata</i> Lour.</span></div>
+          <div class="p-row"><span class="pk">科属</span><span class="pv">楝科 Meliaceae · 米仔兰属 Aglaia</span></div>
+          <div class="p-row"><span class="pk">分布</span><span class="pv">广东、广西、海南；南方各地常见栽培</span></div>
+          <div class="p-row"><span class="pk">花果</span><span class="pv">圆锥花序腋生 · 浆果熟时红色</span></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 二、形态观察窗 ===== -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">Anatomy · 形态</div>
+        <h2>一树细碎，<br>先把<em>叶子</em>认清楚</h2>
+        <p class="lead">米兰的花只有米粒大，却把香气藏得很深：叶腋间一串串黄色小球，初开如粟米，全开仍不张扬。点一点图上的金色水滴标记，看四处细节。</p>
+      </div>
+
+      <div class="anatomy-card reveal" id="anatomy">
+        <img src="assets/main.jpg" alt="米兰花枝特写，黄色球形花苞成串生于叶腋，叶片深绿有光泽" width="1000" height="1000" loading="lazy" decoding="async">
+        <button class="pin active" data-i="0" style="left:46%;top:36%" aria-label="米粒花苞"><span><b>1</b></span></button>
+        <button class="pin" data-i="1" style="left:64%;top:47%" aria-label="圆锥花序"><span><b>2</b></span></button>
+        <button class="pin" data-i="2" style="left:63%;top:25%" aria-label="倒卵形亮叶"><span><b>3</b></span></button>
+        <button class="pin" data-i="3" style="left:28%;top:39%" aria-label="小叶对生"><span><b>4</b></span></button>
+
+        <div class="anatomy-sheet">
+          <div class="an-title" id="anTitle">米粒花苞 · 花小如米</div>
+          <div class="an-desc" id="anDesc">花蕾球形，直径约 2 毫米；成串生于叶腋，远看像撒在叶间的一把金黄小米，远未开时最像“米”。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 三、闻香距离 ===== -->
+  <section class="sec center">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">Scent · 细香</div>
+        <h2>把鼻尖，<br><em>慢慢移近</em></h2>
+        <p class="lead">米兰的香不冲，是清甜里带一点兰花气的幽香。拖动滑杆，或点一下“远处 / 风里 / 花前”，从风里走到花前。</p>
+      </div>
+
+      <div class="scent-stage reveal" id="scentStage">
+        <div class="scent-rings"><i></i><i></i><i></i></div>
+        <div class="scent-photo">
+          <img src="assets/scent.jpg" alt="米兰花枝，黄色小花成串缀在深绿叶片之间" width="600" height="576" loading="lazy" decoding="async">
+        </div>
+        <div class="scent-badge" id="scentBadge">风里 · 清甜初起</div>
+      </div>
+
+      <div class="scent-control reveal">
+        <input id="scentRange" type="range" min="0" max="100" value="45" step="1" aria-label="闻香距离">
+        <div class="scent-ticks">
+          <button type="button" data-v="8">远处</button>
+          <button type="button" data-v="50" class="on">风里</button>
+          <button type="button" data-v="92">花前</button>
+        </div>
+        <p class="scent-text" id="scentText">走近些，清甜里透出一点兰花般的幽香，不抢人，却让脚步不自觉慢下来。</p>
+        <p class="scent-small">香意强度为感受示意，非测量数据。米仔兰香韵幽雅，是提取花香精油的优良原料；其香韵与萜类等挥发性成分有关。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 四、名字书签 ===== -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">Three Names · 名字</div>
+        <h2>名字里，藏着<br>它的<em>米</em>与<em>兰</em></h2>
+        <p class="lead">米兰不是意大利的米兰，也不是兰科的兰花。它的名字，来自花的样子和香气。点一枚书签看看。</p>
+      </div>
+
+      <div class="name-tags reveal" id="nameTags">
+        <button class="name-tag on" data-n="mizai" type="button"><span class="nt-char">米仔兰</span><small>正式中文名</small></button>
+        <button class="name-tag" data-n="shulan" type="button"><span class="nt-char">树兰</span><small>台湾叫法</small></button>
+        <button class="name-tag" data-n="suimi" type="button"><span class="nt-char">碎米兰</span><small>南方俗称</small></button>
+      </div>
+
+      <div class="name-note reveal" id="nameNote">
+        <div class="name-note-head"><span id="nameEn">MI ZAI LAN</span><span class="rule"></span><span id="nameTagLabel">正式中文名</span></div>
+        <p id="nameText">正式中文名。花小如米，直径约 2 毫米，一串串缀在叶腋；“米”写的是花的样子，与意大利的米兰城没有关系。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 五、养护格子 ===== -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">How to Grow · 性子</div>
+        <h2>喜光，也耐半阴；<br>怕的是<em>寒冷与积水</em></h2>
+        <p class="lead">光、温、水、土、剪——五个字，读懂米兰的脾气。点一格看看。</p>
+      </div>
+
+      <div class="care-grid reveal" id="careGrid">
+        <button class="care-tile on" data-c="light" type="button">
+          <span class="ct-char">光</span><span class="ct-name">喜光耐半阴</span><span class="ct-en">LIGHT</span>
+        </button>
+        <button class="care-tile" data-c="warm" type="button">
+          <span class="ct-char">温</span><span class="ct-name">暖处越冬</span><span class="ct-en">WARMTH</span>
+        </button>
+        <button class="care-tile" data-c="water" type="button">
+          <span class="ct-char">水</span><span class="ct-name">湿润不涝</span><span class="ct-en">WATER</span>
+        </button>
+        <button class="care-tile" data-c="soil" type="button">
+          <span class="ct-char">土</span><span class="ct-name">微酸疏松</span><span class="ct-en">SOIL</span>
+        </button>
+        <button class="care-tile wide" data-c="prune" type="button">
+          <span class="ct-char">剪</span><span class="ct-name">耐修剪，花后轻剪整形</span><span class="ct-en">PRUNE</span>
+        </button>
+      </div>
+
+      <div class="care-detail reveal" id="careDetail">
+        <h4 id="careTitle">喜光耐半阴 · <em>LIGHT</em></h4>
+        <p id="careDesc">喜光，也耐半阴；光照充足、气候温暖湿润时花更香。南方高湿多云雾地区可给足光照，盛夏烈日与北方干热时适当疏阴。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 六、文化香屏 ===== -->
+  <section class="culture reveal">
+    <div class="wrap">
+      <div class="kicker">In Culture · 香屏</div>
+      <h2>一树<em>碎金</em>，<br>风过生香</h2>
+
+      <div class="screen">
+        <figure class="panel">
+          <div class="panel-img"><img src="assets/flowers.jpg" alt="米兰盛开的花序，细碎金黄色小花缀满枝间" width="700" height="924" loading="lazy" decoding="async"></div>
+          <figcaption><b>米</b><span>花小如米</span></figcaption>
+        </figure>
+        <figure class="panel">
+          <div class="panel-img"><img src="assets/buds.jpg" alt="米兰黄色花苞特写，圆润如粟米" width="330" height="508" loading="lazy" decoding="async"></div>
+          <figcaption><b>兰</b><span>其香如兰</span></figcaption>
+        </figure>
+        <figure class="panel">
+          <div class="panel-img"><img src="assets/leaves.jpg" alt="米兰羽状复叶与花序，小叶倒卵形深绿光亮" width="280" height="405" loading="lazy" decoding="async"></div>
+          <figcaption><b>金</b><span>碎金满枝</span></figcaption>
+        </figure>
+      </div>
+
+      <p class="cul-poem">不争一春花事，<br>只把香气，<br>藏进<span>米粒大的金黄</span>里。</p>
+      <p class="cul-desc">米兰的“米”，是花小如米；“兰”，是香清似兰。它不靠一朵花夺目，而是一树细碎金黄，在夏秋的暑气里一阵一阵地香。走近了，才知清甜；站远了，风也会替它说话。</p>
+      <p class="cul-closing">碎金藏在叶间，清芬留在风里。</p>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <footer>
+    <div class="wrap">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="fl">
+        资料出处 · <a href="https://www.iplant.cn/fsz/info/Aglaia%20odorata" target="_blank" rel="noopener">植物智·《深圳植物志》米仔兰</a> / <a href="https://www.iplant.cn/z/frps/45346" target="_blank" rel="noopener">植物智·《中国植物志》米仔兰（原变种）</a><br>
+        <a href="https://mobile.gzlyylkjtg.cn/gzlyylkjtgpt/90/5059" target="_blank" rel="noopener">广州市林业和园林科技推广服务平台《米仔兰》</a> / <a href="http://lyj.hunan.gov.cn/lyj/tslm_71206/lykp/syjs/201512/t20151227_2600304.html" target="_blank" rel="noopener">湖南省林业局《盆栽米兰的养护技术》</a><br>
+        <a href="https://kmb.cas.cn/kyjz/202604/t20260410_8184591.html" target="_blank" rel="noopener">中国科学院昆明分院《米仔兰高质量基因组组装揭示楝科进化和萜类多样性差异机制》</a><br>
+        图片 · Top Tropicals / 百度百科 / 植物图库公开实拍 · 仅作科普示意
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ===== 阅读进度 ===== */
+  var prog = document.querySelector('#progress i');
+  function updateProgress(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? window.scrollY / h : 0;
+    prog.style.width = Math.min(100, Math.max(0, p * 100)) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+  updateProgress();
+
+  /* ===== 碎金微尘 canvas ===== */
+  var cv = document.getElementById('dust');
+  var ctx = cv.getContext('2d');
+  var W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  var motes = [], bursts = [];
+  var tones = ['216,184,99', '243,226,164', '185,139,46', '184,203,170'];
+  function resize(){
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * DPR; cv.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    seed();
+  }
+  function pickTone(){
+    return tones[Math.floor(Math.random() * tones.length)];
+  }
+  function seed(){
+    motes = [];
+    var n = W < 520 ? 26 : 40;
+    for (var i = 0; i < n; i++){
+      motes.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 0.8 + Math.random() * 2.0,
+        vy: -(0.07 + Math.random() * 0.24),
+        vx: (Math.random() - 0.5) * 0.13,
+        ph: Math.random() * 6.28,
+        vp: 0.008 + Math.random() * 0.016,
+        o: 0.2 + Math.random() * 0.46,
+        tone: pickTone()
+      });
+    }
+  }
+  function mote(x, y, r, alpha, tone){
+    ctx.beginPath();
+    ctx.arc(x, y, r * 2.4, 0, 6.283);
+    ctx.fillStyle = 'rgba(' + tone + ',' + (alpha * 0.18) + ')';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, 6.283);
+    ctx.fillStyle = 'rgba(' + tone + ',' + alpha + ')';
+    ctx.fill();
+  }
+  function loop(){
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < motes.length; i++){
+      var p = motes[i];
+      p.y += p.vy;
+      p.x += p.vx + Math.sin(p.ph) * 0.1;
+      p.ph += p.vp;
+      if (p.y < -14){ p.y = H + 12; p.x = Math.random() * W; }
+      if (p.x < -12) p.x = W + 12;
+      if (p.x > W + 12) p.x = -12;
+      var tw = p.o * (0.75 + 0.25 * Math.sin(p.ph * 1.7));
+      mote(p.x, p.y, p.r, tw, p.tone);
+    }
+    for (var j = bursts.length - 1; j >= 0; j--){
+      var b = bursts[j];
+      b.x += b.vx; b.y += b.vy; b.vy += 0.015; b.life -= 0.016;
+      if (b.life <= 0){ bursts.splice(j, 1); continue; }
+      mote(b.x, b.y, b.r, Math.max(0, b.life) * 0.86, b.tone);
+    }
+    requestAnimationFrame(loop);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  if (!reduce) loop();
+
+  /* ===== 点击屏幕：碎金散开 + 提示 ===== */
+  var toast = document.getElementById('toast');
+  var lines = ['花小如米，其香如兰', '风一过，满树碎金', '靠近一点，香更清', '夏秋之间，几度开花', '细香藏在叶腋里'];
+  var toastTimer;
+  function burst(x, y){
+    if (reduce) return;
+    for (var i = 0; i < 10; i++){
+      bursts.push({
+        x: x, y: y,
+        vx: (Math.random() - 0.5) * 2.6,
+        vy: -0.7 - Math.random() * 1.9,
+        r: 1.0 + Math.random() * 2.2,
+        life: 0.72 + Math.random() * 0.42,
+        tone: pickTone()
+      });
+    }
+  }
+  document.addEventListener('click', function(e){
+    if (e.target.closest('button, a, input, .scent-stage')) return;
+    burst(e.clientX, e.clientY);
+    toast.textContent = lines[Math.floor(Math.random() * lines.length)];
+    toast.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('on'); }, 1600);
+  });
+
+  /* ===== 滚动渐显 ===== */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold:.11, rootMargin:'0px 0px -7% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el, i){
+    el.style.transitionDelay = (i % 4) * 55 + 'ms';
+    io.observe(el);
+  });
+
+  /* ===== 形态热点 ===== */
+  var anatomy = [
+    ['米粒花苞 · 花小如米', '花蕾球形，直径约 2 毫米；成串生于叶腋，远看像撒在叶间的一把金黄小米，未开时最像“米”。'],
+    ['圆锥花序 · 腋生而下垂', '圆锥花序腋生，长 5–10 厘米，分枝疏散；一条花序上可缀数十粒小花，夏秋最盛。'],
+    ['倒卵形亮叶 · 厚纸质', '小叶倒卵形至椭圆形，先端钝、基部楔形，全缘；叶面深绿，革质有光泽，两面无毛。'],
+    ['羽状复叶 · 小叶对生', '奇数羽状复叶互生，小叶 3–5 枚、对生，顶生 1 枚最大；叶轴与叶柄具狭翅，是辨认它的一个细节。']
+  ];
+  var pins = document.querySelectorAll('.pin');
+  var anTitle = document.getElementById('anTitle');
+  var anDesc = document.getElementById('anDesc');
+  pins.forEach(function(pin){
+    pin.addEventListener('click', function(e){
+      e.stopPropagation();
+      pins.forEach(function(x){ x.classList.toggle('active', x === pin); });
+      var it = anatomy[+pin.dataset.i];
+      anTitle.textContent = it[0];
+      anDesc.textContent = it[1];
+      [anTitle, anDesc].forEach(function(el){
+        el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
+      });
+    });
+  });
+
+  /* ===== 闻香距离滑杆 ===== */
+  var stage = document.getElementById('scentStage');
+  var range = document.getElementById('scentRange');
+  var badge = document.getElementById('scentBadge');
+  var sText = document.getElementById('scentText');
+  var ticks = document.querySelectorAll('.scent-ticks button');
+  var zones = [
+    {max:33, badge:'远处 · 风里问香', text:'隔几步，香气若有若无，只当是一阵风路过；要停下脚步，才知是米兰开了。'},
+    {max:72, badge:'风里 · 清甜初起', text:'走近些，清甜里透出一点兰花般的幽香，不抢人，却让脚步不自觉慢下来。'},
+    {max:101, badge:'花前 · 细香满怀', text:'到了花前，细碎金黄把香气聚在一起：清甜、幽雅，像兰花被夏日的阳光晒暖。'}
+  ];
+  var lastZone = -1;
+  function setScent(v){
+    v = Math.max(0, Math.min(100, v));
+    var p = v / 100;
+    range.value = v;
+    stage.style.setProperty('--p', p.toFixed(3));
+    range.style.setProperty('--fill', v.toFixed(1) + '%');
+    var zi = v <= 33 ? 0 : (v <= 72 ? 1 : 2);
+    ticks.forEach(function(t, i){ t.classList.toggle('on', i === zi); });
+    if (zi !== lastZone){
+      lastZone = zi;
+      badge.textContent = zones[zi].badge;
+      sText.textContent = zones[zi].text;
+      [badge, sText].forEach(function(el){
+        el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
+      });
+    }
+  }
+  range.addEventListener('input', function(){ setScent(+range.value); });
+  ticks.forEach(function(t){
+    t.addEventListener('click', function(e){
+      e.stopPropagation();
+      setScent(+t.dataset.v);
+    });
+  });
+  setScent(45);
+
+  /* ===== 名字书签 ===== */
+  var nameData = {
+    mizai: {
+      en: 'MI ZAI LAN',
+      label: '正式中文名',
+      text: '正式中文名。花小如米，直径约 2 毫米，一串串缀在叶腋；“米”写的是花的样子，与意大利的米兰城没有关系。'
+    },
+    shulan: {
+      en: 'SHU LAN',
+      label: '台湾叫法',
+      text: '台湾一带的叫法。它是常绿灌木或小乔木，四季常青，花又香得像兰；叫“兰”，其实它不是兰科，而是楝科。'
+    },
+    suimi: {
+      en: 'SUI MI LAN',
+      label: '南方俗称',
+      text: '南方俗称，也见于《中国经济植物志》。夏秋满树细碎金黄，远看像撒了一树碎金，香气随风一阵一阵地来。'
+    }
+  };
+  var nameTags = document.querySelectorAll('.name-tag');
+  var nameEn = document.getElementById('nameEn');
+  var nameText = document.getElementById('nameText');
+  var nameTagLabel = document.getElementById('nameTagLabel');
+  nameTags.forEach(function(tag){
+    tag.addEventListener('click', function(e){
+      e.stopPropagation();
+      var d = nameData[tag.dataset.n];
+      if (!d) return;
+      nameTags.forEach(function(x){ x.classList.toggle('on', x === tag); });
+      nameEn.textContent = d.en;
+      nameTagLabel.textContent = d.label;
+      nameText.textContent = d.text;
+      [nameEn, nameTagLabel, nameText].forEach(function(el){
+        el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
+      });
+    });
+  });
+
+  /* ===== 养护格子 ===== */
+  var careData = {
+    light: {
+      title: '喜光耐半阴', en: 'LIGHT',
+      desc: '喜光，也耐半阴；光照充足、气候温暖湿润时花更香。南方高湿多云雾地区可给足光照，盛夏烈日与北方干热时适当疏阴。'
+    },
+    warm: {
+      title: '暖处越冬', en: 'WARMTH',
+      desc: '喜温暖湿润，不耐寒。越冬温度建议保持在 10℃ 以上，长江流域及以北地区盆栽冬季入室防寒，避免冷风直吹。'
+    },
+    water: {
+      title: '湿润不涝', en: 'WATER',
+      desc: '生长期保持盆土湿润，忌积水久湿；空气干燥时可向植株周围喷水增湿，冬季适当控水。'
+    },
+    soil: {
+      title: '微酸疏松', en: 'SOIL',
+      desc: '要求富含腐殖质、疏松肥沃、排水良好的微酸性壤土或沙壤土，忌盐碱。'
+    },
+    prune: {
+      title: '耐修剪，花后轻剪整形', en: 'PRUNE',
+      desc: '分枝繁密、萌枝力强，可修剪成球形、绿篱或盆栽；花后轻剪整形，剪除过密枝与徒长枝，保持通风透光。'
+    }
+  };
+  var careTiles = document.querySelectorAll('.care-tile');
+  var careTitle = document.getElementById('careTitle');
+  var careDesc = document.getElementById('careDesc');
+  careTiles.forEach(function(tile){
+    tile.addEventListener('click', function(e){
+      e.stopPropagation();
+      var d = careData[tile.dataset.c];
+      if (!d) return;
+      careTiles.forEach(function(x){ x.classList.toggle('on', x === tile); });
+      careTitle.innerHTML = d.title + ' · <em>' + d.en + '</em>';
+      careDesc.textContent = d.desc;
+      [careTitle, careDesc].forEach(function(el){
+        el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
+      });
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
