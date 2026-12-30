@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#F0E2BF">
+<meta name="theme-color" content="#F4E6C5">
 <meta name="description" content="四季桂 Osmanthus fragrans 'Semperflorens'：桂花的一个品种群，常绿灌木或小乔木；叶对生，革质有光泽；花小如粟，簇生叶腋，淡黄或乳白，香气清幽，一年多次开花。四时孕蕊，清香常绕枝头。">
 <title>四季桂 · 四时花信 | 四时孕蕊，清香常绕枝头</title>
 <link rel="preconnect" href="https://miaoda.feishu.cn">
@@ -11,7 +11,11 @@
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
   :root{
-    --bg:#F0E2BF;
+    --bg:#F4E6C5;
+    --bg-grad:
+      radial-gradient(110% 42% at 8% 0%, #FDF6E4 0%, rgba(253,246,228,0) 62%),
+      radial-gradient(80% 36% at 94% 26%, rgba(240,207,139,.45) 0%, rgba(240,207,139,0) 65%),
+      linear-gradient(160deg, #FBF2DC 0%, #F4E5BF 50%, #EBD3A4 100%);
     --ink:#1D3027;
     --ink-soft:#52665B;
     --pine:#254535;
@@ -30,7 +34,7 @@
   html{background:var(--bg);scroll-behavior:smooth}
   body{
     font-family:var(--sans);color:var(--ink);line-height:1.8;letter-spacing:.02em;
-    background-color:var(--bg);overflow-x:hidden;min-height:100vh;
+    background-color:var(--bg);background-image:var(--bg-grad);overflow-x:hidden;min-height:100vh;
     -webkit-font-smoothing:antialiased;
   }
   button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
