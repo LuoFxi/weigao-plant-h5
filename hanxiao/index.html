@@ -61,19 +61,25 @@
   .swap{animation:swapIn .5s ease}
   @keyframes swapIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-  /* ===== HERO ===== */
-  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:110px 0 90px;position:relative}
-  .hero .kicker{opacity:0;animation:fadeUp 1s .2s forwards}
+  /* ===== HERO：错落竖排字 ===== */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:120px 0 86px;position:relative}
+  .hero .kicker{position:absolute;top:76px;left:0;opacity:0;animation:fadeUp 1s .2s forwards}
   .hero h1{
-    font-family:var(--serif);font-weight:700;font-size:clamp(74px,23vw,112px);
-    line-height:1;letter-spacing:.1em;margin:20px 0 0;
+    font-family:var(--serif);font-weight:700;font-size:clamp(90px,26vw,124px);
+    line-height:.94;letter-spacing:.04em;margin:0;
     opacity:0;animation:fadeUp 1.2s .35s forwards;
+  }
+  .hero h1 span{
+    display:block;width:max-content;
     background:linear-gradient(180deg,#6F4B17 0%,#B08A36 48%,#7A4E6A 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
+  .hero h1 span:last-child{margin-left:.46em}
   .hero .sub{
-    font-family:var(--serif);font-size:16px;letter-spacing:.14em;color:var(--ink-soft);
-    margin-top:18px;opacity:0;animation:fadeUp 1.2s .6s forwards;
+    position:absolute;right:0;top:206px;
+    writing-mode:vertical-rl;text-orientation:upright;
+    font-family:var(--serif);font-size:15px;letter-spacing:.3em;color:var(--ink-soft);
+    margin:0;opacity:0;animation:fadeUp 1.2s .7s forwards;
   }
   .hero .sub span{color:var(--plum)}
   .hero .hint{
@@ -87,27 +93,29 @@
   @keyframes fadeIn{from{opacity:0}to{opacity:1}}
   @keyframes breathe{0%,100%{opacity:.35;transform:scaleY(.8)}50%{opacity:1;transform:scaleY(1)}}
 
-  /* ===== 档案 ===== */
-  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:30px}
-  .stat{
-    border:1px solid var(--line);border-radius:2px;padding:19px 17px 16px;
-    background:rgba(255,255,255,.38);backdrop-filter:blur(2px);
-    transition:border-color .4s,transform .4s;
-  }
-  .stat:active{transform:scale(.985);border-color:rgba(155,116,41,.55)}
-  .stat .num{font-family:var(--serif);font-size:29px;font-weight:600;color:var(--gold-deep);line-height:1.2;display:block}
-  .stat .num small{font-size:12px;font-weight:400;color:var(--ink-soft);margin-left:3px;letter-spacing:.04em}
-  .stat .num.word{font-size:23px;letter-spacing:.06em}
-  .stat .cap{display:block;font-size:11px;letter-spacing:.1em;color:var(--ink-soft);margin-top:8px;line-height:1.65}
-  .stat-note{font-size:10px;line-height:1.75;color:rgba(110,102,76,.82);letter-spacing:.04em;margin-top:9px}
-  .meta-list{margin-top:24px;border-top:1px solid var(--line)}
-  .meta-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}
-  .meta-row .k{color:var(--ink-soft);letter-spacing:.14em;font-size:11px;flex:0 0 auto}
-  .meta-row .v{font-family:var(--serif);text-align:right;letter-spacing:.02em;line-height:1.7}
+  /* ===== 档案：竖栏手帖 ===== */
+  .profile{display:grid;grid-template-columns:62px 1fr;gap:0 18px}
+  .profile-rail{border-right:1px solid var(--line);padding-right:10px;text-align:center}
+  .profile-rail .v{writing-mode:vertical-rl;text-orientation:upright;font-family:var(--serif);font-size:21px;letter-spacing:.26em;color:var(--gold-deep);margin:0 auto}
+  .profile-rail .en{writing-mode:vertical-rl;font-family:var(--sans);font-size:8px;letter-spacing:.2em;color:var(--ink-soft);opacity:.68;margin:14px auto 0}
+  .profile-main{min-width:0}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);margin-top:26px;border-top:1px solid var(--line)}
+  .stat{border-bottom:1px solid var(--line);padding:17px 14px 15px 0}
+  .stat:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
+  .stat .num{font-family:var(--serif);font-size:27px;font-weight:600;color:var(--gold-deep);line-height:1.2;display:block}
+  .stat .num small{font-size:11px;font-weight:400;color:var(--ink-soft);margin-left:3px;letter-spacing:.04em}
+  .stat .num.word{font-size:22px;letter-spacing:.06em}
+  .stat .cap{display:block;font-size:10.5px;letter-spacing:.08em;color:var(--ink-soft);margin-top:6px;line-height:1.65}
+  .stat-note{font-size:10px;line-height:1.75;color:rgba(110,102,76,.82);letter-spacing:.04em;margin-top:12px}
+  .meta-list{margin-top:18px;display:grid;grid-template-columns:repeat(2,1fr);gap:0 18px;border-top:1px solid var(--line)}
+  .meta-row{display:block;padding:10px 0 9px;border-bottom:1px solid var(--line);font-size:12px}
+  .meta-row .k{display:block;color:var(--ink-soft);letter-spacing:.18em;font-size:9px;margin-bottom:3px}
+  .meta-row .v{display:block;font-family:var(--serif);text-align:left;letter-spacing:.02em;line-height:1.65;font-size:12.5px}
   .meta-row .v i{font-style:italic}
+  .meta-row.wide{grid-column:1/-1}
 
   /* ===== 形态热点 ===== */
-  .figure{position:relative;margin-top:26px;overflow:hidden;border-radius:2px;background:var(--cream-2);box-shadow:0 16px 34px rgba(46,43,30,.13)}
+  .figure{position:relative;margin-top:26px;overflow:hidden;border-radius:22px 2px 22px 2px;background:var(--cream-2);box-shadow:10px 12px 0 rgba(155,116,41,.13),0 16px 34px rgba(46,43,30,.14)}
   .figure img{display:block;width:100%;height:auto;filter:contrast(1.02) saturate(1.02)}
   .figure::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 70px rgba(46,43,30,.18);pointer-events:none}
   .dot{
@@ -122,24 +130,33 @@
   .dot::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(255,250,235,.94);box-shadow:0 0 0 1px rgba(155,116,41,.38);animation:pulse 2.6s infinite}
   .dot.active{background:var(--plum);color:#FBF6E8;border-color:#FBF6E8;transform:translate(-50%,-50%) scale(1.12)}
   @keyframes pulse{0%{transform:scale(.7);opacity:.9}70%{transform:scale(1.52);opacity:0}100%{opacity:0}}
-  .note{margin-top:16px;min-height:84px;border-left:1px solid var(--gold);padding:2px 0 2px 16px}
-  .note .nt{font-family:var(--serif);font-size:16px;letter-spacing:.07em;color:var(--ink)}
-  .note .nd{font-size:12.5px;color:var(--ink-soft);line-height:1.98;margin-top:6px}
+  .note{margin-top:22px;min-height:84px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0 15px}
+  .note .nt{font-family:var(--serif);font-size:16px;letter-spacing:.07em;color:var(--ink);display:flex;gap:10px;align-items:baseline}
+  .note .nt::before{content:"DETAIL";font-family:var(--sans);font-size:8px;letter-spacing:.18em;color:var(--gold);flex:0 0 auto}
+  .note .nd{font-size:12.5px;color:var(--ink-soft);line-height:1.98;margin-top:7px}
 
-  /* ===== 花时三刻 ===== */
-  .moment-tabs{display:flex;gap:8px;margin-top:26px}
+  /* ===== 花时三刻：圆章缩略 + 花瓣浓度 ===== */
+  .moment-tabs{display:flex;gap:18px;margin-top:26px}
   .moment-btn{
-    flex:1;background:rgba(255,255,255,.32);border:1px solid var(--line);border-radius:2px;
-    padding:12px 6px 10px;cursor:pointer;text-align:center;
-    font-family:var(--serif);font-size:14px;letter-spacing:.1em;color:var(--ink-soft);
-    transition:background .35s,border-color .35s,color .35s,transform .25s;
+    width:74px;background:none;border:0;padding:0;cursor:pointer;text-align:center;
+    color:var(--ink-soft);transition:transform .25s;
   }
-  .moment-btn small{display:block;font-family:var(--sans);font-size:8px;letter-spacing:.14em;opacity:.55;margin-top:3px}
-  .moment-btn.on{background:rgba(155,116,41,.13);border-color:var(--gold);color:var(--gold-deep)}
-  .moment-btn:active{transform:scale(.985)}
+  .moment-btn:active{transform:scale(.97)}
+  .moment-thumb{
+    display:block;width:68px;height:68px;border-radius:50%;padding:3px;
+    border:1px solid var(--line);margin:0 auto;background:rgba(255,255,255,.25);
+    transition:border-color .35s,box-shadow .35s;
+  }
+  .moment-thumb img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;filter:saturate(.78) brightness(.96);transition:filter .4s}
+  .moment-btn b{display:block;font-family:var(--serif);font-weight:600;font-size:12.5px;letter-spacing:.12em;margin-top:7px}
+  .moment-btn small{display:block;font-family:var(--sans);font-size:7px;letter-spacing:.12em;opacity:.55;margin-top:1px}
+  .moment-btn.on .moment-thumb{border-color:var(--gold);box-shadow:0 0 0 4px rgba(155,116,41,.13)}
+  .moment-btn.on .moment-thumb img{filter:none}
+  .moment-btn.on b{color:var(--gold-deep)}
   .moment-photo{
-    position:relative;margin-top:13px;aspect-ratio:4/3;overflow:hidden;border-radius:2px;
-    background:var(--cream-2);box-shadow:0 18px 36px rgba(46,43,30,.15);
+    position:relative;margin-top:18px;aspect-ratio:4/3;overflow:hidden;
+    border-radius:28px 28px 4px 28px;background:var(--cream-2);
+    box-shadow:0 18px 36px rgba(46,43,30,.15);
   }
   .moment-photo img{
     position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
@@ -152,109 +169,118 @@
   .moment-photo img[data-m="open"]{object-position:50% 50%}
   .moment-photo::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 60px rgba(46,43,30,.16);pointer-events:none;z-index:2}
   .moment-tag{
-    position:absolute;left:14px;top:14px;z-index:3;
-    background:rgba(247,239,215,.90);color:var(--gold-deep);border:1px solid rgba(155,116,41,.28);
-    font-family:var(--serif);font-size:11px;letter-spacing:.14em;padding:5px 11px;border-radius:1px;
+    position:absolute;left:16px;bottom:16px;z-index:3;
+    background:rgba(247,239,215,.92);color:var(--gold-deep);border:1px solid rgba(155,116,41,.28);
+    font-family:var(--serif);font-size:11px;letter-spacing:.14em;padding:5px 12px;border-radius:30px;
     backdrop-filter:blur(4px);
   }
-  .moment-body{margin-top:19px}
+  .moment-body{margin-top:19px;padding-left:14px;border-left:2px solid var(--gold-light)}
   .moment-title{font-family:var(--serif);font-size:19px;letter-spacing:.07em;color:var(--ink)}
   .moment-desc{font-size:12.5px;color:var(--ink-soft);line-height:2.02;margin-top:7px}
-  .scent{display:flex;align-items:center;gap:12px;margin-top:17px}
+  .scent{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
   .scent .lab{font-size:10px;letter-spacing:.16em;color:var(--gold-deep);flex:0 0 auto}
-  .scent .track{flex:1;height:5px;background:rgba(46,43,30,.10);border-radius:4px;overflow:hidden}
-  .scent .track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-light),var(--gold));border-radius:4px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+  .scent-dots{display:flex;gap:8px;align-items:center;margin-left:2px}
+  .scent-dots i{
+    width:11px;height:11px;display:block;
+    border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+    background:rgba(46,43,30,.13);transition:background .4s,transform .4s;
+  }
+  .scent-dots i.on{background:var(--gold);transform:rotate(-45deg) scale(1.08)}
+  .scent-count{font-family:var(--serif);font-size:11px;letter-spacing:.08em;color:var(--gold-deep)}
   .moment-note{font-size:10px;letter-spacing:.06em;color:rgba(110,102,76,.72);margin-top:10px}
 
-  /* ===== 三味 ===== */
-  .chips{display:flex;gap:10px;overflow-x:auto;margin-top:23px;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .chips::-webkit-scrollbar{display:none}
+  /* ===== 三味：香调卡片 ===== */
+  .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
   .chip{
-    flex:0 0 auto;border:1px solid var(--line);padding:9px 22px 8px;border-radius:40px;
+    display:flex;flex-direction:column;align-items:flex-start;text-align:left;
+    border:1px solid var(--line);border-radius:2px;padding:14px 12px 12px;
     font-family:var(--serif);font-size:13px;letter-spacing:.1em;color:var(--ink);
-    background:rgba(255,255,255,.34);white-space:nowrap;transition:border-color .3s,background .3s,color .3s;
+    background:rgba(255,255,255,.24);transition:border-color .3s,background .3s,color .3s,transform .25s;
   }
+  .chip:active{transform:scale(.985)}
+  .chip .ch{font-family:var(--serif);font-size:25px;font-weight:600;line-height:1;color:var(--ink-soft);transition:color .3s}
+  .chip .cn{font-family:var(--serif);font-size:12px;letter-spacing:.14em;margin-top:9px}
   .chip small{display:block;font-family:var(--sans);font-size:8px;letter-spacing:.14em;opacity:.52;margin-top:2px}
   .chip.on{border-color:var(--gold);background:rgba(155,116,41,.12);color:var(--gold-deep)}
+  .chip.on .ch{color:var(--plum)}
   .chip-tip{
-    font-size:12px;color:var(--ink-soft);letter-spacing:.02em;line-height:1.95;margin-top:13px;
-    min-height:66px;padding-left:12px;border-left:1px solid rgba(155,116,41,.62);
+    position:relative;font-family:var(--serif);font-size:13px;color:var(--ink-soft);letter-spacing:.03em;line-height:2;margin-top:16px;
+    min-height:62px;padding:14px 0 0 22px;border-top:1px solid var(--line);
   }
+  .chip-tip::before{content:"“";position:absolute;left:0;top:12px;font-family:Georgia,serif;font-size:30px;line-height:1;color:var(--gold-light)}
   .chip-tip b{font-family:var(--serif);font-weight:600;color:var(--gold-deep)}
 
-  /* ===== 花叶 collage ===== */
-  .collage{display:grid;grid-template-columns:1.16fr 1fr;gap:10px;margin-top:25px;align-items:end}
-  .collage figure{margin:0;overflow:hidden;border-radius:2px;background:var(--cream-2)}
+  /* ===== 花叶：错落叠片 ===== */
+  .collage{position:relative;margin-top:28px;padding-bottom:16px}
+  .collage figure{margin:0;position:relative;overflow:hidden;border-radius:2px;background:var(--cream-2);border:5px solid var(--cream);box-shadow:0 14px 30px rgba(46,43,30,.15)}
   .collage img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.05);transition:transform 1.4s cubic-bezier(.2,.7,.2,1);filter:contrast(1.02) saturate(1.02)}
   .collage.in img{transform:scale(1)}
+  .collage figure:first-child{width:76%;transform:rotate(-1.6deg);z-index:1}
   .collage figure:first-child img{aspect-ratio:3/4;object-position:50% 56%}
-  .collage figure:last-child img{aspect-ratio:3/4.35;object-position:50% 48%}
-  .quote{font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.045em;margin-top:25px;color:var(--ink)}
+  .collage figure:last-child{position:absolute;right:0;bottom:0;width:50%;transform:rotate(2.1deg);z-index:2}
+  .collage figure:last-child img{aspect-ratio:1/1.15;object-position:50% 48%}
+  .quote{font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.045em;margin-top:28px;color:var(--ink);text-align:right}
   .quote span{color:var(--gold-deep)}
   .quote cite{display:block;font-style:normal;font-family:var(--sans);font-size:10px;letter-spacing:.14em;color:var(--ink-soft);margin-top:8px}
   .places{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:18px;font-size:11.5px;color:var(--ink-soft);letter-spacing:.08em}
   .places i{font-style:normal;color:var(--gold);margin-right:5px}
 
-  /* ===== 养护手风琴 ===== */
-  .use{margin-top:22px;border-top:1px solid var(--line)}
-  .use-item{border-bottom:1px solid var(--line)}
-  .use-head{
-    width:100%;background:none;border:0;padding:18px 0;display:flex;align-items:center;gap:14px;
-    cursor:pointer;text-align:left;color:var(--ink);
+  /* ===== 养护：横排字帖卡 ===== */
+  .care-cards{display:flex;gap:10px;overflow-x:auto;margin-top:24px;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .care-cards::-webkit-scrollbar{display:none}
+  .care-card{
+    flex:0 0 92px;border:1px solid var(--line);border-radius:2px;padding:13px 11px 11px;
+    text-align:left;background:rgba(255,255,255,.24);cursor:pointer;
+    transition:border-color .3s,background .3s,transform .25s;
   }
-  .use-head .idx{font-family:var(--serif);font-size:11px;color:var(--gold);letter-spacing:.1em;flex:0 0 auto}
-  .use-head .nm{font-family:var(--serif);font-size:16px;letter-spacing:.09em;flex:1}
-  .use-head .nm span{display:block;font-size:9px;letter-spacing:.18em;color:var(--ink-soft);font-family:var(--sans);margin-top:2px}
-  .use-head .pm{width:12px;height:12px;position:relative;flex:0 0 auto}
-  .use-head .pm::before,.use-head .pm::after{content:"";position:absolute;background:var(--gold-deep);transition:transform .4s,opacity .4s}
-  .use-head .pm::before{left:0;right:0;top:5.5px;height:1px}
-  .use-head .pm::after{top:0;bottom:0;left:5.5px;width:1px}
-  .use-item.open .pm::after{transform:scaleY(0)}
-  .use-body{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.2,.7,.2,1)}
-  .use-body .inner{padding:0 0 20px 34px;font-size:12.5px;color:var(--ink-soft);line-height:2}
+  .care-card:active{transform:scale(.98)}
+  .care-card .cc{display:block;font-family:var(--serif);font-size:25px;font-weight:600;line-height:1;color:var(--ink-soft);transition:color .3s}
+  .care-card .ct{display:block;font-family:var(--serif);font-size:12px;letter-spacing:.1em;margin-top:8px;color:var(--ink);white-space:nowrap}
+  .care-card .cs{display:block;font-family:var(--sans);font-size:8px;letter-spacing:.12em;opacity:.5;margin-top:3px}
+  .care-card.on{border-color:var(--gold);background:rgba(155,116,41,.12)}
+  .care-card.on .cc{color:var(--plum)}
+  .care-detail{margin-top:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0 19px;min-height:112px}
+  .care-detail h4{font-family:var(--serif);font-size:17px;letter-spacing:.08em;color:var(--gold-deep);display:flex;align-items:baseline;gap:10px}
+  .care-detail h4 em{font-style:normal;font-family:var(--sans);font-size:8px;letter-spacing:.16em;opacity:.6}
+  .care-detail p{font-size:12.5px;line-height:2.05;color:var(--ink-soft);margin-top:7px}
 
-  /* ===== 文化收束 ===== */
-  .culture{position:relative;isolation:isolate;text-align:center;padding:94px 0 104px}
-  .culture .kicker{color:var(--gold-deep);letter-spacing:.34em}
-  .culture-mark{
-    position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);z-index:-1;
-    font-family:var(--serif);font-weight:700;font-size:clamp(180px,56vw,300px);line-height:1;
-    color:rgba(122,78,106,.06);letter-spacing:0;pointer-events:none;user-select:none;
+  /* ===== 文化收束：左对齐花笺 ===== */
+  .culture{padding:92px 0 100px;text-align:left}
+  .culture-top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px}
+  .culture-top .kicker{color:var(--gold-deep);letter-spacing:.28em}
+  .culture-no{font-family:var(--serif);font-size:11px;letter-spacing:.18em;color:var(--ink-soft)}
+  .culture-photo{
+    position:relative;margin:22px 0 0;aspect-ratio:16/9;overflow:hidden;border-radius:2px;
+    background:var(--cream-2);
+    box-shadow:10px 10px 0 rgba(155,116,41,.12),0 16px 30px rgba(46,43,30,.14);
   }
-  .culture-arch{
-    width:132px;height:168px;margin:24px auto 0;padding:5px;position:relative;z-index:1;
-    border:1px solid rgba(155,116,41,.62);border-radius:70px 70px 12px 12px;
-    background:rgba(255,255,255,.28);box-shadow:0 14px 30px rgba(46,43,30,.14);
+  .culture-photo img{
+    display:block;width:100%;height:100%;object-fit:cover;object-position:50% 58%;
+    transform:scale(1.06);transition:transform 1.6s cubic-bezier(.2,.7,.2,1);
+    filter:contrast(1.03) saturate(1.03);
   }
-  .culture-arch img{display:block;width:100%;height:100%;object-fit:cover;object-position:48% 52%;border-radius:65px 65px 8px 8px;filter:contrast(1.02) saturate(1.02)}
+  .culture.in .culture-photo img{transform:scale(1)}
+  .culture-photo::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 50px rgba(46,43,30,.14);pointer-events:none}
   .culture .big{
-    font-family:var(--serif);font-size:clamp(34px,10.5vw,46px);letter-spacing:.16em;
-    color:var(--ink);line-height:1.62;margin:24px 0 0;
+    font-family:var(--serif);font-size:clamp(30px,8.8vw,38px);line-height:1.55;
+    letter-spacing:.1em;color:var(--ink);margin:26px 0 0;text-align:left;
   }
   .culture .big em{font-style:normal;color:var(--plum)}
   .culture .poem{
-    font-family:var(--serif);font-size:15px;line-height:2.15;letter-spacing:.12em;
-    color:var(--ink-soft);margin:22px auto 0;
+    font-family:var(--serif);font-size:15px;line-height:2.15;letter-spacing:.08em;
+    color:var(--ink-soft);margin:14px 0 0;padding-left:16px;border-left:2px solid var(--plum);text-align:left;
   }
   .culture .poem span{color:var(--gold-deep)}
-  .culture-words{display:flex;justify-content:center;gap:clamp(16px,5vw,34px);margin:28px auto 0}
-  .cw{display:flex;flex-direction:column;align-items:center;gap:9px;min-width:74px}
-  .cw b{
-    width:48px;height:48px;border-radius:50%;border:1px solid rgba(122,78,106,.42);
-    display:flex;align-items:center;justify-content:center;
-    font-family:var(--serif);font-weight:600;font-size:21px;color:var(--plum);
-    background:rgba(255,255,255,.34);letter-spacing:0;
-  }
-  .cw span{font-size:10px;letter-spacing:.14em;color:var(--ink-soft);white-space:nowrap}
-  .culture .desc{
-    font-size:12.5px;color:var(--ink-soft);line-height:2.15;max-width:410px;
-    margin:26px auto 0;letter-spacing:.05em;
-  }
+  .culture-tags{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-size:10.5px;letter-spacing:.14em;color:var(--gold-deep)}
+  .culture-tags span{display:flex;align-items:center;gap:8px;white-space:nowrap}
+  .culture-tags span::before{content:"";width:14px;height:1px;background:var(--gold)}
+  .culture .desc{font-size:12.5px;line-height:2.12;letter-spacing:.04em;color:var(--ink-soft);margin:18px 0 0;text-align:left}
   .culture .closing{
-    font-family:var(--serif);font-size:14px;letter-spacing:.1em;color:var(--ink);
-    margin-top:24px;padding-top:22px;position:relative;
+    font-family:var(--serif);font-size:18px;letter-spacing:.08em;color:var(--ink);
+    margin-top:28px;padding-top:22px;border-top:1px solid var(--line);
+    display:flex;align-items:flex-start;gap:5px;text-align:left;
   }
-  .culture .closing::before{content:"";position:absolute;left:50%;top:0;width:42px;height:1px;margin-left:-21px;background:rgba(155,116,41,.65)}
+  .culture .closing::before{content:"“";font-family:Georgia,serif;font-size:40px;line-height:.72;color:var(--gold);flex:0 0 auto}
 
   /* ===== 页脚 ===== */
   footer{padding:0 0 54px;text-align:center}
@@ -293,7 +319,7 @@
   <!-- ===== HERO ===== -->
   <section class="hero" id="hero">
     <div class="kicker">MAGNOLIACEAE · MICHELIA FIGO</div>
-    <h1>含笑</h1>
+    <h1><span>含</span><span>笑</span></h1>
     <div class="sub">半吐淡黄，暗藏蕉<span>香</span></div>
     <div class="hint"><span class="hint-bar"></span><span>轻触屏幕 · 暗香浮起</span></div>
     <div class="scroll-cue"></div>
@@ -309,20 +335,24 @@
       <p class="lead">含笑是木兰科含笑属常绿灌木，高约 2–3 米，分枝繁密；芽、嫩枝、叶柄与花梗都密被黄褐色绒毛。叶厚革质、狭椭圆形，翠绿有光泽；花淡黄色，边缘常染紫红，常半开如含笑，香气浓郁似熟透的香蕉，花期主要在 3–5 月。</p>
     </div>
 
-    <div class="stats reveal">
-      <div class="stat"><span class="num">6<small>枚</small></span><span class="cap">肉质花被片 · 排成两轮</span></div>
-      <div class="stat"><span class="num">12–20<small>毫米</small></span><span class="cap">单朵花长 · 小巧如开心果</span></div>
-      <div class="stat"><span class="num">3–5<small>月</small></span><span class="cap">花期 · 果期 7–8 月</span></div>
-      <div class="stat"><span class="num word">香蕉香</span><span class="cap">半开时最浓 · 全开渐淡</span></div>
-    </div>
-    <div class="stat-note reveal">数据说明：形态与花期综合《深圳植物志》、植物智、中国科学院武汉植物园、中国科学院华南植物园及广州市林业和园林科技推广服务平台公开资料；花期随气候与栽培条件略有差异。</div>
-
-    <div class="meta-list reveal">
-      <div class="meta-row"><span class="k">学名</span><span class="v"><i>Michelia figo</i> (Lour.) Spreng.</span></div>
-      <div class="meta-row"><span class="k">科属</span><span class="v">木兰科 Magnoliaceae · 含笑属 Michelia</span></div>
-      <div class="meta-row"><span class="k">分布</span><span class="v">原产华南南部 · 广东鼎湖山有野生</span></div>
-      <div class="meta-row"><span class="k">叶</span><span class="v">厚革质狭椭圆形 · 上面翠绿光亮</span></div>
-      <div class="meta-row"><span class="k">芽</span><span class="v">嫩枝、芽、叶柄、花梗密被黄褐色绒毛</span></div>
+    <div class="profile reveal">
+      <div class="profile-rail"><span class="v">档案</span><span class="en">PROFILE</span></div>
+      <div class="profile-main">
+        <div class="stats">
+          <div class="stat"><span class="num">6<small>枚</small></span><span class="cap">肉质花被片 · 排成两轮</span></div>
+          <div class="stat"><span class="num">12–20<small>毫米</small></span><span class="cap">单朵花长 · 小巧如开心果</span></div>
+          <div class="stat"><span class="num">3–5<small>月</small></span><span class="cap">花期 · 果期 7–8 月</span></div>
+          <div class="stat"><span class="num word">香蕉香</span><span class="cap">半开时最浓 · 全开渐淡</span></div>
+        </div>
+        <div class="stat-note">数据说明：形态与花期综合《深圳植物志》、植物智、中国科学院武汉植物园、中国科学院华南植物园及广州市林业和园林科技推广服务平台公开资料；花期随气候与栽培条件略有差异。</div>
+        <div class="meta-list">
+          <div class="meta-row"><span class="k">学名</span><span class="v"><i>Michelia figo</i> (Lour.) Spreng.</span></div>
+          <div class="meta-row"><span class="k">科属</span><span class="v">木兰科 Magnoliaceae · 含笑属 Michelia</span></div>
+          <div class="meta-row"><span class="k">分布</span><span class="v">原产华南南部 · 广东鼎湖山有野生</span></div>
+          <div class="meta-row"><span class="k">叶</span><span class="v">厚革质狭椭圆形 · 上面翠绿光亮</span></div>
+          <div class="meta-row wide"><span class="k">芽</span><span class="v">嫩枝、芽、叶柄、花梗密被黄褐色绒毛</span></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -362,9 +392,9 @@
 
     <div class="moment reveal" id="moment">
       <div class="moment-tabs" id="momentTabs">
-        <button class="moment-btn" data-m="bud">花苞<small>BUD</small></button>
-        <button class="moment-btn on" data-m="half">半开<small>HALF OPEN</small></button>
-        <button class="moment-btn" data-m="open">全开<small>OPEN</small></button>
+        <button class="moment-btn" data-m="bud"><span class="moment-thumb"><img src="assets/bud.jpg" alt="" width="800" height="800" loading="lazy" decoding="async"></span><b>花苞</b><small>BUD</small></button>
+        <button class="moment-btn on" data-m="half"><span class="moment-thumb"><img src="assets/branch.jpg" alt="" width="900" height="1200" loading="lazy" decoding="async"></span><b>半开</b><small>HALF OPEN</small></button>
+        <button class="moment-btn" data-m="open"><span class="moment-thumb"><img src="assets/open.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"></span><b>全开</b><small>OPEN</small></button>
       </div>
       <div class="moment-photo">
         <img data-m="bud" src="assets/bud.jpg" alt="含笑花苞，密被黄褐色绒毛" width="800" height="800" loading="lazy" decoding="async">
@@ -378,9 +408,10 @@
       </div>
       <div class="scent">
         <span class="lab">香气浓度</span>
-        <div class="track"><i id="momentScent"></i></div>
+        <div class="scent-dots" id="momentScentDots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+        <span class="scent-count" id="momentScentCount">3 / 5</span>
       </div>
-      <div class="moment-note">香气浓度条为视觉印象，非测量数据；花朵全开之后，香气会逐渐变淡。</div>
+      <div class="moment-note">香气浓度为视觉印象，非测量数据；花朵全开之后，香气会逐渐变淡。</div>
     </div>
   </section>
 
@@ -391,12 +422,12 @@
     <div class="reveal">
       <div class="kicker">Three Notes · 闻香</div>
       <h2>有人说，它像一颗<br><em>熟透的香蕉</em></h2>
-      <p class="lead">同一朵含笑，不同的人闻出不同果香。滑动看看这三个词，点一点有解释。</p>
+      <p class="lead">同一朵含笑，不同的人闻出不同果香。点一点这三张香调卡，看解释。</p>
     </div>
     <div class="chips reveal" id="chips">
-      <button class="chip on" data-k="banana">蕉香<small>BANANA</small></button>
-      <button class="chip" data-k="apple">苹果<small>APPLE</small></button>
-      <button class="chip" data-k="melon">蜜瓜<small>MELON</small></button>
+      <button class="chip on" data-k="banana"><span class="ch">蕉</span><span class="cn">蕉香</span><small>BANANA</small></button>
+      <button class="chip" data-k="apple"><span class="ch">苹</span><span class="cn">苹果</span><small>APPLE</small></button>
+      <button class="chip" data-k="melon"><span class="ch">蜜</span><span class="cn">蜜瓜</span><small>MELON</small></button>
     </div>
     <div class="chip-tip reveal" id="chipTip"><b>蕉香</b> · 含笑的甜香里，最常被认出的就是熟透香蕉的气味；它也因此有了“香蕉花”的别名和 Banana Shrub 的英文名。</div>
   </section>
@@ -426,49 +457,40 @@
     <div class="reveal">
       <div class="kicker">How to Grow · 性子</div>
       <h2>喜半阴，<br>怕的是<em>烈日与积水</em></h2>
-      <p class="lead">光、水、土、剪、暖——五个字，读懂含笑的脾气。点开看。</p>
+      <p class="lead">光、水、土、剪、暖——五个字，读懂含笑的脾气。点一张字帖卡看看。</p>
     </div>
 
-    <div class="use reveal" id="use">
-      <div class="use-item open">
-        <button class="use-head"><span class="idx">01</span><span class="nm">光<span>LIGHT</span></span><span class="pm"></span></button>
-        <div class="use-body"><div class="inner">喜半阴，在弱阴下最利生长，忌强烈阳光直射；夏季注意遮阴。最宜配置于疏林下或建筑物阴面，也可盆栽观赏。</div></div>
-      </div>
-      <div class="use-item">
-        <button class="use-head"><span class="idx">02</span><span class="nm">水<span>WATER</span></span><span class="pm"></span></button>
-        <div class="use-body"><div class="inner">喜温暖湿润气候，生长期保持土壤湿润；不耐干旱瘠薄，也怕积水，雨季注意排水。</div></div>
-      </div>
-      <div class="use-item">
-        <button class="use-head"><span class="idx">03</span><span class="nm">土<span>SOIL</span></span><span class="pm"></span></button>
-        <div class="use-body"><div class="inner">要求肥沃、疏松、排水良好的微酸性土壤。</div></div>
-      </div>
-      <div class="use-item">
-        <button class="use-head"><span class="idx">04</span><span class="nm">剪<span>PRUNE</span></span><span class="pm"></span></button>
-        <div class="use-body"><div class="inner">分枝繁密，萌枝力强，可修剪成球形、绿篱或盆栽；花后轻剪整形，剪除过密枝与徒长枝。</div></div>
-      </div>
-      <div class="use-item">
-        <button class="use-head"><span class="idx">05</span><span class="nm">暖<span>WARMTH</span></span><span class="pm"></span></button>
-        <div class="use-body"><div class="inner">喜温暖，有一定耐寒力；长江流域各地盆栽或幼树需注意防寒越冬。</div></div>
-      </div>
+    <div class="care-cards reveal" id="careCards">
+      <button class="care-card on" data-c="light"><span class="cc">光</span><span class="ct">半阴</span><span class="cs">LIGHT</span></button>
+      <button class="care-card" data-c="water"><span class="cc">水</span><span class="ct">润土</span><span class="cs">WATER</span></button>
+      <button class="care-card" data-c="soil"><span class="cc">土</span><span class="ct">微酸</span><span class="cs">SOIL</span></button>
+      <button class="care-card" data-c="prune"><span class="cc">剪</span><span class="ct">轻剪</span><span class="cs">PRUNE</span></button>
+      <button class="care-card" data-c="warm"><span class="cc">暖</span><span class="ct">防寒</span><span class="cs">WARMTH</span></button>
+    </div>
+    <div class="care-detail reveal" id="careDetail">
+      <h4 id="careTitle">半阴 · <em>LIGHT</em></h4>
+      <p id="careDesc">喜半阴，在弱阴下最利生长，忌强烈阳光直射；夏季注意遮阴。最宜配置于疏林下或建筑物阴面，也可盆栽观赏。</p>
     </div>
   </section>
 
   <div class="hair"></div>
 
   <!-- ===== 七、文化 ===== -->
-  <section class="culture">
-    <div class="reveal">
+  <section class="culture reveal">
+    <div class="culture-top">
       <div class="kicker">In Culture · 意象</div>
-      <div class="culture-mark" aria-hidden="true">笑</div>
-      <div class="culture-arch">
-        <img src="assets/flower.jpg" alt="含笑半开的花朵，淡黄花被片镶紫红边" width="500" height="500" loading="lazy" decoding="async">
-      </div>
+      <span class="culture-no">含笑 · 半开帖</span>
+    </div>
+    <figure class="culture-photo">
+      <img src="assets/branch.jpg" alt="含笑花枝，半开的花与花苞缀在叶腋" width="900" height="1200" loading="lazy" decoding="async">
+    </figure>
+    <div class="culture-copy">
       <div class="big">花只半开，<br>心已<em>含笑</em></div>
       <p class="poem">不把笑意全部说尽，<br>只把香气，留在<span>靠近的人</span>身边。</p>
-      <div class="culture-words">
-        <div class="cw"><b>含</b><span>半开 · 含蓄</span></div>
-        <div class="cw"><b>香</b><span>近闻 · 方知</span></div>
-        <div class="cw"><b>春</b><span>三月 · 花信</span></div>
+      <div class="culture-tags">
+        <span>半开 · 含蓄</span>
+        <span>近闻 · 方知</span>
+        <span>三月 · 花信</span>
       </div>
       <p class="desc">含笑的名字，来自花开半含、似笑非笑的模样。古人爱它“半开则馥烈”的含蓄，也爱它把甜香藏进叶腋；不必艳丽夺目，靠近了，才知道它把整个春天都酿成了香。</p>
       <p class="closing">花开半含，香在近处。</p>
@@ -630,19 +652,19 @@
       tag: '花苞 · 毛茸茸',
       title: '花苞 · 毛茸茸的心事',
       desc: '花蕾单生叶腋，被黄褐色绒毛；芽、嫩枝、叶柄也裹着细绒，像把春天藏在壳里，只等一场暖风。',
-      scent: 28
+      dots: 2
     },
     half: {
       tag: '半开 · 香最浓',
       title: '半开 · 一树甜香',
       desc: '花瓣半张半拢，边缘描着一道紫红，像掩口而笑。此时香气最浓，甜如熟透的香蕉，也有人说带苹果或蜜瓜香。',
-      scent: 100
+      dots: 5
     },
     open: {
       tag: '全开 · 香渐淡',
       title: '全开 · 笑意尽露',
       desc: '花被片完全舒展后，香气反而逐渐变淡。含笑花期主要在 3–5 月，花叶同发，花朵多生于叶腋。',
-      scent: 38
+      dots: 2
     }
   };
   var mBtns = document.querySelectorAll('.moment-btn');
@@ -650,7 +672,8 @@
   var mTag = document.getElementById('momentTag');
   var mTitle = document.getElementById('momentTitle');
   var mDesc = document.getElementById('momentDesc');
-  var mScent = document.getElementById('momentScent');
+  var mScentDots = document.querySelectorAll('#momentScentDots i');
+  var mScentCount = document.getElementById('momentScentCount');
   function setMoment(k){
     var d = momentData[k];
     mBtns.forEach(function(b){ b.classList.toggle('on', b.dataset.m === k); });
@@ -661,10 +684,8 @@
     [mTag, mTitle, mDesc].forEach(function(el){
       el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
     });
-    mScent.style.width = '0%';
-    requestAnimationFrame(function(){
-      requestAnimationFrame(function(){ mScent.style.width = d.scent + '%'; });
-    });
+    mScentDots.forEach(function(dot, i){ dot.classList.toggle('on', i < d.dots); });
+    mScentCount.textContent = d.dots + ' / 5';
   }
   mBtns.forEach(function(b){
     b.addEventListener('click', function(e){
@@ -694,29 +715,28 @@
     });
   });
 
-  /* ===== 手风琴 ===== */
-  var useEl = document.getElementById('use');
-  var items = Array.prototype.slice.call(useEl.querySelectorAll('.use-item'));
-  function setBody(item, open){
-    item.classList.toggle('open', open);
-    var body = item.querySelector('.use-body');
-    body.style.maxHeight = open ? body.scrollHeight + 'px' : '0px';
-  }
-  items.forEach(function(item){
-    var body = item.querySelector('.use-body');
-    if (item.classList.contains('open')) body.style.maxHeight = body.scrollHeight + 'px';
-    item.querySelector('.use-head').addEventListener('click', function(){
-      var willOpen = !item.classList.contains('open');
-      items.forEach(function(other){ setBody(other, false); });
-      if (willOpen) setBody(item, true);
-    });
-  });
-  window.addEventListener('resize', function(){
-    items.forEach(function(item){
-      if (item.classList.contains('open')){
-        var body = item.querySelector('.use-body');
-        body.style.maxHeight = body.scrollHeight + 'px';
-      }
+  /* ===== 养护字帖卡 ===== */
+  var careData = {
+    light: {title: '半阴', en: 'LIGHT', desc: '喜半阴，在弱阴下最利生长，忌强烈阳光直射；夏季注意遮阴。最宜配置于疏林下或建筑物阴面，也可盆栽观赏。'},
+    water: {title: '润而不涝', en: 'WATER', desc: '喜温暖湿润气候，生长期保持土壤湿润；不耐干旱瘠薄，也怕积水，雨季注意排水。'},
+    soil: {title: '微酸松土', en: 'SOIL', desc: '要求肥沃、疏松、排水良好的微酸性土壤。'},
+    prune: {title: '花后轻剪', en: 'PRUNE', desc: '分枝繁密，萌枝力强，可修剪成球形、绿篱或盆栽；花后轻剪整形，剪除过密枝与徒长枝。'},
+    warm: {title: '温暖防寒', en: 'WARMTH', desc: '喜温暖，有一定耐寒力；长江流域各地盆栽或幼树需注意防寒越冬。'}
+  };
+  var careCards = document.querySelectorAll('.care-card');
+  var careTitle = document.getElementById('careTitle');
+  var careDesc = document.getElementById('careDesc');
+  careCards.forEach(function(card){
+    card.addEventListener('click', function(e){
+      e.stopPropagation();
+      var d = careData[card.dataset.c];
+      if (!d) return;
+      careCards.forEach(function(x){ x.classList.toggle('on', x === card); });
+      careTitle.innerHTML = d.title + ' · <em>' + d.en + '</em>';
+      careDesc.textContent = d.desc;
+      [careTitle, careDesc].forEach(function(el){
+        el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
+      });
     });
   });
 
