@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>红继木 · 紫叶裁丹，红绦垂锦</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --cream:#FBF7EF;
+    --cream-2:#F3EDE0;
+    --ink:#263129;
+    --ink-soft:#606B5D;
+    --moss:#7E2B40;
+    --moss-light:#B96375;
+    --copper:#B07A3F;
+    --copper-deep:#855625;
+    --copper-light:#D8B27A;
+    --line:rgba(38,49,41,.13);
+    --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:300;
+    line-height:1.9;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(85% 50% at 82% -4%, rgba(190,95,116,.20), transparent 68%),
+      radial-gradient(65% 42% at 0% 46%, rgba(176,122,63,.14), transparent 72%),
+      radial-gradient(80% 46% at 90% 98%, rgba(126,43,64,.10), transparent 72%);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.24;
+    background:repeating-linear-gradient(112deg,transparent 0 8px,rgba(38,49,41,.035) 9px,transparent 10px 24px);
+    mix-blend-mode:multiply;
+  }
+  #dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+  #progress{position:fixed;left:0;top:0;width:100%;height:2px;background:rgba(38,49,41,.07);z-index:8}
+  #progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--moss),var(--copper))}
+  main{position:relative;z-index:2;max-width:660px;margin:0 auto;padding:0 26px}
+
+  .kicker{font-family:var(--sans);font-size:10px;letter-spacing:.32em;color:var(--copper-deep);text-transform:uppercase}
+  h2{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.55;letter-spacing:.05em;margin:10px 0 0}
+  h2 em{font-style:normal;color:var(--copper)}
+  p{margin:0}
+  .lead{font-family:var(--serif);font-size:15px;color:var(--ink-soft);line-height:2.1;margin-top:18px}
+  .sec{padding:86px 0;position:relative}
+  .hair{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .swap{animation:swapIn .5s ease}
+  @keyframes swapIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ===== HERO：与金桂同款的纯排版开场 ===== */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:110px 0 90px;position:relative}
+  .hero .kicker{opacity:0;animation:fadeUp 1s .2s forwards}
+  .hero h1{
+    font-family:var(--serif);font-weight:700;font-size:clamp(72px,22vw,108px);
+    line-height:1;letter-spacing:.1em;margin:20px 0 0;
+    opacity:0;animation:fadeUp 1.2s .35s forwards;
+    background:linear-gradient(180deg,#5B1427 0%,#9E324B 52%,#C18A4E 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero .sub{
+    font-family:var(--serif);font-size:16px;letter-spacing:.14em;color:var(--ink-soft);
+    margin-top:18px;opacity:0;animation:fadeUp 1.2s .6s forwards;
+  }
+  .hero .sub span{color:var(--copper-deep)}
+  .hero .hint{
+    margin-top:auto;display:flex;align-items:center;gap:10px;
+    font-size:11px;letter-spacing:.22em;color:var(--copper-deep);
+    opacity:0;animation:fadeIn 1.4s 1.35s forwards;
+  }
+  .hint-bar{width:1px;height:38px;background:linear-gradient(180deg,var(--copper),transparent);animation:breathe 2.6s ease-in-out infinite}
+  .scroll-cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);width:1px;height:52px;background:linear-gradient(180deg,transparent,var(--copper));opacity:.58;animation:breathe 2.3s ease-in-out infinite}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes breathe{0%,100%{opacity:.35;transform:scaleY(.8)}50%{opacity:1;transform:scaleY(1)}}
+
+  /* ===== 档案 ===== */
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:30px}
+  .stat{
+    border:1px solid var(--line);border-radius:2px;padding:19px 17px 16px;
+    background:rgba(255,255,255,.4);backdrop-filter:blur(2px);
+    transition:border-color .4s,transform .4s;
+  }
+  .stat:active{transform:scale(.985);border-color:rgba(176,122,63,.55)}
+  .stat .num{font-family:var(--serif);font-size:29px;font-weight:600;color:var(--copper-deep);line-height:1.2;display:block}
+  .stat .num small{font-size:12px;font-weight:400;color:var(--ink-soft);margin-left:3px;letter-spacing:.04em}
+  .stat .cap{display:block;font-size:11px;letter-spacing:.1em;color:var(--ink-soft);margin-top:8px;line-height:1.65}
+  .stat-note{font-size:10px;line-height:1.75;color:rgba(96,107,93,.78);letter-spacing:.04em;margin-top:9px}
+  .meta-list{margin-top:24px;border-top:1px solid var(--line)}
+  .meta-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .meta-row .k{color:var(--ink-soft);letter-spacing:.14em;font-size:11px;flex:0 0 auto}
+  .meta-row .v{font-family:var(--serif);text-align:right;letter-spacing:.02em;line-height:1.7}
+  .meta-row .v i{font-style:italic}
+
+  /* ===== 形态热点 ===== */
+  .figure{position:relative;margin-top:26px;overflow:hidden;border-radius:2px;background:var(--cream-2);box-shadow:0 16px 34px rgba(38,49,41,.11)}
+  .figure img{display:block;width:100%;height:auto;filter:contrast(1.02) saturate(1.02)}
+  .figure::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 70px rgba(38,49,41,.16);pointer-events:none}
+  .dot{
+    position:absolute;width:38px;height:38px;border-radius:50%;transform:translate(-50%,-50%);
+    background:rgba(251,247,239,.97);border:2px solid var(--copper-deep);
+    color:var(--copper-deep);font-family:var(--serif);font-weight:700;font-size:14px;line-height:1;
+    display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;
+    box-shadow:0 4px 16px rgba(20,30,22,.4), 0 0 0 4px rgba(251,247,239,.32);
+    transition:transform .35s,background .35s,color .35s,border-color .35s;z-index:3;
+  }
+  .dot span{position:relative;z-index:1;transform:translateY(-.5px)}
+  .dot::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(255,255,255,.92);box-shadow:0 0 0 1px rgba(176,122,63,.35);animation:pulse 2.6s infinite}
+  .dot.active{background:var(--moss);color:#FBF7EF;border-color:#FBF7EF;transform:translate(-50%,-50%) scale(1.12)}
+  @keyframes pulse{0%{transform:scale(.7);opacity:.9}70%{transform:scale(1.52);opacity:0}100%{opacity:0}}
+  .note{margin-top:16px;min-height:84px;border-left:1px solid var(--copper);padding:2px 0 2px 16px}
+  .note .nt{font-family:var(--serif);font-size:16px;letter-spacing:.07em;color:var(--ink)}
+  .note .nd{font-size:12.5px;color:var(--ink-soft);line-height:1.98;margin-top:6px}
+
+  /* ===== 四种看法 tabs ===== */
+  .tabs{display:flex;margin-top:26px;border-bottom:1px solid var(--line)}
+  .tab{
+    flex:1;background:none;border:0;padding:12px 0 14px;cursor:pointer;
+    font-family:var(--serif);font-size:14px;letter-spacing:.08em;color:var(--ink-soft);
+    position:relative;transition:color .3s;
+  }
+  .tab span{display:block;font-size:9px;letter-spacing:.16em;margin-top:3px;opacity:.55;font-family:var(--sans)}
+  .tab::after{content:"";position:absolute;left:8%;right:8%;bottom:-1px;height:1px;background:var(--copper);transform:scaleX(0);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .tab.on{color:var(--copper-deep)}
+  .tab.on::after{transform:scaleX(1)}
+  .panel{margin-top:24px}
+  .swatch{
+    height:92px;border-radius:2px;position:relative;overflow:hidden;
+    display:flex;align-items:flex-end;padding:12px 14px;transition:background 1s ease;
+  }
+  .swatch .sw-t{font-family:var(--serif);font-size:12px;letter-spacing:.14em;color:rgba(255,255,255,.84);position:relative;z-index:1;text-shadow:0 1px 6px rgba(20,30,22,.25)}
+  .swatch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.25),transparent 62%,rgba(20,30,22,.12))}
+  .rows{margin-top:19px;display:grid;gap:13px}
+  .row .rl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:11px;letter-spacing:.12em;color:var(--ink-soft)}
+  .row .rl b{font-family:var(--serif);font-weight:600;color:var(--ink);letter-spacing:.02em;font-size:12px}
+  .bar{height:3px;background:rgba(38,49,41,.1);margin-top:8px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--copper-light),var(--copper-deep));width:0;transition:width .95s cubic-bezier(.2,.7,.2,1)}
+  .panel .txt{font-size:12.5px;color:var(--ink-soft);line-height:2;margin-top:17px}
+  .impress-note{font-size:10px;color:rgba(96,107,93,.68);letter-spacing:.05em;margin-top:10px}
+
+  /* ===== 四个词 chips ===== */
+  .chips{display:flex;gap:10px;overflow-x:auto;margin-top:23px;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;border:1px solid var(--line);padding:9px 18px 8px;border-radius:40px;
+    font-family:var(--serif);font-size:13px;letter-spacing:.1em;color:var(--ink);
+    background:rgba(255,255,255,.42);white-space:nowrap;transition:border-color .3s,background .3s,color .3s;
+  }
+  .chip small{display:block;font-family:var(--sans);font-size:8px;letter-spacing:.14em;opacity:.52;margin-top:2px}
+  .chip.on{border-color:var(--copper);background:rgba(176,122,63,.1);color:var(--copper-deep)}
+  .chip-tip{
+    font-size:12px;color:var(--ink-soft);letter-spacing:.02em;line-height:1.95;margin-top:13px;
+    min-height:66px;padding-left:12px;border-left:1px solid rgba(176,122,63,.7);
+  }
+  .chip-tip b{font-family:var(--serif);font-weight:600;color:var(--copper-deep)}
+
+  /* ===== 对比滑块 ===== */
+  .compare{
+    position:relative;margin-top:25px;aspect-ratio:4/5;overflow:hidden;border-radius:2px;
+    background:var(--cream-2);box-shadow:0 18px 38px rgba(38,49,41,.13);
+    touch-action:pan-y;user-select:none;cursor:ew-resize;
+  }
+  .compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;filter:contrast(1.02) saturate(1.02)}
+  .compare .base{object-position:50% 52%}
+  .compare .top{position:absolute;inset:0;clip-path:inset(0 0 0 50%);will-change:clip-path}
+  .compare .top img{object-position:50% 50%}
+  .compare::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 60px rgba(38,49,41,.15);pointer-events:none;z-index:2}
+  .cd-label{
+    position:absolute;top:14px;font-size:10px;letter-spacing:.18em;line-height:1.7;z-index:3;
+    background:rgba(251,247,239,.82);color:var(--ink);padding:6px 10px;border-radius:1px;backdrop-filter:blur(4px);
+  }
+  .cd-label b{display:block;font-family:var(--serif);font-size:12px;letter-spacing:.12em}
+  .cd-label small{font-size:8px;letter-spacing:.14em;opacity:.58}
+  .cd-label.left{left:14px}
+  .cd-label.right{right:14px;text-align:right}
+  .divider{position:absolute;top:0;bottom:0;left:50%;width:1px;background:rgba(255,255,255,.94);box-shadow:0 0 10px rgba(20,30,22,.28);z-index:4;pointer-events:none}
+  .knob{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:44px;height:44px;border-radius:50%;background:rgba(251,247,239,.95);
+    color:var(--copper-deep);display:flex;align-items:center;justify-content:center;
+    font-family:var(--sans);font-size:15px;letter-spacing:0;box-shadow:0 6px 18px rgba(20,30,22,.25);
+    border:1px solid rgba(176,122,63,.35);
+  }
+  .compare-cap{text-align:center;font-size:11.5px;color:var(--ink-soft);letter-spacing:.08em;line-height:1.8;margin-top:13px;min-height:21px}
+  .compare-hint{text-align:center;font-size:10px;letter-spacing:.18em;color:var(--copper-deep);margin-top:5px;opacity:.72}
+
+  /* ===== 盆中 collage ===== */
+  .collage{display:grid;grid-template-columns:1.22fr 1fr;gap:10px;margin-top:25px;align-items:end}
+  .collage figure{margin:0;overflow:hidden;border-radius:2px;background:var(--cream-2)}
+  .collage img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.05);transition:transform 1.4s cubic-bezier(.2,.7,.2,1);filter:contrast(1.02) saturate(1.02)}
+  .collage.in img{transform:scale(1)}
+  .collage figure:first-child img{aspect-ratio:3/4;object-position:50% 50%}
+  .collage figure:last-child img{aspect-ratio:3/4.35;object-position:50% 52%}
+  .quote{font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.045em;margin-top:25px;color:var(--ink)}
+  .quote span{color:var(--copper-deep)}
+  .places{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:18px;font-size:11.5px;color:var(--ink-soft);letter-spacing:.08em}
+  .places i{font-style:normal;color:var(--copper);margin-right:5px}
+
+  /* ===== 养护手风琴 ===== */
+  .use{margin-top:22px;border-top:1px solid var(--line)}
+  .use-item{border-bottom:1px solid var(--line)}
+  .use-head{
+    width:100%;background:none;border:0;padding:18px 0;display:flex;align-items:center;gap:14px;
+    cursor:pointer;text-align:left;color:var(--ink);
+  }
+  .use-head .idx{font-family:var(--serif);font-size:11px;color:var(--copper);letter-spacing:.1em;flex:0 0 auto}
+  .use-head .nm{font-family:var(--serif);font-size:16px;letter-spacing:.09em;flex:1}
+  .use-head .nm span{display:block;font-size:9px;letter-spacing:.18em;color:var(--ink-soft);font-family:var(--sans);margin-top:2px}
+  .use-head .pm{width:12px;height:12px;position:relative;flex:0 0 auto}
+  .use-head .pm::before,.use-head .pm::after{content:"";position:absolute;background:var(--copper-deep);transition:transform .4s,opacity .4s}
+  .use-head .pm::before{left:0;right:0;top:5.5px;height:1px}
+  .use-head .pm::after{top:0;bottom:0;left:5.5px;width:1px}
+  .use-item.open .pm::after{transform:scaleY(0)}
+  .use-body{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.2,.7,.2,1)}
+  .use-body .inner{padding:0 0 20px 34px;font-size:12.5px;color:var(--ink-soft);line-height:2}
+
+  /* ===== 文化收束 ===== */
+  .culture{text-align:center;padding:96px 0}
+  .culture .big{
+    font-family:var(--serif);font-size:clamp(34px,11vw,46px);letter-spacing:.18em;
+    color:var(--ink);line-height:1.6;margin:22px 0 0;
+  }
+  .culture .big span{color:var(--copper)}
+  .culture .desc{font-size:12.5px;color:var(--ink-soft);line-height:2.1;max-width:440px;margin:20px auto 0;letter-spacing:.035em}
+
+  /* ===== 页脚 ===== */
+  footer{padding:0 0 54px;text-align:center}
+  footer .dot-sep{width:4px;height:4px;border-radius:50%;background:var(--copper);opacity:.6;margin:26px auto}
+  footer .fl{font-size:10px;color:rgba(38,49,41,.48);letter-spacing:.07em;line-height:2.15}
+  footer a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(38,49,41,.15)}
+
+  /* ===== toast ===== */
+  .toast{
+    position:fixed;left:50%;bottom:56px;transform:translate(-50%,20px);
+    background:rgba(38,49,41,.92);color:#F7F1E2;font-family:var(--serif);
+    font-size:12.5px;letter-spacing:.12em;padding:11px 20px;border-radius:40px;
+    opacity:0;pointer-events:none;transition:opacity .5s,transform .5s;z-index:9;white-space:nowrap;max-width:86vw;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:700px){
+    h2{font-size:27px}
+    .sec{padding:104px 0}
+    .culture{padding:110px 0}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div id="progress"><i></i></div>
+<canvas id="dust"></canvas>
+<div class="toast" id="toast">红绦轻轻飘落</div>
+
+<main>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="kicker">HAMAMELIDACEAE · LOROPETALUM CHINENSE VAR. RUBRUM</div>
+    <h1>红继木</h1>
+    <div class="sub">紫叶裁丹，红绦垂<span>锦</span></div>
+    <div class="hint"><span class="hint-bar"></span><span>轻触屏幕 · 让红绦飘落</span></div>
+    <div class="scroll-cue"></div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 一、档案 ===== -->
+  <section class="sec">
+    <div class="reveal">
+      <div class="kicker">Profile · 档案</div>
+      <h2>花无百日红，<br>叶却可<em>千日艳</em></h2>
+      <p class="lead">红继木是檵木的变种，常绿灌木或小乔木，也有“红花檵木”“红桎木”等写法。它分枝繁密，嫩枝带红褐色星状毛；叶暗紫红、革质全缘。花 3–8 朵簇生小枝端，紫红色花瓣细长如丝带，春末开过，秋凉时还能再开一次。</p>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><span class="num">4<small>枚</small></span><span class="cap">紫红色带状花瓣 · 细长如绦</span></div>
+      <div class="stat"><span class="num">2<small>厘米</small></span><span class="cap">单枚花瓣长约 · 线形卷曲</span></div>
+      <div class="stat"><span class="num">2<small>度</small></span><span class="cap">春秋两度开花 · 花期约 30–40 天</span></div>
+      <div class="stat"><span class="num">暗红</span><span class="cap">叶色 · 革质全缘，越冬仍艳</span></div>
+    </div>
+    <div class="stat-note reveal">数据说明：形态与花期综合《中国植物志》、植物智、中国科学院华南植物园及柳州市林业和园林局公开资料；花期随气候与栽培条件略有差异。</div>
+
+    <div class="meta-list reveal">
+      <div class="meta-row"><span class="k">学名</span><span class="v"><i>Loropetalum chinense</i> var. <i>rubrum</i> Yieh</span></div>
+      <div class="meta-row"><span class="k">科属</span><span class="v">金缕梅科 Hamamelidaceae · 檵木属</span></div>
+      <div class="meta-row"><span class="k">分布</span><span class="v">长江中下游及以南地区 · 多地栽培</span></div>
+      <div class="meta-row"><span class="k">叶</span><span class="v">革质卵形 · 暗紫红，两面有星状毛</span></div>
+      <div class="meta-row"><span class="k">习性</span><span class="v">喜光，稍耐阴 · 耐修剪，适应性强</span></div>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 二、形态热点 ===== -->
+  <section class="sec">
+    <div class="reveal">
+      <div class="kicker">Anatomy · 形态</div>
+      <h2>四个细节，<em>认出</em>一株红继木</h2>
+      <p class="lead">红继木的美很有辨识度：花不是圆瓣，而是一条条紫红色“丝带”；叶也不是常见绿色，而是沉敛的暗紫红。点一点图中的数字圆点，看细节。</p>
+    </div>
+
+    <div class="figure reveal" id="figure">
+      <img src="assets/flower.jpg" alt="红继木花朵特写，紫红色带状花瓣与暗紫色叶片" width="800" height="800" loading="lazy" decoding="async">
+      <button class="dot active" data-i="0" style="left:33%;top:52%" aria-label="带状花瓣"><span>1</span></button>
+      <button class="dot" data-i="1" style="left:16%;top:72%" aria-label="暗紫红叶"><span>2</span></button>
+      <button class="dot" data-i="2" style="left:64%;top:70%" aria-label="星状绒毛"><span>3</span></button>
+      <button class="dot" data-i="3" style="left:74%;top:22%" aria-label="簇生花球"><span>4</span></button>
+    </div>
+
+    <div class="note reveal">
+      <div class="nt" id="nt">带状花瓣 · 4 枚细长如绦，微微卷曲</div>
+      <div class="nd" id="nd">红继木的花 3–8 朵簇生于小枝端，每朵有 4 枚紫红色线形花瓣，长约 2 厘米，先端圆或钝，像一束束细细的红丝带。</div>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 三、四种看法 ===== -->
+  <section class="sec">
+    <div class="reveal">
+      <div class="kicker">Four Looks · 观看</div>
+      <h2>先看花，还是先看叶？<br>一株红继木<em>四种看法</em></h2>
+      <p class="lead">近看花瓣，低头看叶，抬头看枝，退后看整株。点开对比。</p>
+    </div>
+
+    <div class="tabs reveal" id="tabs">
+      <button class="tab on" data-k="flower">花<span>FLOWER</span></button>
+      <button class="tab" data-k="leaf">叶<span>LEAF</span></button>
+      <button class="tab" data-k="branch">枝<span>BRANCH</span></button>
+      <button class="tab" data-k="shape">姿<span>SHAPE</span></button>
+    </div>
+
+    <div class="panel reveal" id="panel">
+      <div class="swatch" id="swatch" style="background:linear-gradient(135deg,#F4CAD6,#C85570 55%,#7F1F3D)">
+        <span class="sw-t" id="swt">玫红 · 花瓣带状，细长卷曲</span>
+      </div>
+      <div class="rows">
+        <div class="row"><div class="rl"><span>花瓣形态</span><b id="bar1Txt">4 枚，线形带状</b></div><div class="bar"><i id="bar1"></i></div></div>
+        <div class="row"><div class="rl"><span>开花密度</span><b id="bar2Txt">3–8 朵簇生枝端</b></div><div class="bar"><i id="bar2"></i></div></div>
+      </div>
+      <div class="txt" id="ptxt">花 3–8 朵簇生于总梗上，呈顶生头状花序；花瓣 4 枚，紫红色，带状线形，长约 2 厘米，先端圆或钝。盛花期满枝红绦，远看像一团团红丝球。</div>
+      <div class="impress-note">进度条为视觉印象，非测量数据。</div>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 四、四个词 ===== -->
+  <section class="sec">
+    <div class="reveal">
+      <div class="kicker">Four Words · 说法</div>
+      <h2>四个词，<br>说尽一株<em>红继木</em></h2>
+      <p class="lead">滑动看看这些词，点一点有解释。</p>
+    </div>
+    <div class="chips reveal" id="chips">
+      <button class="chip on" data-tip="花 3–8 朵簇生小枝端，每朵 4 枚紫红色带状花瓣，细长如丝带；盛花时满树红绦，是它最醒目的标志。">丝瓣<small>RIBBON</small></button>
+      <button class="chip" data-tip="叶革质互生，卵形或椭圆形，全缘，暗紫红色，两面有星状毛；越冬老叶仍带暗红，观赏期长。">紫叶<small>PURPLE</small></button>
+      <button class="chip" data-tip="花期 4–5 月为主，花期约 30–40 天；秋季 10 月前后可再次开花，华南植物园资料称一年可有 3–4 次花期，随气候与养护而变。">二度<small>TWICE</small></button>
+      <button class="chip" data-tip="喜光，稍耐阴，阴处叶色容易变绿；适应性强，耐旱、耐瘠薄，萌芽力和发枝力强，耐修剪、耐蟠扎，常作色篱、球形与桩景。">耐剪<small>PRUNED</small></button>
+    </div>
+    <div class="chip-tip reveal" id="chipTip"><b>丝瓣</b> · 花 3–8 朵簇生小枝端，每朵 4 枚紫红色带状花瓣，细长如丝带；盛花时满树红绦，是它最醒目的标志。</div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 五、对比滑块 ===== -->
+  <section class="sec">
+    <div class="reveal">
+      <div class="kicker">Zoom In · 拉近</div>
+      <h2>把镜头推近，<br>看“整株”怎样变成<em>“红绦”</em></h2>
+      <p class="lead">左右拖动中间的圆点，比较整株花境与花枝特写。</p>
+    </div>
+
+    <div class="compare reveal" id="compare" tabindex="0" role="slider" aria-label="拖动比较红继木整株与花枝特写" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <img class="base" src="assets/shrub.jpg" alt="红继木整株花境，暗紫红叶间开满玫红花朵" width="900" height="1125" loading="lazy" decoding="async">
+      <div class="top" id="cmpTop">
+        <img src="assets/flower2.jpg" alt="红继木花枝特写，紫红色带状花瓣成簇下垂" width="720" height="1024" loading="lazy" decoding="async">
+      </div>
+      <div class="cd-label left"><b>整株</b><small>SHAPE</small></div>
+      <div class="cd-label right"><b>花枝</b><small>FRINGE</small></div>
+      <div class="divider" id="cmpDivider"><span class="knob">↔</span></div>
+    </div>
+    <div class="compare-cap reveal" id="compareCap">一半是整株，一半是花枝。左右拖动看看。</div>
+    <div class="compare-hint reveal">按住拖动 · 或点击画面任意位置</div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 六、花叶 ===== -->
+  <section class="sec">
+    <div class="reveal">
+      <div class="kicker">Flower & Leaf · 花叶</div>
+      <h2>花像红丝带，<br>叶像一匹<em>暗紫绸</em></h2>
+    </div>
+    <div class="collage reveal">
+      <figure><img src="assets/shrub.jpg" alt="红继木整株，暗紫红叶与玫红花朵相间" width="900" height="1125" loading="lazy" decoding="async"></figure>
+      <figure><img src="assets/flower2.jpg" alt="红继木花枝，紫红色带状花瓣成簇" width="720" height="1024" loading="lazy" decoding="async"></figure>
+    </div>
+    <p class="quote reveal">花无百日红，叶可千日艳；<br>它把最热烈的红，藏进每一片<span>暗紫的叶里。</span></p>
+    <div class="places reveal">
+      <span><i>·</i> 常绿灌木</span><span><i>·</i> 花叶同赏</span><span><i>·</i> 带状花瓣</span><span><i>·</i> 春秋两度</span><span><i>·</i> 耐剪易造型</span>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 七、养护性子 ===== -->
+  <section class="sec">
+    <div class="reveal">
+      <div class="kicker">How to Grow · 性子</div>
+      <h2>它不娇气，<br>却把<em>颜色</em>长在光里</h2>
+      <p class="lead">光、水、土、剪、暖——五个字，读懂红继木的脾气。点开看。</p>
+    </div>
+
+    <div class="use reveal" id="use">
+      <div class="use-item open">
+        <button class="use-head"><span class="idx">01</span><span class="nm">光<span>LIGHT</span></span><span class="pm"></span></button>
+        <div class="use-body"><div class="inner">喜光，稍耐阴；但光照不足时叶色容易变绿，花量也会减少。栽植宜选向阳、通风处，盛夏极端烈日下可适当遮荫。</div></div>
+      </div>
+      <div class="use-item">
+        <button class="use-head"><span class="idx">02</span><span class="nm">水<span>WATER</span></span><span class="pm"></span></button>
+        <div class="use-body"><div class="inner">喜温暖湿润，生长期保持土壤湿润；耐旱但忌长期积水，雨季注意排水，盆栽见干见湿。</div></div>
+      </div>
+      <div class="use-item">
+        <button class="use-head"><span class="idx">03</span><span class="nm">土<span>SOIL</span></span><span class="pm"></span></button>
+        <div class="use-body"><div class="inner">适应性强，耐瘠薄；以肥沃、湿润、疏松且排水良好的微酸性土壤最宜。</div></div>
+      </div>
+      <div class="use-item">
+        <button class="use-head"><span class="idx">04</span><span class="nm">剪<span>PRUNE</span></span><span class="pm"></span></button>
+        <div class="use-body"><div class="inner">萌芽力和发枝力强，耐修剪、耐蟠扎；作色篱、球形或桩景时，可在花后轻剪整形，保留下一季开花的枝条。</div></div>
+      </div>
+      <div class="use-item">
+        <button class="use-head"><span class="idx">05</span><span class="nm">暖<span>WARMTH</span></span><span class="pm"></span></button>
+        <div class="use-body"><div class="inner">喜温暖气候，也较耐寒；我国长江中下游及以南地区常见露地栽培，北方寒冷地区盆栽需注意防寒。</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 八、文化 ===== -->
+  <section class="culture">
+    <div class="reveal">
+      <div class="kicker">In Culture · 象征</div>
+      <div class="big">红火<span>与吉庆</span></div>
+      <p class="desc">红继木枝繁叶茂，花色红艳、叶色经年不褪，在园林里常被赋予红火、吉庆与兴旺的寓意；它耐修剪、易造型，也能被盘成苍劲古朴的桩景。春来红绦满枝，入秋叶色仍浓，是南方庭院里很耐看的一抹中国红。</p>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <footer>
+    <div class="dot-sep"></div>
+    <div class="fl">
+      资料出处 · <a href="https://www.iplant.cn/z/frps/11593" target="_blank" rel="noopener">中国科学院植物研究所·植物智《中国植物志》红花檵木</a> / <a href="https://www.iplant.cn/bk/6334D778F8FAD821" target="_blank" rel="noopener">植物智·红花檵木百科</a><br>
+      <a href="https://www.scbg.ac.cn/hx/201001/t20100126_6734124.html" target="_blank" rel="noopener">中国科学院华南植物园《花无百日红，叶可千日艳——红花檵木》</a><br>
+      <a href="http://lyhylj.liuzhou.gov.cn/xwzx/ylwh/ylkp/202008/t20200818_1933028.shtml" target="_blank" rel="noopener">柳州市林业和园林局《红花檵木桩苍劲古朴繁花似锦》</a> / <a href="http://www.furong.gov.cn/affairs/fdzdgknr/qtfdxx/notice/201706/W020200308523512269876.pdf" target="_blank" rel="noopener">长沙市芙蓉区人民政府·绿化植物科普资料</a><br>
+      图片 · 花特写 RHS Plants / 花枝实拍 Flickr / 整株花境 Plants in a Box · 仅作科普示意
+    </div>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ===== 阅读进度 ===== */
+  var prog = document.querySelector('#progress i');
+  function updateProgress(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? window.scrollY / h : 0;
+    prog.style.width = Math.min(100, Math.max(0, p * 100)) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+  updateProgress();
+
+  /* ===== 飘落红绦 canvas ===== */
+  var cv = document.getElementById('dust');
+  var ctx = cv.getContext('2d');
+  var W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  var petals = [], bursts = [];
+  function resize(){
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * DPR; cv.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    seed();
+  }
+  function seed(){
+    petals = [];
+    var n = W < 520 ? 14 : 22;
+    for (var i = 0; i < n; i++){
+      petals.push({
+        x: Math.random() * W, y: Math.random() * H,
+        len: 10 + Math.random() * 12,
+        vy: 0.20 + Math.random() * 0.48,
+        vx: -0.25 + Math.random() * 0.5,
+        a: Math.random() * Math.PI * 2,
+        va: (-0.35 + Math.random() * 0.7) * 0.01,
+        o: 0.16 + Math.random() * 0.24,
+        tone: Math.random() > .45 ? '176,61,89' : (Math.random() > .5 ? '198,92,112' : '176,122,63')
+      });
+    }
+  }
+  function ribbon(x, y, r, a, alpha, tone){
+    ctx.save();
+    ctx.translate(x, y); ctx.rotate(a);
+    ctx.strokeStyle = 'rgba(' + tone + ',' + alpha + ')';
+    ctx.lineWidth = 1.6 + r * 0.10;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-r, r * 0.12);
+    ctx.quadraticCurveTo(-r * 0.2, -r * 0.42, r * 0.25, -r * 0.05);
+    ctx.quadraticCurveTo(r * 0.65, r * 0.22, r, r * 0.58);
+    ctx.stroke();
+    ctx.restore();
+  }
+  function loop(){
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < petals.length; i++){
+      var p = petals[i];
+      p.y += p.vy; p.x += p.vx + Math.sin(p.y * 0.012) * 0.24; p.a += p.va;
+      if (p.y > H + 22){ p.y = -22; p.x = Math.random() * W; }
+      if (p.x < -24) p.x = W + 24;
+      if (p.x > W + 24) p.x = -24;
+      ribbon(p.x, p.y, p.len, p.a, p.o, p.tone);
+    }
+    for (var j = bursts.length - 1; j >= 0; j--){
+      var b = bursts[j];
+      b.x += b.vx; b.y += b.vy; b.vy += 0.035; b.a += b.va; b.life -= 0.012;
+      if (b.life <= 0){ bursts.splice(j, 1); continue; }
+      ribbon(b.x, b.y, b.r, b.a, Math.max(0, b.life) * 0.82, b.tone);
+    }
+    requestAnimationFrame(loop);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  if (!reduce) loop();
+
+  /* ===== 点击屏幕：红绦散开 + 提示 ===== */
+  var toast = document.getElementById('toast');
+  var lines = ['红绦轻轻飘落，像春天的流苏','花无百日红，叶可千日艳','春秋两度，满枝红丝带','紫叶裁丹，红绦垂锦','光越足，叶色越浓'];
+  var toastTimer;
+  function burst(x, y){
+    if (reduce) return;
+    for (var i = 0; i < 13; i++){
+      bursts.push({
+        x: x, y: y,
+        vx: (Math.random() - 0.5) * 3.2,
+        vy: -0.9 - Math.random() * 2.4,
+        r: 8 + Math.random() * 9,
+        a: Math.random() * 6.28,
+        va: (Math.random() - 0.5) * 0.16,
+        life: 0.75 + Math.random() * 0.45,
+        tone: Math.random() > .5 ? '176,61,89' : '176,122,63'
+      });
+    }
+  }
+  document.addEventListener('click', function(e){
+    if (e.target.closest('button, a, .compare')) return;
+    burst(e.clientX, e.clientY);
+    toast.textContent = lines[Math.floor(Math.random() * lines.length)];
+    toast.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('on'); }, 1600);
+  });
+
+  /* ===== 滚动渐显 ===== */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold: 0.11, rootMargin: '0px 0px -7% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el, i){
+    el.style.transitionDelay = (i % 4) * 55 + 'ms';
+    io.observe(el);
+  });
+
+  /* ===== 形态热点 ===== */
+  var anatomy = [
+    ['带状花瓣 · 4 枚细长如绦，微微卷曲', '红继木的花 3–8 朵簇生于小枝端，每朵有 4 枚紫红色线形花瓣，长约 2 厘米，先端圆或钝，像一束束细细的红丝带。'],
+    ['暗紫红叶 · 革质全缘，越冬仍红', '叶互生，卵形或椭圆形，革质全缘，两面有星状毛；叶色暗紫红，越冬老叶仍保持暗红，是“叶可千日艳”的底气。'],
+    ['星状绒毛 · 嫩枝与叶片上的细绒', '嫩枝红褐色，密被星状毛；叶片表面也带星状毛，摸起来略带粗糙感。远看是绸缎般的光泽，近看还有这层细绒。'],
+    ['簇生花球 · 3–8 朵攒在枝端', '三至八朵小花簇生在总梗上，形成顶生头状花序；盛花时一簇簇紫红花朵挤满枝头，远看像一团团红丝球。']
+  ];
+  var dots = document.querySelectorAll('.dot');
+  var nt = document.getElementById('nt'), nd = document.getElementById('nd');
+  dots.forEach(function(d){
+    d.addEventListener('click', function(e){
+      e.stopPropagation();
+      dots.forEach(function(x){ x.classList.remove('active'); });
+      d.classList.add('active');
+      var it = anatomy[+d.dataset.i];
+      nt.textContent = it[0]; nd.textContent = it[1];
+      nt.classList.remove('swap'); nd.classList.remove('swap');
+      void nt.offsetWidth;
+      nt.classList.add('swap'); nd.classList.add('swap');
+    });
+  });
+
+  /* ===== 四种看法 tabs ===== */
+  var tabData = {
+    flower: {
+      bg: 'linear-gradient(135deg,#F4CAD6,#C85570 55%,#7F1F3D)',
+      swt: '玫红 · 花瓣带状，细长卷曲',
+      bars: [95, 90],
+      b1: '4 枚，线形带状', b2: '3–8 朵簇生枝端',
+      txt: '花 3–8 朵簇生于总梗上，呈顶生头状花序；花瓣 4 枚，紫红色，带状线形，长约 2 厘米，先端圆或钝。盛花期满枝红绦，远看像一团团红丝球。'
+    },
+    leaf: {
+      bg: 'linear-gradient(135deg,#E6D2D8,#8D596A 55%,#3D2A38)',
+      swt: '暗紫红 · 革质全缘，两面星状毛',
+      bars: [88, 84],
+      b1: '越冬老叶暗红', b2: '两面被星状毛',
+      txt: '叶革质互生，卵形或椭圆形，基部歪斜，全缘；叶色暗紫红，两面有星状毛。春季新叶偏红，成熟后颜色渐沉，越冬老叶仍带暗红。'
+    },
+    branch: {
+      bg: 'linear-gradient(135deg,#E3CEC3,#8D6256 58%,#4A3932)',
+      swt: '红褐 → 灰褐 · 多分枝，嫩枝被毛',
+      bars: [84, 88],
+      b1: '嫩枝红褐被毛', b2: '萌芽力强，耐修剪',
+      txt: '常绿灌木或小乔木，多分枝；树皮暗灰或浅灰褐色，嫩枝红褐色、密被星状毛。萌芽力和发枝力强，耐修剪、耐蟠扎，很适合做色篱、球形与桩景。'
+    },
+    shape: {
+      bg: 'linear-gradient(135deg,#EAD9D6,#9A5B6D 55%,#4C2636)',
+      swt: '枝繁叶茂 · 紫叶红花，四季可赏',
+      bars: [90, 86],
+      b1: '常绿灌木或小乔木', b2: '色篱、球与桩景常用',
+      txt: '红继木四季可赏叶，开花时更是瑰丽夺目，花叶俱美。适应性强，耐修剪，易造型，可作色篱、模纹花坛、灌木球、彩叶小乔木、桩景与盆景。'
+    }
+  };
+  var tabs = document.querySelectorAll('.tab');
+  var swatch = document.getElementById('swatch');
+  var swt = document.getElementById('swt');
+  var bar1 = document.getElementById('bar1'), bar2 = document.getElementById('bar2');
+  var bar1Txt = document.getElementById('bar1Txt'), bar2Txt = document.getElementById('bar2Txt');
+  var ptxt = document.getElementById('ptxt');
+  function setTab(k){
+    var d = tabData[k];
+    swatch.style.background = d.bg;
+    swt.textContent = d.swt;
+    bar1Txt.textContent = d.b1; bar2Txt.textContent = d.b2;
+    bar1.style.width = '0%'; bar2.style.width = '0%';
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        bar1.style.width = d.bars[0] + '%'; bar2.style.width = d.bars[1] + '%';
+      });
+    });
+    ptxt.textContent = d.txt;
+    [swt, ptxt].forEach(function(el){
+      el.classList.remove('swap');
+      void el.offsetWidth;
+      el.classList.add('swap');
+    });
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.classList.remove('on'); });
+      t.classList.add('on');
+      setTab(t.dataset.k);
+    });
+  });
+  setTab('flower');
+
+  /* ===== 四个词 chips ===== */
+  var chipTipData = {
+    '丝瓣': '<b>丝瓣</b> · 花 3–8 朵簇生小枝端，每朵 4 枚紫红色带状花瓣，细长如丝带；盛花时满树红绦，是它最醒目的标志。',
+    '紫叶': '<b>紫叶</b> · 叶革质互生，卵形或椭圆形，全缘，暗紫红色，两面有星状毛；越冬老叶仍带暗红，观赏期长。',
+    '二度': '<b>二度</b> · 花期 4–5 月为主，花期约 30–40 天；秋季 10 月前后可再次开花，华南植物园资料称一年可有 3–4 次花期，随气候与养护而变。',
+    '耐剪': '<b>耐剪</b> · 喜光，稍耐阴，阴处叶色容易变绿；适应性强，耐旱、耐瘠薄，萌芽力和发枝力强，耐修剪、耐蟠扎，常作色篱、球形与桩景。'
+  };
+  var chips = document.querySelectorAll('.chip');
+  var chipTip = document.getElementById('chipTip');
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('on'); });
+      c.classList.add('on');
+      var key = c.childNodes[0].textContent.trim();
+      chipTip.innerHTML = chipTipData[key] || chipTipData['丝瓣'];
+      chipTip.classList.remove('swap');
+      void chipTip.offsetWidth;
+      chipTip.classList.add('swap');
+    });
+  });
+
+  /* ===== 对比滑块 ===== */
+  var cmp = document.getElementById('compare');
+  var cmpTop = document.getElementById('cmpTop');
+  var cmpDivider = document.getElementById('cmpDivider');
+  var cmpCap = document.getElementById('compareCap');
+  var cmpPos = 50;
+  var dragging = false;
+  function setCmp(p){
+    cmpPos = Math.min(94, Math.max(6, p));
+    cmpTop.style.clipPath = 'inset(0 0 0 ' + cmpPos + '%)';
+    cmpDivider.style.left = cmpPos + '%';
+    cmp.setAttribute('aria-valuenow', Math.round(cmpPos));
+    if (cmpPos < 34) cmpCap.textContent = '看得见整株：暗紫红叶间，玫红花朵一簇簇点亮。';
+    else if (cmpPos > 66) cmpCap.textContent = '镜头推近：紫红色带状花瓣成簇下垂，像一束束红丝带。';
+    else cmpCap.textContent = '一半是整株，一半是花枝。继续左右拖动看看。';
+  }
+  function cmpFromEvent(e){
+    var r = cmp.getBoundingClientRect();
+    setCmp((e.clientX - r.left) / r.width * 100);
+  }
+  cmp.addEventListener('pointerdown', function(e){
+    dragging = true;
+    cmp.setPointerCapture && cmp.setPointerCapture(e.pointerId);
+    cmpFromEvent(e);
+  });
+  cmp.addEventListener('pointermove', function(e){
+    if (!dragging) return;
+    cmpFromEvent(e);
+  });
+  function endDrag(){ dragging = false; }
+  cmp.addEventListener('pointerup', endDrag);
+  cmp.addEventListener('pointercancel', endDrag);
+  cmp.addEventListener('lostpointercapture', endDrag);
+  cmp.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft'){ setCmp(cmpPos - 4); e.preventDefault(); }
+    if (e.key === 'ArrowRight'){ setCmp(cmpPos + 4); e.preventDefault(); }
+  });
+  setCmp(50);
+
+  /* ===== 手风琴 ===== */
+  var useEl = document.getElementById('use');
+  var items = Array.prototype.slice.call(useEl.querySelectorAll('.use-item'));
+  function setBody(item, open){
+    item.classList.toggle('open', open);
+    var body = item.querySelector('.use-body');
+    body.style.maxHeight = open ? body.scrollHeight + 'px' : '0px';
+  }
+  items.forEach(function(item){
+    var body = item.querySelector('.use-body');
+    if (item.classList.contains('open')) body.style.maxHeight = body.scrollHeight + 'px';
+    item.querySelector('.use-head').addEventListener('click', function(){
+      var willOpen = !item.classList.contains('open');
+      items.forEach(function(other){ setBody(other, false); });
+      if (willOpen) setBody(item, true);
+    });
+  });
+  window.addEventListener('resize', function(){
+    items.forEach(function(item){
+      if (item.classList.contains('open')){
+        var body = item.querySelector('.use-body');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
