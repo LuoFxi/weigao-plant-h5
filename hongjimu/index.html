@@ -55,6 +55,12 @@
   p{margin:0}
   .lead{font-family:var(--serif);font-size:15px;color:var(--ink-soft);line-height:2.1;margin-top:18px}
   .sec{padding:86px 0;position:relative}
+  .band{position:relative;isolation:isolate}
+  .band::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;pointer-events:none}
+  .band-blush::before{background:linear-gradient(180deg,#FBF7EF 0%,#F8E4E8 15%,#F8E4E8 85%,#FBF7EF 100%)}
+  .band-sand::before{background:linear-gradient(180deg,#FBF7EF 0%,#F3E7D4 15%,#F3E7D4 85%,#FBF7EF 100%)}
+  .band-mist::before{background:linear-gradient(180deg,#FBF7EF 0%,#EDE3EA 15%,#EDE3EA 85%,#FBF7EF 100%)}
+  .band-sage::before{background:linear-gradient(180deg,#FBF7EF 0%,#E5ECE1 15%,#E5ECE1 85%,#FBF7EF 100%)}
   .hair{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
   .reveal{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
   .reveal.in{opacity:1;transform:none}
@@ -62,7 +68,8 @@
   @keyframes swapIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
   /* ===== HERO：与金桂同款的纯排版开场 ===== */
-  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:110px 0 90px;position:relative}
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:110px 0 90px;position:relative;isolation:isolate}
+  .hero::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(180deg,#F6DFE3 0%,#F9E9E7 38%,#FBF7EF 100%)}
   .hero .kicker{opacity:0;animation:fadeUp 1s .2s forwards}
   .hero h1{
     font-family:var(--serif);font-weight:700;font-size:clamp(72px,22vw,108px);
@@ -167,35 +174,54 @@
   }
   .chip-tip b{font-family:var(--serif);font-weight:600;color:var(--copper-deep)}
 
-  /* ===== 对比滑块 ===== */
-  .compare{
-    position:relative;margin-top:25px;aspect-ratio:4/5;overflow:hidden;border-radius:2px;
-    background:var(--cream-2);box-shadow:0 18px 38px rgba(38,49,41,.13);
-    touch-action:pan-y;user-select:none;cursor:ew-resize;
+  /* ===== 花信轴 ===== */
+  .bloom{margin-top:28px}
+  .bloom-medal{width:min(238px,64vw);aspect-ratio:1;margin:0 auto;position:relative}
+  .bloom-ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(176,122,63,.62);pointer-events:none;z-index:2}
+  .bloom-ring::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px dashed rgba(126,43,64,.30);animation:spin 46s linear infinite}
+  .bloom-ring::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(255,255,255,.52);z-index:1}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .bloom-photo{position:absolute;inset:8px;border-radius:50%;overflow:hidden;background:#E8D8DE;box-shadow:0 20px 42px rgba(58,22,35,.22);z-index:1}
+  .bloom-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .8s ease,transform 1.6s cubic-bezier(.2,.7,.2,1);filter:contrast(1.02) saturate(1.02)}
+  .bloom-photo img.on{opacity:1;transform:scale(1)}
+  .bloom-photo img[data-season="spring"]{object-position:50% 42%}
+  .bloom-photo img[data-season="summer"]{object-position:42% 55%}
+  .bloom-photo img[data-season="autumn"]{object-position:50% 48%}
+  .bloom-photo img[data-season="winter"]{object-position:72% 58%}
+  .bloom-tag{
+    position:absolute;left:50%;bottom:4px;transform:translateX(-50%);z-index:3;
+    background:rgba(251,247,239,.93);color:var(--moss);border:1px solid rgba(176,122,63,.42);
+    font-family:var(--serif);font-size:11px;letter-spacing:.16em;padding:5px 14px;border-radius:30px;white-space:nowrap;
+    box-shadow:0 5px 14px rgba(38,49,41,.12);
   }
-  .compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;filter:contrast(1.02) saturate(1.02)}
-  .compare .base{object-position:50% 52%}
-  .compare .top{position:absolute;inset:0;clip-path:inset(0 0 0 50%);will-change:clip-path}
-  .compare .top img{object-position:50% 50%}
-  .compare::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 60px rgba(38,49,41,.15);pointer-events:none;z-index:2}
-  .cd-label{
-    position:absolute;top:14px;font-size:10px;letter-spacing:.18em;line-height:1.7;z-index:3;
-    background:rgba(251,247,239,.82);color:var(--ink);padding:6px 10px;border-radius:1px;backdrop-filter:blur(4px);
+  .bloom-info{text-align:center;margin-top:26px}
+  .bloom-season{font-size:10px;letter-spacing:.22em;color:var(--copper-deep)}
+  .bloom-title{font-family:var(--serif);font-size:20px;letter-spacing:.08em;color:var(--ink);margin-top:8px;line-height:1.55}
+  .bloom-desc{font-size:12.5px;color:var(--ink-soft);line-height:2.02;margin:10px auto 0;max-width:450px}
+  .bloom-control{margin-top:25px}
+  #bloomRange{
+    -webkit-appearance:none;appearance:none;display:block;width:100%;height:30px;margin:0;
+    background:transparent;cursor:pointer;--p:16%;touch-action:pan-y;
   }
-  .cd-label b{display:block;font-family:var(--serif);font-size:12px;letter-spacing:.12em}
-  .cd-label small{font-size:8px;letter-spacing:.14em;opacity:.58}
-  .cd-label.left{left:14px}
-  .cd-label.right{right:14px;text-align:right}
-  .divider{position:absolute;top:0;bottom:0;left:50%;width:1px;background:rgba(255,255,255,.94);box-shadow:0 0 10px rgba(20,30,22,.28);z-index:4;pointer-events:none}
-  .knob{
-    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-    width:44px;height:44px;border-radius:50%;background:rgba(251,247,239,.95);
-    color:var(--copper-deep);display:flex;align-items:center;justify-content:center;
-    font-family:var(--sans);font-size:15px;letter-spacing:0;box-shadow:0 6px 18px rgba(20,30,22,.25);
-    border:1px solid rgba(176,122,63,.35);
+  #bloomRange::-webkit-slider-runnable-track{
+    height:2px;border-radius:2px;
+    background:linear-gradient(90deg,var(--copper) 0 var(--p),rgba(38,49,41,.16) var(--p) 100%);
   }
-  .compare-cap{text-align:center;font-size:11.5px;color:var(--ink-soft);letter-spacing:.08em;line-height:1.8;margin-top:13px;min-height:21px}
-  .compare-hint{text-align:center;font-size:10px;letter-spacing:.18em;color:var(--copper-deep);margin-top:5px;opacity:.72}
+  #bloomRange::-webkit-slider-thumb{
+    -webkit-appearance:none;width:24px;height:24px;margin-top:-11px;border-radius:50%;
+    background:#FBF7EF;border:2px solid var(--moss);
+    box-shadow:0 4px 10px rgba(38,49,41,.22),0 0 0 5px rgba(251,247,239,.68);
+  }
+  #bloomRange::-moz-range-track{height:2px;border-radius:2px;background:rgba(38,49,41,.16)}
+  #bloomRange::-moz-range-progress{height:2px;border-radius:2px;background:var(--copper)}
+  #bloomRange::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#FBF7EF;border:2px solid var(--moss);box-shadow:0 4px 10px rgba(38,49,41,.22)}
+  .bloom-marks{display:flex;justify-content:space-between;margin-top:7px}
+  .bm{
+    background:none;border:0;padding:4px 2px;cursor:pointer;font-family:var(--serif);
+    font-size:11.5px;letter-spacing:.08em;color:var(--ink-soft);opacity:.66;transition:color .3s,opacity .3s;
+  }
+  .bm.on{color:var(--copper-deep);opacity:1}
+  .bloom-note{text-align:center;font-size:10px;letter-spacing:.08em;color:rgba(96,107,93,.72);margin-top:12px}
 
   /* ===== 盆中 collage ===== */
   .collage{display:grid;grid-template-columns:1.22fr 1fr;gap:10px;margin-top:25px;align-items:end}
@@ -227,14 +253,53 @@
   .use-body{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.2,.7,.2,1)}
   .use-body .inner{padding:0 0 20px 34px;font-size:12.5px;color:var(--ink-soft);line-height:2}
 
-  /* ===== 文化收束 ===== */
-  .culture{text-align:center;padding:96px 0}
-  .culture .big{
-    font-family:var(--serif);font-size:clamp(34px,11vw,46px);letter-spacing:.18em;
-    color:var(--ink);line-height:1.6;margin:22px 0 0;
+  /* ===== 文化收束：暗色花笺 ===== */
+  .culture{position:relative;isolation:isolate;text-align:center;padding:104px 0 112px}
+  .culture::before{
+    content:"";position:absolute;z-index:-2;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;pointer-events:none;
+    background:
+      linear-gradient(180deg,rgba(34,13,22,.90) 0%,rgba(42,16,26,.86) 46%,rgba(30,11,19,.94) 100%),
+      url("assets/flower2.jpg") center 44%/cover no-repeat;
+    background-color:#281019;
   }
-  .culture .big span{color:var(--copper)}
-  .culture .desc{font-size:12.5px;color:var(--ink-soft);line-height:2.1;max-width:440px;margin:20px auto 0;letter-spacing:.035em}
+  .culture::after{
+    content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+    background:radial-gradient(60% 44% at 50% 20%,rgba(190,95,116,.22),transparent 72%);
+  }
+  .culture .kicker{color:var(--copper-light);letter-spacing:.34em}
+  .culture-mark{
+    position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);z-index:-1;
+    font-family:var(--serif);font-weight:700;font-size:clamp(180px,56vw,300px);line-height:1;
+    color:rgba(216,178,122,.055);letter-spacing:0;pointer-events:none;user-select:none;
+  }
+  .culture .big{
+    font-family:var(--serif);font-size:clamp(34px,10.5vw,46px);letter-spacing:.16em;
+    color:#F8EFE3;line-height:1.62;margin:24px 0 0;text-shadow:0 2px 22px rgba(0,0,0,.32);
+  }
+  .culture .big em{font-style:normal;color:var(--copper-light)}
+  .culture .poem{
+    font-family:var(--serif);font-size:15px;line-height:2.15;letter-spacing:.12em;
+    color:rgba(248,239,227,.9);margin:24px auto 0;
+  }
+  .culture .poem span{color:var(--copper-light)}
+  .culture-words{display:flex;justify-content:center;gap:clamp(16px,5vw,34px);margin:30px auto 0}
+  .cw{display:flex;flex-direction:column;align-items:center;gap:9px;min-width:74px}
+  .cw b{
+    width:48px;height:48px;border-radius:50%;border:1px solid rgba(216,178,122,.58);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-weight:600;font-size:21px;color:var(--copper-light);
+    background:rgba(255,255,255,.035);letter-spacing:0;
+  }
+  .cw span{font-size:10px;letter-spacing:.14em;color:rgba(248,239,227,.68);white-space:nowrap}
+  .culture .desc{
+    font-size:12.5px;color:rgba(248,239,227,.74);line-height:2.15;max-width:410px;
+    margin:28px auto 0;letter-spacing:.05em;
+  }
+  .culture .closing{
+    font-family:var(--serif);font-size:14px;letter-spacing:.1em;color:rgba(248,239,227,.9);
+    margin-top:26px;padding-top:22px;position:relative;
+  }
+  .culture .closing::before{content:"";position:absolute;left:50%;top:0;width:42px;height:1px;margin-left:-21px;background:rgba(216,178,122,.55)}
 
   /* ===== 页脚 ===== */
   footer{padding:0 0 54px;text-align:center}
@@ -309,7 +374,7 @@
   <div class="hair"></div>
 
   <!-- ===== 二、形态热点 ===== -->
-  <section class="sec">
+  <section class="sec band band-blush">
     <div class="reveal">
       <div class="kicker">Anatomy · 形态</div>
       <h2>四个细节，<em>认出</em>一株红继木</h2>
@@ -333,7 +398,7 @@
   <div class="hair"></div>
 
   <!-- ===== 三、四种看法 ===== -->
-  <section class="sec">
+  <section class="sec band band-sand">
     <div class="reveal">
       <div class="kicker">Four Looks · 观看</div>
       <h2>先看花，还是先看叶？<br>一株红继木<em>四种看法</em></h2>
@@ -380,25 +445,43 @@
 
   <div class="hair"></div>
 
-  <!-- ===== 五、对比滑块 ===== -->
-  <section class="sec">
+  <!-- ===== 五、花信轴 ===== -->
+  <section class="sec band band-mist">
     <div class="reveal">
-      <div class="kicker">Zoom In · 拉近</div>
-      <h2>把镜头推近，<br>看“整株”怎样变成<em>“红绦”</em></h2>
-      <p class="lead">左右拖动中间的圆点，比较整株花境与花枝特写。</p>
+      <div class="kicker">Bloom Calendar · 花信</div>
+      <h2>花信一年，<br><em>两度</em>垂红</h2>
+      <p class="lead">拖动花信轴，从春末走到秋凉，看红绦怎样再一次垂满枝头。</p>
     </div>
 
-    <div class="compare reveal" id="compare" tabindex="0" role="slider" aria-label="拖动比较红继木整株与花枝特写" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-      <img class="base" src="assets/shrub.jpg" alt="红继木整株花境，暗紫红叶间开满玫红花朵" width="900" height="1125" loading="lazy" decoding="async">
-      <div class="top" id="cmpTop">
-        <img src="assets/flower2.jpg" alt="红继木花枝特写，紫红色带状花瓣成簇下垂" width="720" height="1024" loading="lazy" decoding="async">
+    <div class="bloom reveal" id="bloom">
+      <div class="bloom-medal">
+        <div class="bloom-ring"></div>
+        <div class="bloom-photo">
+          <img data-season="spring" class="on" src="assets/flower2.jpg" alt="春末红继木花枝，紫红色带状花瓣成簇下垂" width="720" height="1024" loading="lazy" decoding="async">
+          <img data-season="summer" src="assets/shrub.jpg" alt="盛夏红继木整株，暗紫红叶浓密" width="900" height="1125" loading="lazy" decoding="async">
+          <img data-season="autumn" src="assets/flower.jpg" alt="秋凉时红继木再度开花，紫红带状花瓣特写" width="800" height="800" loading="lazy" decoding="async">
+          <img data-season="winter" src="assets/shrub.jpg" alt="冬日红继木老叶仍带暗红" width="900" height="1125" loading="lazy" decoding="async">
+        </div>
+        <div class="bloom-tag" id="bloomTag">春末 · 初花</div>
       </div>
-      <div class="cd-label left"><b>整株</b><small>SHAPE</small></div>
-      <div class="cd-label right"><b>花枝</b><small>FRINGE</small></div>
-      <div class="divider" id="cmpDivider"><span class="knob">↔</span></div>
+
+      <div class="bloom-info">
+        <div class="bloom-season" id="bloomSeason">春 · 四月—五月</div>
+        <div class="bloom-title" id="bloomTitle">第一度花信 · 红绦垂锦</div>
+        <p class="bloom-desc" id="bloomDesc">春末夏初，3–8 朵小花簇生枝端，4 枚紫红带状花瓣垂成流苏；盛花时满树绯红，远看像一团团红丝球。</p>
+      </div>
+
+      <div class="bloom-control">
+        <input type="range" id="bloomRange" min="0" max="100" step="1" value="16" aria-label="拖动查看红继木一年花信">
+        <div class="bloom-marks" id="bloomMarks">
+          <button class="bm on" data-v="16">春末</button>
+          <button class="bm" data-v="42">盛夏</button>
+          <button class="bm" data-v="70">秋凉</button>
+          <button class="bm" data-v="92">冬日</button>
+        </div>
+      </div>
+      <div class="bloom-note">花期随气候与栽培条件略有变化 · 依据植物智、中国科学院华南植物园资料</div>
     </div>
-    <div class="compare-cap reveal" id="compareCap">一半是整株，一半是花枝。左右拖动看看。</div>
-    <div class="compare-hint reveal">按住拖动 · 或点击画面任意位置</div>
   </section>
 
   <div class="hair"></div>
@@ -422,7 +505,7 @@
   <div class="hair"></div>
 
   <!-- ===== 七、养护性子 ===== -->
-  <section class="sec">
+  <section class="sec band band-sage">
     <div class="reveal">
       <div class="kicker">How to Grow · 性子</div>
       <h2>它不娇气，<br>却把<em>颜色</em>长在光里</h2>
@@ -459,8 +542,16 @@
   <section class="culture">
     <div class="reveal">
       <div class="kicker">In Culture · 象征</div>
-      <div class="big">红火<span>与吉庆</span></div>
-      <p class="desc">红继木枝繁叶茂，花色红艳、叶色经年不褪，在园林里常被赋予红火、吉庆与兴旺的寓意；它耐修剪、易造型，也能被盘成苍劲古朴的桩景。春来红绦满枝，入秋叶色仍浓，是南方庭院里很耐看的一抹中国红。</p>
+      <div class="culture-mark" aria-hidden="true">紅</div>
+      <div class="big">一树紫叶，<br>半院<em>红绦</em></div>
+      <p class="poem">春来垂锦，秋又重开；<br>花谢了，叶还把颜色<span>留在枝头</span>。</p>
+      <div class="culture-words">
+        <div class="cw"><b>吉</b><span>红火 · 吉庆</span></div>
+        <div class="cw"><b>韧</b><span>耐剪 · 常新</span></div>
+        <div class="cw"><b>久</b><span>千日 · 不褪</span></div>
+      </div>
+      <p class="desc">在南方庭院里，红继木常被看作红火、吉庆与兴旺的象征。它不争一朝春色，耐得修剪，也经得住四季；春日满枝红绦，入秋叶色仍浓，是日子里很耐看的一抹中国红。</p>
+      <p class="closing">花有重开日，叶有千日红。</p>
     </div>
   </section>
 
@@ -574,7 +665,7 @@
     }
   }
   document.addEventListener('click', function(e){
-    if (e.target.closest('button, a, .compare')) return;
+    if (e.target.closest('button, a, .bloom')) return;
     burst(e.clientX, e.clientY);
     toast.textContent = lines[Math.floor(Math.random() * lines.length)];
     toast.classList.add('on');
@@ -700,44 +791,53 @@
     });
   });
 
-  /* ===== 对比滑块 ===== */
-  var cmp = document.getElementById('compare');
-  var cmpTop = document.getElementById('cmpTop');
-  var cmpDivider = document.getElementById('cmpDivider');
-  var cmpCap = document.getElementById('compareCap');
-  var cmpPos = 50;
-  var dragging = false;
-  function setCmp(p){
-    cmpPos = Math.min(94, Math.max(6, p));
-    cmpTop.style.clipPath = 'inset(0 0 0 ' + cmpPos + '%)';
-    cmpDivider.style.left = cmpPos + '%';
-    cmp.setAttribute('aria-valuenow', Math.round(cmpPos));
-    if (cmpPos < 34) cmpCap.textContent = '看得见整株：暗紫红叶间，玫红花朵一簇簇点亮。';
-    else if (cmpPos > 66) cmpCap.textContent = '镜头推近：紫红色带状花瓣成簇下垂，像一束束红丝带。';
-    else cmpCap.textContent = '一半是整株，一半是花枝。继续左右拖动看看。';
+  /* ===== 花信轴 ===== */
+  var bloomData = [
+    {max:30, tag:'春末 · 初花', season:'春 · 四月—五月', title:'第一度花信 · 红绦垂锦', desc:'春末夏初，3–8 朵小花簇生枝端，4 枚紫红带状花瓣垂成流苏；盛花时满树绯红，远看像一团团红丝球。', img:'spring'},
+    {max:55, tag:'盛夏 · 叶浓', season:'夏 · 六月—八月', title:'花事暂歇 · 叶色转沉', desc:'花谢后，暗紫红的革质叶接住了颜色；光照越足，叶色越浓，阴处则容易转绿。', img:'summer'},
+    {max:82, tag:'秋凉 · 再开', season:'秋 · 九月—十一月', title:'第二度花信 · 秋凉再开', desc:'秋凉时红继木再度开花；中国科学院华南植物园资料称，一年可有 3–4 次花期，具体随气候与养护而变。', img:'autumn'},
+    {max:100, tag:'冬日 · 叶红', season:'冬 · 十二月至翌年三月', title:'花谢叶在 · 千日不褪', desc:'越冬老叶仍带暗红，所以有“花无百日红，叶可千日艳”之说；冬日里，它把红留在叶脉里。', img:'winter'}
+  ];
+  var bloomRange = document.getElementById('bloomRange');
+  var bloomTag = document.getElementById('bloomTag');
+  var bloomSeason = document.getElementById('bloomSeason');
+  var bloomTitle = document.getElementById('bloomTitle');
+  var bloomDesc = document.getElementById('bloomDesc');
+  var bloomImgs = document.querySelectorAll('.bloom-photo img');
+  var bloomMarks = document.querySelectorAll('.bm');
+  var bloomActive = -1;
+  function setBloom(v, syncInput){
+    v = Math.max(0, Math.min(100, +v));
+    if (syncInput) bloomRange.value = v;
+    bloomRange.style.setProperty('--p', v + '%');
+    var idx = v <= 30 ? 0 : v <= 55 ? 1 : v <= 82 ? 2 : 3;
+    if (idx === bloomActive) return;
+    bloomActive = idx;
+    var d = bloomData[idx];
+    bloomImgs.forEach(function(im){ im.classList.toggle('on', im.dataset.season === d.img); });
+    bloomMarks.forEach(function(m, i){ m.classList.toggle('on', i === idx); });
+    bloomTag.textContent = d.tag;
+    bloomSeason.textContent = d.season;
+    bloomTitle.textContent = d.title;
+    bloomDesc.textContent = d.desc;
+    [bloomTag, bloomSeason, bloomTitle, bloomDesc].forEach(function(el){
+      el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
+    });
   }
-  function cmpFromEvent(e){
-    var r = cmp.getBoundingClientRect();
-    setCmp((e.clientX - r.left) / r.width * 100);
-  }
-  cmp.addEventListener('pointerdown', function(e){
-    dragging = true;
-    cmp.setPointerCapture && cmp.setPointerCapture(e.pointerId);
-    cmpFromEvent(e);
+  bloomRange.addEventListener('input', function(){ setBloom(bloomRange.value); });
+  bloomRange.addEventListener('change', function(){
+    var v = +bloomRange.value;
+    var snaps = [16, 42, 70, 92];
+    var nearest = snaps.reduce(function(a, b){ return Math.abs(b - v) < Math.abs(a - v) ? b : a; }, snaps[0]);
+    setBloom(nearest, true);
   });
-  cmp.addEventListener('pointermove', function(e){
-    if (!dragging) return;
-    cmpFromEvent(e);
+  bloomMarks.forEach(function(m){
+    m.addEventListener('click', function(e){
+      e.stopPropagation();
+      setBloom(m.dataset.v, true);
+    });
   });
-  function endDrag(){ dragging = false; }
-  cmp.addEventListener('pointerup', endDrag);
-  cmp.addEventListener('pointercancel', endDrag);
-  cmp.addEventListener('lostpointercapture', endDrag);
-  cmp.addEventListener('keydown', function(e){
-    if (e.key === 'ArrowLeft'){ setCmp(cmpPos - 4); e.preventDefault(); }
-    if (e.key === 'ArrowRight'){ setCmp(cmpPos + 4); e.preventDefault(); }
-  });
-  setCmp(50);
+  setBloom(16, true);
 
   /* ===== 手风琴 ===== */
   var useEl = document.getElementById('use');
