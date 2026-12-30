@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#DCE6EC">
+<meta name="description" content="罗汉松 Podocarpus macrophyllus：罗汉松科罗汉松属常绿乔木，雌雄异株；种子与红色肉质种托合如披袈裟的罗汉。青针筛月，朱实含禅。">
+<title>罗汉松 · 禅意之树 | 青针筛月，朱实含禅</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="preconnect" href="https://luofxi.github.io" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --bg:#DCE6EC;
+    --ink:#1B2E2B;
+    --ink-soft:#4F6761;
+    --pine:#214238;
+    --pine-deep:#132A25;
+    --moss:#5C7A6A;
+    --cinnabar:#A84433;
+    --cinnabar-deep:#842F25;
+    --gold:#AB8750;
+    --moon:#F4EFDF;
+    --paper:rgba(247,243,232,.55);
+    --paper-line:rgba(27,46,43,.14);
+    --line:rgba(27,46,43,.16);
+    --serif:'Noto Serif SC','Songti SC','STSong','SimSun',serif;
+    --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{background:var(--bg);scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);color:var(--ink);line-height:1.8;letter-spacing:.02em;
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(820px 640px at 86% 7%, rgba(248,243,229,.78), transparent 62%),
+      radial-gradient(760px 620px at 4% 34%, rgba(33,66,56,.11), transparent 66%),
+      radial-gradient(820px 680px at 92% 88%, rgba(168,68,51,.09), transparent 66%);
+    background-attachment:scroll;
+    overflow-x:hidden;min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  #progress{position:fixed;left:0;top:0;width:100%;height:2px;z-index:30;background:rgba(27,46,43,.07)}
+  #progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--moss),var(--pine-deep));transition:width .12s linear}
+  main{position:relative;z-index:2}
+  .wrap{width:88%;max-width:640px;margin:0 auto}
+  .sec{padding:72px 0;position:relative}
+  .kicker{font-family:var(--sans);font-size:9px;letter-spacing:.24em;color:var(--cinnabar-deep);text-transform:uppercase;display:flex;align-items:center;gap:9px}
+  .kicker::before{content:"";width:16px;height:1px;background:var(--cinnabar);opacity:.65;flex:0 0 auto}
+  h2{font-family:var(--serif);font-weight:600;font-size:clamp(25px,7.2vw,32px);line-height:1.55;letter-spacing:.055em;color:var(--ink);margin-top:14px}
+  h2 em{font-style:normal;color:var(--cinnabar-deep)}
+  .lead{font-size:13px;line-height:2.05;letter-spacing:.035em;color:var(--ink-soft);margin-top:14px;text-align:justify}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .swap{animation:swapIn .45s ease}
+  @keyframes swapIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  @keyframes haloPulse{0%,100%{transform:scale(1);opacity:.65}50%{transform:scale(1.07);opacity:1}}
+
+  /* ===== HERO：一轮月 + 横排大字 ===== */
+  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;padding:82px 0 30px;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;left:-130px;top:12%;width:360px;height:360px;border-radius:50%;
+    border:1px solid rgba(27,46,43,.06);pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-150px;bottom:7%;width:330px;height:330px;border-radius:50%;
+    border:1px dashed rgba(171,135,80,.2);pointer-events:none;
+  }
+  .hero-wrap{display:flex;flex-direction:column;min-height:calc(100svh - 112px);position:relative;z-index:1}
+  .hero-top{display:flex;justify-content:space-between;align-items:center;gap:12px;opacity:0;animation:rise 1s .15s forwards}
+  .hero-top .kicker{white-space:nowrap}
+  .hero-top .en{font-family:var(--sans);font-size:8px;letter-spacing:.2em;color:var(--ink-soft);opacity:.66;white-space:nowrap}
+  .hero-stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px 0 34px}
+  .moon{
+    position:relative;width:clamp(206px,56vw,262px);aspect-ratio:1;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;z-index:1;
+    margin-bottom:-78px;padding:0;opacity:0;animation:rise 1.1s .28s forwards;
+  }
+  .moon-disc{
+    position:absolute;inset:0;border-radius:50%;
+    background:radial-gradient(circle at 36% 30%, #FDFAEF 0%, #F3ECD9 42%, rgba(243,236,217,.58) 69%, rgba(243,236,217,.06) 100%);
+    box-shadow:0 0 0 1px rgba(171,135,80,.24), 0 24px 58px rgba(31,58,50,.13), inset -20px -24px 40px rgba(164,146,106,.16);
+    transition:box-shadow .6s ease, background .6s ease, transform .6s cubic-bezier(.2,.7,.2,1);
+  }
+  .moon.warm .moon-disc{
+    background:radial-gradient(circle at 38% 32%, #FFF9E8 0%, #F6E9CC 44%, rgba(240,222,191,.55) 70%, rgba(240,222,191,.05) 100%);
+    box-shadow:0 0 0 1px rgba(168,68,51,.28), 0 26px 64px rgba(168,68,51,.15), inset -20px -24px 40px rgba(168,68,51,.1);
+  }
+  .moon-halo{
+    position:absolute;inset:-20px;border-radius:50%;border:1px dashed rgba(171,135,80,.42);
+    animation:haloPulse 4.6s ease-in-out infinite;pointer-events:none;
+  }
+  .moon-seed{
+    position:absolute;right:18%;top:21%;width:13px;height:13px;border-radius:50%;z-index:2;
+    background:radial-gradient(circle at 35% 30%, #D77C65, #A84433 65%, #7E2B23);
+    box-shadow:0 0 0 5px rgba(168,68,51,.09);transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s ease;
+  }
+  .moon.warm .moon-seed{transform:scale(1.22);box-shadow:0 0 0 9px rgba(168,68,51,.08)}
+  .moon:focus-visible{outline:2px solid var(--cinnabar);outline-offset:10px;border-radius:50%}
+  .hero-copy{position:relative;z-index:2;text-align:center;width:100%;opacity:0;animation:rise 1.1s .42s forwards}
+  .hero-eyebrow{font-family:var(--serif);font-size:10px;letter-spacing:.32em;color:var(--cinnabar-deep);margin-bottom:6px;text-indent:.32em}
+  .hero-title{
+    display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,1.8vw,12px);
+    font-family:var(--serif);font-weight:700;font-size:clamp(62px,17.4vw,86px);line-height:1.06;
+    color:var(--pine-deep);letter-spacing:0;
+  }
+  .hero-title span{display:block;text-shadow:0 1px 0 rgba(253,250,239,.45)}
+  .hero-title span:nth-child(2){color:var(--pine);position:relative}
+  .hero-title span:nth-child(2)::after{
+    content:"";position:absolute;left:50%;bottom:-10px;width:6px;height:6px;border-radius:50%;
+    background:var(--cinnabar);transform:translateX(-50%);box-shadow:0 0 0 4px rgba(168,68,51,.09);
+  }
+  .hero-sub{
+    font-family:var(--serif);font-size:clamp(11.5px,3.3vw,13.5px);letter-spacing:.34em;color:var(--pine);
+    margin-top:22px;text-indent:.34em;
+  }
+  .hero-sub i{font-style:normal;color:var(--cinnabar);margin:0 .3em}
+  .hero-line{
+    font-family:var(--serif);font-size:13px;line-height:2;letter-spacing:.08em;color:var(--ink-soft);
+    margin:20px auto 0;max-width:330px;min-height:3.9em;padding:0 4px;
+  }
+  .hero-foot{display:flex;flex-direction:column;gap:8px;align-items:center;padding-top:6px;opacity:0;animation:rise 1s .85s forwards}
+  .hero-hint{
+    display:inline-flex;align-items:center;gap:9px;font-size:9.5px;letter-spacing:.16em;color:var(--pine);
+    border:1px solid rgba(33,66,56,.24);border-radius:999px;padding:6px 14px;background:rgba(247,243,232,.34);
+  }
+  .pulse-dot{width:6px;height:6px;border-radius:50%;background:var(--cinnabar);box-shadow:0 0 0 0 rgba(168,68,51,.35);animation:dotPulse 2.4s ease-out infinite}
+  @keyframes dotPulse{0%{box-shadow:0 0 0 0 rgba(168,68,51,.35)}70%{box-shadow:0 0 0 8px rgba(168,68,51,0)}100%{box-shadow:0 0 0 0 rgba(168,68,51,0)}}
+  .hero-meta{font-size:8.5px;letter-spacing:.14em;color:var(--ink-soft);opacity:.76;text-align:center;padding:0 8px}
+
+  /* ===== 名物小志 ===== */
+  .namecard{padding:26px 0 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;margin-top:24px;overflow:hidden}
+  .namecard::before{
+    content:"罗汉";position:absolute;right:-4px;top:6px;font-family:var(--serif);font-weight:900;
+    font-size:82px;line-height:1;letter-spacing:.02em;color:rgba(33,66,56,.055);pointer-events:none;
+  }
+  .namecard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative;z-index:1}
+  .name-h{font-family:var(--serif);font-weight:700;font-size:clamp(31px,8.8vw,42px);letter-spacing:.12em;line-height:1.2;color:var(--pine-deep)}
+  .latin{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:11px;letter-spacing:.015em;color:var(--ink-soft);margin-top:4px;line-height:1.6}
+  .latin span{font-style:normal;font-size:9.5px;opacity:.78}
+  .stamp{
+    flex:0 0 auto;border:1px solid rgba(168,68,51,.58);color:var(--cinnabar-deep);font-family:var(--serif);
+    font-size:10px;line-height:1.4;letter-spacing:.1em;padding:6px 7px;text-align:center;transform:rotate(2deg);
+    border-radius:2px;background:rgba(168,68,51,.04);margin-top:2px;
+  }
+  .namecard-lead{font-size:13px;line-height:2.08;letter-spacing:.025em;color:var(--ink);margin-top:16px;text-align:justify;position:relative;z-index:1}
+  .taxa{display:flex;flex-wrap:wrap;gap:7px 10px;margin-top:14px;position:relative;z-index:1}
+  .taxa span{font-size:9.2px;letter-spacing:.07em;color:var(--ink-soft);border-bottom:1px dotted rgba(27,46,43,.32);padding-bottom:2px}
+  .not-pine{
+    display:flex;gap:12px;align-items:flex-start;margin-top:22px;
+    padding:13px 14px;border-left:2px solid var(--gold);background:rgba(247,243,232,.4);
+  }
+  .not-pine-mark{font-family:Georgia,serif;font-size:24px;line-height:1.2;color:var(--cinnabar);flex:0 0 auto}
+  .not-pine p{font-size:11.5px;line-height:1.95;color:var(--ink-soft);text-align:justify}
+  .not-pine b{color:var(--pine-deep);font-weight:500}
+  .field-notes{margin-top:26px;padding-left:18px;position:relative}
+  .field-notes::before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:1px;background:linear-gradient(180deg,var(--cinnabar),rgba(168,68,51,.1))}
+  .field-notes p{font-size:12px;line-height:2;color:var(--ink-soft);text-align:justify;padding-left:4px}
+  .field-notes p+p{margin-top:12px}
+  .field-notes b{font-family:var(--serif);font-weight:700;color:var(--cinnabar-deep);font-size:14px;margin-right:8px;display:inline-block;vertical-align:-1px}
+
+  /* ===== 青针 ===== */
+  .needle-grid{display:grid;grid-template-columns:45% 1fr;gap:16px;align-items:center;margin-top:24px}
+  .needle-fig{position:relative}
+  .needle-fig img{width:100%;height:auto;aspect-ratio:8/9;object-fit:cover;border-radius:6px 6px 46px 6px;box-shadow:0 16px 34px rgba(31,58,50,.14)}
+  .needle-fig::after{content:"";position:absolute;left:-7px;top:-7px;width:44px;height:44px;border-left:1px solid rgba(168,68,51,.5);border-top:1px solid rgba(168,68,51,.5);border-radius:3px 0 0 0;pointer-events:none}
+  .needle-fig figcaption{font-size:8.5px;letter-spacing:.12em;color:var(--ink-soft);margin-top:8px;padding-left:2px}
+  .needle-copy .leaf-mark{font-family:var(--serif);font-size:26px;line-height:1;color:var(--cinnabar);display:flex;align-items:center;gap:9px;margin-bottom:9px}
+  .needle-copy .leaf-mark::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(168,68,51,.45),transparent)}
+  .needle-copy p{font-size:11.5px;line-height:1.96;color:var(--ink-soft);text-align:justify}
+  .needle-copy p+p{margin-top:9px}
+  .needle-copy b{color:var(--pine-deep);font-weight:500}
+  .needle-copy .side-note{
+    font-family:var(--serif);font-size:11px;line-height:1.9;color:var(--pine);
+    border-left:2px solid var(--gold);padding-left:10px;margin-top:12px;text-align:left;
+  }
+
+  /* ===== 披衣：种子与种托 ===== */
+  .robe-stage{display:grid;grid-template-columns:44% 1fr;gap:14px;align-items:stretch;margin-top:24px}
+  .robe-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px;box-shadow:0 16px 34px rgba(31,58,50,.13)}
+  .robe-photo figcaption{font-family:var(--serif);font-size:9.5px;letter-spacing:.12em;color:var(--ink-soft);margin-top:8px;text-align:center}
+  .robe-demo{
+    position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:rgba(247,243,232,.48);border:1px solid var(--paper-line);border-radius:14px;
+    padding:14px 8px 13px;overflow:hidden;min-height:250px;
+  }
+  .robe-demo::before{content:"";position:absolute;left:-26px;top:-26px;width:78px;height:78px;border-radius:50%;border:1px solid rgba(171,135,80,.22)}
+  .monk-scene{position:relative;width:126px;height:152px;margin:0 auto 4px;flex:0 0 auto}
+  .monk-leaf{position:absolute;width:42px;height:13px;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#2E5546,#628471);z-index:0;opacity:.9}
+  .monk-leaf.l1{left:-2px;bottom:20px;transform:rotate(-34deg)}
+  .monk-leaf.l2{right:-2px;bottom:20px;transform:rotate(34deg) scaleX(-1)}
+  .monk-stem{position:absolute;left:50%;bottom:2px;width:2px;height:30px;transform:translateX(-50%);background:linear-gradient(#7C5B3B,#B9C1AC);z-index:1;border-radius:2px}
+  .monk-robe{
+    position:absolute;left:50%;top:53px;width:68px;height:67px;z-index:2;transform-origin:top center;
+    transform:translateX(-50%) translateY(14px) scale(.74);opacity:0;
+    background:
+      repeating-linear-gradient(102deg, transparent 0 11px, rgba(255,226,196,.18) 11px 12px, transparent 12px 22px),
+      linear-gradient(180deg,#C65D45 0%,#A84433 45%,#7C2A23 100%);
+    clip-path:polygon(27% 0,73% 0,100% 86%,92% 100%,8% 100%,0 86%);
+    transition:opacity .5s ease, transform .65s cubic-bezier(.2,.8,.2,1);
+    filter:drop-shadow(0 5px 7px rgba(90,28,24,.22));
+  }
+  .monk-robe::before,.monk-robe::after{content:"";position:absolute;top:8px;width:1px;height:48px;background:rgba(255,224,192,.32);transform-origin:top center}
+  .monk-robe::before{left:37%;transform:rotate(5deg)}
+  .monk-robe::after{left:63%;transform:rotate(-5deg)}
+  .monk-head{
+    position:absolute;left:50%;top:76px;width:42px;height:42px;border-radius:50%;transform:translateX(-50%);
+    background:radial-gradient(circle at 34% 28%, #9EAD99 0%, #6B806F 42%, #364B42 100%);
+    box-shadow:inset -5px -6px 9px rgba(16,34,28,.38), 0 3px 6px rgba(20,40,34,.22);
+    z-index:3;transition:top .55s cubic-bezier(.2,.8,.2,1);
+  }
+  .monk-head::before{
+    content:"";position:absolute;left:50%;top:-6px;width:8px;height:8px;border-radius:50% 50% 50% 0;
+    background:#738978;transform:translateX(-50%) rotate(-45deg);
+  }
+  .monk-scene.robed .monk-robe{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+  .monk-scene.robed .monk-head{top:14px}
+  .monk-legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:2px 0 10px}
+  .monk-legend span{display:inline-flex;align-items:center;gap:6px;font-size:9px;letter-spacing:.06em;color:var(--ink-soft)}
+  .monk-legend i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 auto}
+  .monk-legend .dot-head{background:radial-gradient(circle at 35% 30%, #9EAD99, #4B6255);box-shadow:0 0 0 2px rgba(75,98,85,.14)}
+  .monk-legend .dot-robe{background:radial-gradient(circle at 35% 30%, #D77C65, #A84433);box-shadow:0 0 0 2px rgba(168,68,51,.12)}
+  .robe-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 14px;border-radius:999px;
+    background:var(--pine);color:#F7F3E7;font-size:10.5px;letter-spacing:.1em;line-height:1.4;
+    box-shadow:0 8px 18px rgba(23,48,40,.18);transition:background .4s ease, transform .2s ease, box-shadow .4s ease;
+  }
+  .robe-btn:active{transform:scale(.97)}
+  .robe-btn.on{background:var(--cinnabar-deep);box-shadow:0 8px 18px rgba(132,47,37,.2)}
+  .robe-btn .btn-dot{width:7px;height:7px;border-radius:50%;background:#E5B07C;flex:0 0 auto;transition:background .4s ease}
+  .robe-btn.on .btn-dot{background:#F5E9D2}
+  .robe-hint{font-size:10px;line-height:1.7;letter-spacing:.04em;color:var(--ink-soft);text-align:center;margin-top:8px;min-height:2.8em;padding:0 5px}
+  .robe-note{
+    margin-top:16px;padding:11px 14px;border-left:2px solid var(--gold);background:rgba(247,243,232,.34);
+    font-size:11.5px;line-height:1.95;color:var(--ink-soft);text-align:justify;
+  }
+
+  /* ===== 雌雄异株 ===== */
+  .dio-tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+  .dio-card{text-align:left;padding:0;transition:opacity .4s ease, transform .4s ease;opacity:.58}
+  .dio-card.active{opacity:1}
+  .dio-card figure{position:relative;overflow:hidden;border-radius:10px;margin:0}
+  .dio-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1), filter .4s ease;filter:saturate(.8)}
+  .dio-card.active img{transform:scale(1.025);filter:saturate(1)}
+  .dio-card.active figure::after{content:"";position:absolute;inset:0;border:1.5px solid rgba(171,135,80,.8);border-radius:10px;pointer-events:none}
+  .dio-tag{
+    display:flex;align-items:center;gap:6px;margin-top:9px;font-family:var(--serif);font-size:12.5px;
+    letter-spacing:.08em;color:var(--ink-soft);transition:color .3s ease;
+  }
+  .dio-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:rgba(27,46,43,.24);flex:0 0 auto;transition:background .3s ease, box-shadow .3s ease}
+  .dio-card.active .dio-tag{color:var(--pine-deep);font-weight:700}
+  .dio-card.active .dio-tag::before{background:var(--cinnabar);box-shadow:0 0 0 4px rgba(168,68,51,.1)}
+  .dio-panel{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+  .dio-title{font-family:var(--serif);font-size:15px;letter-spacing:.06em;color:var(--pine-deep);margin-bottom:5px}
+  .dio-text{font-size:12.5px;line-height:2.02;color:var(--ink-soft);text-align:justify}
+  .dio-meta{font-size:9.5px;letter-spacing:.1em;color:var(--cinnabar-deep);margin-top:9px}
+
+  /* ===== 养护圆盘 ===== */
+  .dial-wrap{margin-top:26px}
+  .care-dial{
+    position:relative;width:206px;height:206px;border-radius:50%;margin:16px auto 4px;
+    background:radial-gradient(circle at 40% 32%, rgba(247,243,232,.74), rgba(247,243,232,.15) 72%);
+    border:1px solid rgba(27,46,43,.12);
+  }
+  .dial-ring{position:absolute;inset:26px;border-radius:50%;border:1px dashed rgba(171,135,80,.45);pointer-events:none}
+  .dial-center{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:rgba(220,230,236,.7);border:1px solid rgba(27,46,43,.1);
+  }
+  .dial-center span{font-family:var(--serif);font-size:34px;line-height:1.05;font-weight:600;color:var(--pine-deep)}
+  .dial-center i{font-style:normal;font-size:7px;letter-spacing:.2em;color:var(--gold);margin-top:3px}
+  .dial-btn{
+    position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);
+    width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:rgba(247,243,232,.86);border:1px solid rgba(33,66,56,.35);color:var(--pine-deep);
+    font-family:var(--serif);font-size:17px;font-weight:600;line-height:1;z-index:2;
+    transition:background .35s ease, color .35s ease, box-shadow .35s ease, border-color .35s ease, transform .25s ease;
+  }
+  .dial-btn:hover{border-color:var(--pine)}
+  .dial-btn.on{background:var(--pine-deep);color:#F7F3E7;border-color:var(--pine-deep);box-shadow:0 0 0 5px rgba(168,68,51,.14), 0 8px 18px rgba(23,48,40,.2)}
+  .dial-btn:active{transform:translate(-50%,-50%) scale(.95)}
+  .care-panel{margin:20px auto 0;max-width:430px;text-align:center;border-top:1px solid var(--line);padding-top:16px}
+  .care-title{font-family:var(--serif);font-size:15.5px;letter-spacing:.06em;color:var(--pine-deep);margin-bottom:7px}
+  .care-body{font-size:12.5px;line-height:2;color:var(--ink);text-align:center}
+  .care-tip{font-size:9.8px;line-height:1.85;color:var(--ink-soft);margin-top:10px;letter-spacing:.03em;text-align:center}
+
+  /* ===== 结尾：月窗清影 ===== */
+  .moon-scene{display:grid;grid-template-columns:1fr .5fr;align-items:center;gap:4px;margin:26px 0 30px}
+  .moon-frame{
+    position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;
+    background:radial-gradient(circle at 36% 30%, #FCF8EA 0%, #F0E8D2 55%, #E5DCC1 100%);
+    box-shadow:inset 0 0 0 1px rgba(171,135,80,.28), 0 22px 48px rgba(31,58,50,.13);
+  }
+  .moon-frame::before{content:"";position:absolute;inset:9px;border-radius:50%;border:1px dashed rgba(171,135,80,.5);z-index:3;pointer-events:none}
+  .moon-tree{
+    position:absolute;left:50%;top:50%;width:88%;height:88%;object-fit:contain;
+    transform:translate(-50%,-50%);mix-blend-mode:multiply;filter:contrast(1.03) saturate(.82);z-index:2;
+  }
+  .coda-side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;min-width:0}
+  .coda-poem{font-family:var(--serif);font-weight:600;font-size:clamp(11px,3vw,13.5px);line-height:1.75;letter-spacing:.08em;color:var(--pine-deep);text-align:center;white-space:nowrap}
+  .coda-poem span{display:block}
+  .coda-poem i{display:block;width:5px;height:5px;border-radius:50%;background:var(--cinnabar);margin:7px auto;opacity:.8}
+  .coda-seal{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    width:40px;height:40px;border:1.5px solid rgba(168,68,51,.72);border-radius:2px;
+    color:var(--cinnabar-deep);font-family:var(--serif);font-size:10.5px;line-height:1.2;letter-spacing:.08em;
+    transform:rotate(2deg);background:rgba(168,68,51,.035);
+  }
+  .coda-copy h2{margin-top:0;margin-bottom:16px}
+  .coda-copy p{font-size:12.5px;line-height:2.08;color:var(--ink-soft);text-align:justify}
+  .coda-copy p+p{margin-top:11px}
+  .coda-copy .coda-line{
+    font-family:var(--serif);font-size:clamp(14.5px,4.1vw,18px);line-height:1.9;letter-spacing:.12em;
+    color:var(--pine-deep);text-align:center;margin:26px 0 18px;padding:15px 0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .coda-copy .coda-end{
+    font-family:var(--serif);font-size:12.5px;line-height:2.15;letter-spacing:.11em;color:var(--pine);
+    text-align:center;margin-top:0;
+  }
+
+  /* ===== FOOTER ===== */
+  footer{position:relative;z-index:2;padding:34px 0 46px;border-top:1px solid var(--line);margin-top:8px}
+  .dots{display:flex;justify-content:center;gap:9px;margin-bottom:18px}
+  .dots i{width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.55}
+  .fl{font-size:9px;line-height:2.05;letter-spacing:.05em;color:var(--ink-soft);text-align:center;word-break:break-word}
+  .fl a{border-bottom:1px dotted rgba(79,103,97,.45);text-decoration:none}
+  .fl a:active{color:var(--cinnabar-deep)}
+
+  /* ===== toast ===== */
+  #toast{
+    position:fixed;left:50%;bottom:30px;transform:translate(-50%,14px);z-index:50;
+    background:rgba(19,42,37,.92);color:#F7F3E7;font-size:10.5px;letter-spacing:.08em;
+    padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;
+    transition:opacity .3s ease, transform .3s ease;max-width:84%;text-align:center;white-space:nowrap;
+  }
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1!important;transform:none!important;transition:none!important}
+    .moon,.hero-copy,.hero-top,.hero-foot{opacity:1!important;animation:none!important}
+    .moon-halo,.pulse-dot{animation:none!important}
+    html{scroll-behavior:auto}
+  }
+  @media (max-width:360px){
+    .hero-title{font-size:58px}
+    .robe-stage{grid-template-columns:42% 1fr;gap:10px}
+    .needle-grid{grid-template-columns:43% 1fr;gap:12px}
+    .monk-scene{transform:scale(.92)}
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"><i></i></div>
+
+<main>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero" id="top">
+    <div class="wrap hero-wrap">
+      <div class="hero-top">
+        <span class="kicker">罗汉松 · 禅意之树</span>
+        <span class="en">PODOCARPUS MACROPHYLLUS</span>
+      </div>
+
+      <div class="hero-stage">
+        <button class="moon" id="moon" type="button" aria-label="轻触月轮，换一句罗汉松偈语" aria-pressed="false">
+          <span class="moon-halo" aria-hidden="true"></span>
+          <span class="moon-disc" aria-hidden="true"></span>
+          <span class="moon-seed" aria-hidden="true"></span>
+        </button>
+
+        <div class="hero-copy">
+          <p class="hero-eyebrow">罗汉披衣 · 青针承月</p>
+          <h1 class="hero-title" aria-label="罗汉松"><span>罗</span><span>汉</span><span>松</span></h1>
+          <p class="hero-sub">青针筛月<i>·</i>朱实含禅</p>
+          <p class="hero-line" id="heroLine" aria-live="polite">青针筛月，朱实含禅，一树清影自闲。</p>
+        </div>
+      </div>
+
+      <div class="hero-foot">
+        <p class="hero-hint"><span class="pulse-dot" aria-hidden="true"></span>轻触月轮 · 换一句偈语</p>
+        <p class="hero-meta">常绿乔木 · 雌雄异株 · 庭园里的慢生树</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== 名物小志 ===== -->
+  <section class="sec intro" id="name">
+    <div class="wrap">
+      <p class="kicker reveal">A Tree Named Monk</p>
+      <h2 class="reveal">把种子，坐成一尊<em>罗汉</em></h2>
+      <p class="lead reveal">罗汉松的名字不是凭空取的。种子圆润如头，种托肥厚如衣；红紫相叠，远远看去，像一尊披着袈裟、静坐树梢的罗汉。</p>
+
+      <div class="namecard reveal">
+        <div class="namecard-top">
+          <div>
+            <p class="name-h">罗汉松</p>
+            <p class="latin">Podocarpus macrophyllus <span>(Thunb.) Sweet</span></p>
+          </div>
+          <div class="stamp">常绿<br>乔木</div>
+        </div>
+        <p class="namecard-lead">常绿乔木，树皮灰褐色，枝叶稠密；叶条状披针形，螺旋状排列。雌雄异株，种子卵圆形，熟时紫黑、被白粉；下托肥厚肉质的种托，红色或紫红色。</p>
+        <div class="taxa">
+          <span>罗汉松科 Podocarpaceae</span>
+          <span>罗汉松属 Podocarpus</span>
+          <span>别名 罗汉杉 · 土杉</span>
+        </div>
+      </div>
+
+      <div class="not-pine reveal">
+        <span class="not-pine-mark" aria-hidden="true">≠</span>
+        <p><b>名字里有“松”，其实不是松。</b>它的叶是扁平的条状披针形，并不是针状松针；在分类上，它也不属于松科，而是自成一科——罗汉松科。</p>
+      </div>
+
+      <div class="field-notes reveal">
+        <p><b>叶</b>条状披针形，微弯，长 7–12 厘米；螺旋状着生，革质，叶面深绿有光泽，叶背带灰白色或灰绿色，中脉明显隆起。</p>
+        <p><b>花</b>雌雄异株。雄球花黄绿色、穗状，常 3–5 个簇生叶腋；雌球花单生叶腋，形似虔诚作揖的小罗汉。</p>
+        <p><b>种</b>种子卵圆形，径约 1 厘米，熟时紫黑色、有白粉；种托肉质圆柱形，红色或紫红色，通常长于种子。</p>
+        <p><b>姿</b>树皮灰褐，浅纵裂成薄片状脱落；枝开展而密，生长缓慢、寿命长，耐修剪，是庭园与盆景里的常见老树。</p>
+        <p><b>护</b>2021 年版《国家重点保护野生植物名录》将罗汉松属列为国家二级重点保护野生植物；野生成年大树已极少，我们看见的多是栽培树。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 青针 ===== -->
+  <section class="sec needle-sec" id="leaves">
+    <div class="wrap">
+      <p class="kicker reveal">Leaves</p>
+      <h2 class="reveal">青针筛月，<em>先把光留住</em></h2>
+      <div class="needle-grid reveal">
+        <figure class="needle-fig">
+          <img src="assets/needles.jpg" alt="罗汉松枝端螺旋状排列的条状披针形叶片与嫩梢" width="640" height="720" decoding="async">
+          <figcaption>新叶与嫩梢 · 条状披针形</figcaption>
+        </figure>
+        <div class="needle-copy">
+          <p class="leaf-mark">叶</p>
+          <p>罗汉松的叶，是扁平的<b>条状披针形</b>，微弯，长 7–12 厘米；螺旋状着生在枝上，到了枝端，便簇成一把把小扇。</p>
+          <p>叶面深绿，带着一层革质的光泽；中脉显著隆起，叶背则偏灰白或灰绿。</p>
+          <p class="side-note">风来时，满树细叶相互摩挲，声音很轻——像筛过一层月光。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 披衣：种子与种托 ===== -->
+  <section class="sec robe-sec" id="robe">
+    <div class="wrap">
+      <p class="kicker reveal">Seed &amp; Receptacle</p>
+      <h2 class="reveal">种子打坐，<em>种托为衣</em></h2>
+      <p class="lead reveal">罗汉松是裸子植物，树上结的并不是真正的果实。上面圆的是种子，下面肥厚的是种托；一上一下，恰好坐成一尊披着袈裟的罗汉。</p>
+
+      <div class="robe-stage reveal">
+        <figure class="robe-photo">
+          <img src="assets/seeds.jpg" alt="罗汉松种子与红色肉质种托特写，圆绿种子立在红色种托上" width="640" height="800" decoding="async">
+          <figcaption>种子如头，种托如衣</figcaption>
+        </figure>
+
+        <div class="robe-demo">
+          <div class="monk-scene" id="monkScene" aria-hidden="true">
+            <span class="monk-leaf l1"></span>
+            <span class="monk-leaf l2"></span>
+            <span class="monk-stem"></span>
+            <span class="monk-robe"></span>
+            <span class="monk-head"></span>
+          </div>
+          <div class="monk-legend" aria-hidden="true">
+            <span><i class="dot-head"></i>种子 · 头</span>
+            <span><i class="dot-robe"></i>种托 · 袈裟</span>
+          </div>
+          <button class="robe-btn" id="robeBtn" type="button" aria-pressed="false">
+            <span class="btn-dot" aria-hidden="true"></span>
+            <span id="robeBtnText">替它披上袈裟</span>
+          </button>
+          <p class="robe-hint" id="robeHint">上面是种子，下面是种托</p>
+        </div>
+      </div>
+
+      <div class="robe-note reveal">
+        <p>成熟时，种托由绿转黄，再变红至紫红，肉质肥厚，常常比种子更长；种子则紫黑，表面轻敷一层白粉。一红一紫，恰是“朱实含禅”的画面。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 雌雄异株 ===== -->
+  <section class="sec dio-sec" id="dio">
+    <div class="wrap">
+      <p class="kicker reveal">Male &amp; Female</p>
+      <h2 class="reveal">一棵树，<em>分“男女”</em></h2>
+      <p class="lead reveal">罗汉松雌雄异株：雄树只开花，不结实；雌树授粉后，才结出“罗汉”。不开花的时候，两棵树几乎长得一模一样。</p>
+
+      <div class="dio-tabs reveal" role="tablist" aria-label="罗汉松雌雄株切换">
+        <button class="dio-card active" id="tabMale" type="button" role="tab" aria-selected="true" aria-controls="dioPanel" data-sex="male">
+          <figure>
+            <img src="assets/male.jpg" alt="罗汉松雄球花黄绿色穗状，簇生叶腋" width="640" height="480" decoding="async">
+          </figure>
+          <span class="dio-tag">雄株 · 花</span>
+        </button>
+        <button class="dio-card" id="tabFemale" type="button" role="tab" aria-selected="false" aria-controls="dioPanel" data-sex="female">
+          <figure>
+            <img src="assets/female.jpg" alt="罗汉松雌株上的紫黑色种子与紫红色肉质种托" width="640" height="480" decoding="async">
+          </figure>
+          <span class="dio-tag">雌株 · 种</span>
+        </button>
+      </div>
+
+      <div class="dio-panel reveal" id="dioPanel" role="tabpanel" aria-live="polite">
+        <p class="dio-title" id="dioTitle">雄株 · 只开花</p>
+        <p class="dio-text" id="dioText">雄球花黄绿色、穗状，常 3–5 个簇生叶腋，像一束束低垂的谷穗；散粉之后便谢，不结种子。</p>
+        <p class="dio-meta" id="dioMeta">花期 4–5 月 · 散粉后不结实</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 养护圆盘 ===== -->
+  <section class="sec care-sec" id="care">
+    <div class="wrap">
+      <p class="kicker reveal">Care</p>
+      <h2 class="reveal">养一棵罗汉松，<em>慢一点</em></h2>
+      <p class="lead reveal">它喜温暖湿润，也耐半阴；怕积水，怕严寒，更怕急。把光、水、土、剪四件事做稳，时间自然会把它养成一棵有姿态的树。</p>
+
+      <div class="dial-wrap reveal">
+        <div class="care-dial" role="group" aria-label="罗汉松养护四则">
+          <span class="dial-ring" aria-hidden="true"></span>
+          <button class="dial-btn on" type="button" data-care="light" aria-pressed="true" style="--x:50%;--y:8%"><span>光</span></button>
+          <button class="dial-btn" type="button" data-care="water" aria-pressed="false" style="--x:92%;--y:50%"><span>水</span></button>
+          <button class="dial-btn" type="button" data-care="soil" aria-pressed="false" style="--x:50%;--y:92%"><span>土</span></button>
+          <button class="dial-btn" type="button" data-care="prune" aria-pressed="false" style="--x:8%;--y:50%"><span>剪</span></button>
+          <div class="dial-center" aria-hidden="true">
+            <span id="dialWord">光</span>
+            <i id="dialEn">LIGHT</i>
+          </div>
+        </div>
+
+        <div class="care-panel" id="carePanel" aria-live="polite">
+          <p class="care-title" id="careTitle">光 · 喜阳，也耐半阴</p>
+          <p class="care-body" id="careBody">放在向阳、通风处；盛夏适当遮阴，避开烈日直晒；冬季气温低于 0℃ 时注意防冻。</p>
+          <p class="care-tip" id="careTip">广州市林业和园林局：喜阳，酷暑适当遮阳，也耐阴。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 结尾：月窗清影 ===== -->
+  <section class="sec coda" id="coda">
+    <div class="wrap">
+      <p class="kicker reveal">Coda · 一树清影</p>
+
+      <div class="moon-scene reveal">
+        <div class="moon-frame">
+          <img class="moon-tree" src="assets/tree.jpg" alt="上海植物园罗汉松盆景，树干苍劲弯曲，枝叶层叠如云" width="640" height="640" decoding="async">
+        </div>
+        <div class="coda-side">
+          <div class="coda-poem" aria-label="题句：青针筛月，朱实含禅，一树清影自闲">
+            <span>青针筛月</span><i aria-hidden="true"></i>
+            <span>朱实含禅</span><i aria-hidden="true"></i>
+            <span>一树清影自闲</span>
+          </div>
+          <span class="coda-seal" aria-hidden="true"><span>罗汉</span><span>清影</span></span>
+        </div>
+      </div>
+
+      <div class="coda-copy reveal">
+        <h2>它不争朝夕，<br><em>只把岁月修成姿态</em></h2>
+        <p>罗汉松长得慢，却活得久。树皮一片片浅裂剥落，枝干在风里慢慢转弯；四五月开细小的球花，八九月，把种子托成红紫相间的“罗汉”。</p>
+        <p>人们爱把它种在庭前，或修成盆景；爱它苍劲，也爱它清影自闲。其实它什么也没争，只是把每一寸光阴，都长成了自己的姿态。</p>
+        <p class="coda-line">青针筛月，朱实含禅，一树清影自闲。</p>
+        <p class="coda-end">愿你不慌不忙，<br>心中也有一树清影。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="fl">
+      资料出处 · <a href="https://www.iplant.cn/z/frps/195" target="_blank" rel="noopener">植物智《中国植物志》罗汉松</a> / <a href="https://www.iplant.cn/bhzw/info/162" target="_blank" rel="noopener">国家重点保护野生植物大数据平台</a><br>
+      <a href="https://www.shbg.org/sites/zhiwuyuan/InfoContent.aspx?ctgId=3c25f682-3f21-4cb3-994b-ab79489bacae&amp;infoId=2a39ccd8-b51b-470a-b91c-43d31a6428eb" target="_blank" rel="noopener">上海植物园《罗汉松的生物学特性》</a> / <a href="https://lhsr.sh.gov.cn/ywdt/20210810/ad73a6c2-0063-45df-bd46-854067eea811.html" target="_blank" rel="noopener">上海市绿化和市容管理局《罗汉松上坐“罗汉”》</a><br>
+      <a href="https://lyylj.gz.gov.cn/kpyd/zhzy/content/post_8940421.html" target="_blank" rel="noopener">广州市林业和园林局《雌雄莫辨系列之罗汉松》</a> / <a href="https://lyylj.gz.gov.cn/zmhd/cjwt/yllh/content/post_10446986.html" target="_blank" rel="noopener">广州市林业和园林局《罗汉松盆景制作、造型和养护》</a><br>
+      <a href="http://lyj.zj.gov.cn/art/2025/4/22/art_1277858_59097499.html" target="_blank" rel="noopener">浙江省林业局《罗汉松精品化栽培技术》</a> / <a href="https://www.greening.gov.hk/sc/community-outreach/qrcode-tree-labels/index_id_64.html" target="_blank" rel="noopener">香港绿化《罗汉松》</a><br>
+      图片 · 图虫创意公开图 / 上海植物园 / 广州市林业和园林局科普图
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) document.body.classList.add('reduce-motion');
+
+  /* ===== 阅读进度 ===== */
+  var prog = document.querySelector('#progress i');
+  function updateProgress(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? window.scrollY / h : 0;
+    prog.style.width = Math.min(100, Math.max(0, p * 100)) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+  updateProgress();
+
+  /* ===== toast ===== */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(txt){
+    toast.textContent = txt;
+    toast.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('on'); }, 1800);
+  }
+
+  /* ===== HERO 月轮偈语 ===== */
+  var moon = document.getElementById('moon');
+  var heroLine = document.getElementById('heroLine');
+  var heroLines = [
+    '青针筛月，朱实含禅，一树清影自闲。',
+    '种子如头，种托如衣，红紫相叠便成罗汉。',
+    '一树慢生，把光阴修成自己的苍劲。',
+    '风过青针，影落阶前，慢看一树清闲。'
+  ];
+  var lineIdx = 0;
+  moon.addEventListener('click', function(){
+    lineIdx = (lineIdx + 1) % heroLines.length;
+    var warm = lineIdx % 2 === 1;
+    moon.classList.toggle('warm', warm);
+    moon.setAttribute('aria-pressed', warm ? 'true' : 'false');
+    heroLine.textContent = heroLines[lineIdx];
+    heroLine.classList.remove('swap'); void heroLine.offsetWidth; heroLine.classList.add('swap');
+    showToast(warm ? '朱实含禅，披衣成罗汉' : '青针筛月，清影自闲');
+  });
+
+  /* ===== 滚动渐显 ===== */
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:.08, rootMargin:'0px 0px -5% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el, i){
+      el.style.transitionDelay = (i % 4) * 55 + 'ms';
+      io.observe(el);
+    });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ===== 披衣互动 ===== */
+  var monkScene = document.getElementById('monkScene');
+  var robeBtn = document.getElementById('robeBtn');
+  var robeBtnText = document.getElementById('robeBtnText');
+  var robeHint = document.getElementById('robeHint');
+  var robed = false;
+  robeBtn.addEventListener('click', function(){
+    robed = !robed;
+    monkScene.classList.toggle('robed', robed);
+    robeBtn.classList.toggle('on', robed);
+    robeBtn.setAttribute('aria-pressed', robed ? 'true' : 'false');
+    robeBtnText.textContent = robed ? '看看它原来的样子' : '替它披上袈裟';
+    robeHint.textContent = robed ? '种托转红，像替种子披上袈裟' : '上面是种子，下面是种托';
+    robeHint.classList.remove('swap'); void robeHint.offsetWidth; robeHint.classList.add('swap');
+    showToast(robed ? '种子坐成罗汉，种托披作袈裟' : '红的是种托，圆的是种子');
+  });
+
+  /* ===== 雌雄异株切换 ===== */
+  var dioData = {
+    male: {
+      title: '雄株 · 只开花',
+      text: '雄球花黄绿色、穗状，常 3–5 个簇生叶腋，像一束束低垂的谷穗；散粉之后便谢，不结种子。',
+      meta: '花期 4–5 月 · 散粉后不结实'
+    },
+    female: {
+      title: '雌株 · 才结“罗汉”',
+      text: '雌球花单生叶腋，像作揖的小罗汉；授粉后结出种子，下托肥厚种托，成熟时红至紫红。',
+      meta: '种子 8–9 月成熟 · 需雄株授粉'
+    }
+  };
+  var dioCards = Array.prototype.slice.call(document.querySelectorAll('.dio-card'));
+  var dioTitle = document.getElementById('dioTitle');
+  var dioText = document.getElementById('dioText');
+  var dioMeta = document.getElementById('dioMeta');
+  var dioPanel = document.getElementById('dioPanel');
+  dioCards.forEach(function(card){
+    card.addEventListener('click', function(){
+      var sex = card.getAttribute('data-sex');
+      var data = dioData[sex];
+      if (!data) return;
+      dioCards.forEach(function(c){
+        var on = c === card;
+        c.classList.toggle('active', on);
+        c.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      dioTitle.textContent = data.title;
+      dioText.textContent = data.text;
+      dioMeta.textContent = data.meta;
+      dioPanel.classList.remove('swap'); void dioPanel.offsetWidth; dioPanel.classList.add('swap');
+      showToast(sex === 'male' ? '雄树只开花，不结种子' : '雌树授粉后，才结出“罗汉”');
+    });
+  });
+
+  /* ===== 养护圆盘 ===== */
+  var careData = {
+    light: {
+      word: '光', en: 'LIGHT', title: '光 · 喜阳，也耐半阴',
+      body: '放在向阳、通风处；盛夏适当遮阴，避开烈日直晒；冬季气温低于 0℃ 时注意防冻。',
+      tip: '广州市林业和园林局：喜阳，酷暑适当遮阳，也耐阴。'
+    },
+    water: {
+      word: '水', en: 'WATER', title: '水 · 喜湿润，忌积水',
+      body: '盆土保持湿润，见干见湿、浇则浇透；夏天可常向叶面喷水增湿。',
+      tip: '广州市林业和园林局：喜湿润但不能积水，不浇“半截水”。'
+    },
+    soil: {
+      word: '土', en: 'SOIL', title: '土 · 微酸、疏松、排水好',
+      body: '用肥沃、疏松、排水良好的微酸性砂质壤土；盐碱土容易让叶片发黄。',
+      tip: '浙江省林业局 / 湖南省林业局：喜肥沃、排水良好的微酸性砂壤土。'
+    },
+    prune: {
+      word: '剪', en: 'PRUNE', title: '剪 · 耐修剪，慢造型',
+      body: '耐修剪；盆景造型以蟠扎为主、修剪为辅，多在休眠期进行。平时剪去徒长枝、病枯枝。',
+      tip: '上海植物园 / 浙江省林业局：枝条柔软，以蟠扎为主、修剪为辅。'
+    }
+  };
+  var dialBtns = Array.prototype.slice.call(document.querySelectorAll('.dial-btn'));
+  var dialWord = document.getElementById('dialWord');
+  var dialEn = document.getElementById('dialEn');
+  var careTitle = document.getElementById('careTitle');
+  var careBody = document.getElementById('careBody');
+  var careTip = document.getElementById('careTip');
+  var carePanel = document.getElementById('carePanel');
+  dialBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = btn.getAttribute('data-care');
+      var data = careData[key];
+      if (!data) return;
+      dialBtns.forEach(function(b){
+        var on = b === btn;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      dialWord.textContent = data.word;
+      dialEn.textContent = data.en;
+      careTitle.textContent = data.title;
+      careBody.textContent = data.body;
+      careTip.textContent = data.tip;
+      carePanel.classList.remove('swap'); void carePanel.offsetWidth; carePanel.classList.add('swap');
+    });
+  });
+})();
+</script>
+</body>
+</html>
